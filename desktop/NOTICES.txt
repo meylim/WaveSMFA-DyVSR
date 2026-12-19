@@ -22,5 +22,5 @@ Pillow https://github.com/python-pillow/Pillow/tree/11.3.0
 PyInstaller https://github.com/pyinstaller/pyinstaller/tree/v6.16.0
 
 You may replace the shared libraries with compatible modified versions and
-reverse engineer for debugging such changes. Rebuild with python build.py
-from the desktop directory to use alternative packages.
+reverse engineer for debugging such changes. For version 1.3.0, use the matching release tag
+and run python build.py from its desktop directory to use alternative packages.

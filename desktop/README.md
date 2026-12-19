@@ -22,15 +22,6 @@ All processing runs locally on CPU. Long videos and HD inputs can take considera
 
 Use SDR media. PNG, JPEG, BMP, TIFF and WebP export as opaque 8-bit RGB PNG (first image only). MP4, MOV, M4V, AVI, MKV and WebM export as H.264 MKV with compatible source audio copied. Codec support varies. Subtitles, HDR, alpha, rotation and color profile metadata are not preserved. Audio cuts follow packet boundaries. The timeline is approximate for variable frame rates.
 
-## Build locally
+## Model files and notices
 
-From desktop/ in a clean Python 3.12 environment run
-
-```sh
-python -m pip install -r requirements.txt
-python app.py --self-test
-python app.py
-python build.py
-```
-
-The build also tests the packaged executable. Both FP32 ONNX graphs come from the Wave v1 weights. See [export.py](export.py) for conversion. See [NOTICES.txt](NOTICES.txt) for licenses and sample credits.
+Both FP32 ONNX graphs come from the Wave v1 weights. See the [ONNX conversion script](../src/export_wave_onnx.py) and [third-party notices](NOTICES.txt). The application and the model are maintained separately. The published 1.3.0 release retains its original license.

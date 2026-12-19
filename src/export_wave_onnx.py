@@ -20,7 +20,7 @@ def main():
     flag = torch.ones(1, 1, 1, 1)
     for scale in (2, 4):
         wrapper = WaveSMFARecurrentExportWrapper(model, scale).eval()
-        path = HERE / f'wave{scale}.onnx'
+        path = HERE.parent / 'desktop' / f'wave{scale}.onnx'
         torch.onnx.export(wrapper, (x, h, flag), str(path), opset_version=17,
             input_names=['x','h','first'], output_names=['rgb','next_state'],
             dynamic_axes={'x':{2:'height',3:'width'}, 'h':{2:'half_h',3:'half_w'},
