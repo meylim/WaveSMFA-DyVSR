@@ -2,11 +2,20 @@
 
 [Sol Levante (2020)](https://opencontent.netflix.com/), Netflix and Production I.G. Source material from Netflix Open Content, under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
-Both videos use the same four excerpts of the SDR UHD 24 fps master. The inputs were blurred, downsampled and JPEG-compressed. No separate artistic color grade was applied.
+All demos use excerpts from the SDR UHD 24 fps master. The 540p input uses a 5×5 Gaussian blur (σ 1.1), area downsampling and JPEG quality 65. The new 1080p input uses area downsampling alone. Colors have no additional artistic grade.
 
-- **wave-input-x4.mp4** and **wave-input-x4.webp** show the 540p input enlarged by nearest-neighbor sampling next to the Wave 4× output. The MP4 uses two matching 960×832 views.
+### Full-frame set
+
+- **wave-full-frame.mp4** shows each two-second scene three times in sequence, labeled Bicubic, Wave ×4 and Wave ×2. All 576 frames are 3840×2160 at 24 fps. **full.webp** previews the Sky and Light sequences at 10 fps.
+- **bicubic-540p.mp4**, **wave-540p-x4.mp4** and **wave-1080p-x2.mp4** are independent 4K videos without text. They each show Sky, Forest, Light and Iris in the same order, starting at 74.5, 44.5, 54.5 and 179.5 seconds of the master.
+- **wave-input-x2.mp4** presents the 1080p input and 4K result scaled down to fit side by side. **wave-detail-x2.mp4** places the magnified input next to a native output crop.
+- **views/** contains stills for the interactive viewer. Each full image is a lossless WebP of the decoded RGB input, processed output or reference at 75 s or 45 s. Files prefixed with `mini-` are small previews. The viewer scales images to fit the display.
+
+### Detail comparisons
+
+- **wave-input-x4.mp4** and **wave-input-x4.webp** show 540p input enlarged by nearest-neighbor sampling next to the Wave 4× output. The MP4 uses two matching 960×832 regions.
 - **wave-sol-levante.mp4** and **demo.webp** show bicubic interpolation, Real-ESRGAN Anime 6B and Wave. The comparison PNGs show the same three methods. Reference PNGs are crops from the original master.
 
-The videos were cropped, labeled and encoded as silent H.264. Both WebP previews were resized and sampled at 12 fps.
+The videos use silent H.264. The detail previews are resized and sampled at 12 fps.
 
 The media remain available under CC BY 4.0. Preserve this attribution when sharing them. No endorsement by Netflix, Production I.G or the Real-ESRGAN authors is implied. Real-ESRGAN weights are available from the [upstream repository](https://github.com/xinntao/Real-ESRGAN) and are excluded from this package.

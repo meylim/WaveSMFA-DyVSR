@@ -36,6 +36,10 @@ The table measures restoration against a known 4K master. The separate color che
 5. Compare RGB8 on frames 4, 8, 12, 16 and 20 (zero-based). Average per clip and then across clips. PSNR uses RGB MSE and peak 255. SSIM uses an 11×11 box with zero padding. LPIPS uses equal-weight nonoverlapping 512-pixel tiles including edge tiles at least 64 pixels wide and tall. These choices matter when comparing to other implementations.
 6. Temporal error averages the absolute difference between output and master **magnitudes** of inter-frame RGB changes in [0,1], over all 23 transitions. It can miss direction errors and does not compensate for motion.
 
+## Full-frame demo vs measured tests
+
+The presentation plays the same scene three times. Bicubic and Wave ×4 share the exact same degraded 540p input. Wave ×2 uses clean 1080p area downsampling, so its input contains more detail. This is a viewing example, separate from the table above, which uses Lanczos4 for clean data and blur plus JPEG for degraded data. Each shot starts with a fresh recurrent state. Compare the lossless stills when judging subtle differences, as preview scaling and H.264 encoding affect fine texture.
+
 ## Color check on the demo
 
 ![CIE76 errors per shot](../assets/color.svg)
@@ -63,6 +67,6 @@ def delta_e76(output, reference):
     return np.linalg.norm(lab(output) - lab(reference), axis=-1).mean()
 ```
 
-OpenCV treats normalized RGB as sRGB here. This is a relative SDR check, with no display calibration or HDR validation. The three-way comparison uses 640×720 crops at native output scale. The two-panel opening demo shows a 240×208 input region enlarged by nearest-neighbor sampling beside the corresponding 960×832 Wave crop. Both use the same source frames and degradation. The nearest-neighbor display is only a way to show the input pixels. All bicubic scores use cubic interpolation. The PNGs show frame 12 of each shot.
+OpenCV treats normalized RGB as sRGB here. This is a relative SDR check, with no display calibration or HDR validation. The three-way comparison uses 640×720 crops at native output scale. The two-panel 4× detail demo shows a 240×208 input region enlarged by nearest-neighbor sampling beside the corresponding 960×832 Wave crop. Both use the same source frames and degradation. The nearest-neighbor display is only a way to show the input pixels. All bicubic scores use cubic interpolation. The PNGs show frame 12 of each shot.
 
 [Media credits and changes](MEDIA.md)
