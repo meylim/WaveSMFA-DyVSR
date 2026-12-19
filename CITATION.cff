@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this release when using Wave in research."
+title: "WaveSMFA-DyVSR: Lightweight anime video super-resolution"
+authors:
+  - name: "meylim"
+version: 1.0.0
+license: BSD-3-Clause
+repository-code: "https://github.com/meylim/WaveSMFA-DyVSR"

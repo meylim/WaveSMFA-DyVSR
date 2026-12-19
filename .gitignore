@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+cache/
+outputs/
+*.engine
+*.onnx
+*.mkv
+*.mp4
+*.tmp
+.env
