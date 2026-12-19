@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="118" viewBox="0 0 1200 118"><title>Wave · Download weights</title>
 <rect width="1200" height="118" fill="#291b2b"/><path fill="#ffb932" d="M0 0H147L110 118H0Z"/><path fill="#ff5934" d="M1120 0H1200V118H1080Z"/>
 <path d="M63 24v49m-21-19 21 21 21-21M35 86h56" stroke="#291b2b" stroke-width="9" fill="none"/>
-<text x="169" y="76" font-family="Arial,sans-serif" font-weight="900" font-style="italic" font-size="48" fill="#ffebc5">DOWNLOAD WEIGHTS</text>
-<text x="1059" y="70" text-anchor="end" font-family="monospace" font-size="28" fill="#ffb932">3.55 MiB　/　.PTH</text></svg>
+<text x="169" y="76" font-family="Arial,sans-serif" font-weight="900" font-style="italic" font-size="44" textLength="568" lengthAdjust="spacingAndGlyphs" fill="#ffebc5">DOWNLOAD WEIGHTS</text>
+<text x="1059" y="70" text-anchor="end" font-family="monospace" font-size="26" textLength="245" lengthAdjust="spacingAndGlyphs" fill="#ffb932">3.55 MiB　/　.PTH</text></svg>
