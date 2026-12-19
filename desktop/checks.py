@@ -6,16 +6,27 @@ from engine import SAMPLE, export, av, Image
 
 
 def run(win, app):
-    assert win.path == SAMPLE and win.count == 96
+    assert win.path is None and win.editor.isHidden()
     win.show()
     app.processEvents()
+    win.sample.click()
+    assert win.path == SAMPLE and win.count == 96
     win.seek.setValue(30)
+    win.mark_in.click()
+    win.seek.setValue(34)
+    win.mark_out.click()
+    assert (win.start,win.end) == (30,35)
+    win.play.click()
+    assert win.seek.value() == 30
+    win.pause()
+    win.apply_crop((4,6,40,32))
     win.four.click()
     with TemporaryDirectory() as folder:
         root = Path(folder)
         src = root/'input.png'
         Image.fromarray(win.rgb).resize((49,33)).save(src)
         win.load(src)
+        assert win.box is None and win.start == 0
         win.preview.click()
         deadline = monotonic()+60
         while win.job and monotonic() < deadline:
@@ -50,4 +61,9 @@ def run(win, app):
         export(clip,target,2)
         with av.open(str(target)) as result:
             assert [(f.width,f.height) for f in result.decode(video=0)] == [(96,64)]*3
+        target = root/'edit.mkv'
+        export(SAMPLE,target,2,box=(4,6,40,32),start=30,end=35)
+        with av.open(str(target)) as result:
+            frames = [(f.width,f.height,f.time) for f in result.decode(video=0)]
+            assert len(frames) == 5 and frames[0] == (80,64,0)
     win.close()

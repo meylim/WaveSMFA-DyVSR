@@ -31,16 +31,9 @@ def inspect(path):
         if not container.streams.video:
             raise ValueError('No video track found.')
         stream = container.streams.video[0]
-        if path == SAMPLE:
-            container.seek(0)
         frame = next(container.decode(stream), None)
         if frame is None:
             raise ValueError('Video has no decodable frames.')
-        if path == SAMPLE:
-            for index, item in enumerate(container.decode(stream)):
-                frame = item
-                if index == 5:
-                    break
         count = stream.frames or round((container.duration or 0) / av.time_base * (stream.average_rate or 24))
         return frame.to_ndarray(format='rgb24'), max(1, count)
 
@@ -85,32 +78,76 @@ class Wave:
         return np.ascontiguousarray(y.transpose(1,2,0), dtype=np.uint8)
 
 
-def video(path, tmp, model, progress, cancelled):
+def cropped(rgb, box):
+    if box is None:
+        return rgb
+    x, y, w, h = box
+    if x < 0 or y < 0 or w < 8 or h < 8 or x+w > rgb.shape[1] or y+h > rgb.shape[0]:
+        raise ValueError('Choose a crop of at least 8 × 8 pixels inside the frame.')
+    return rgb[y:y+h, x:x+w]
+
+
+def video(path, tmp, model, progress, cancelled, box, start, end):
+
     with av.open(str(path), options={'protocol_whitelist':'file'}) as src, av.open(str(tmp), 'w', format='matroska') as dst:
         v = src.streams.video[0]
         rate = v.average_rate or Fraction(24,1)
         out = dst.add_stream('libx264', rate=rate)
-        out.width, out.height = v.width * model.scale, v.height * model.scale
+        w, h = box[2:] if box else (v.width, v.height)
+        out.width, out.height = w * model.scale, h * model.scale
+        origin = (v.start_time or 0) * v.time_base
+        begin = origin + start/rate if start or end is not None else None
+        stop = origin + end/rate if end is not None else None
+        if start:
+            src.seek(int(begin / v.time_base), stream=v)
         out.pix_fmt = 'yuv420p'
         out.codec_context.time_base = Fraction(1, 90000)
         out.options = {'crf':'16','preset':'fast','threads':'3'}
         audio = {a.index:dst.add_stream_from_template(a) for a in src.streams.audio}
-        count = 0
+        count = decoded = 0
+        video_done = False
+        pending = set(audio)
         for packet in src.demux(v, *src.streams.audio):
             if cancelled():
                 return
+            if video_done and not pending:
+                break
             if packet.stream.index in audio:
                 if packet.dts is not None:
+                    if begin is not None:
+                        shift = round(begin / packet.time_base)
+                        if packet.dts < shift:
+                            continue
+                        if stop is not None and packet.dts >= round(stop / packet.time_base):
+                            pending.discard(packet.stream.index)
+                            continue
+                        packet.dts -= shift
+                        if packet.pts is not None:
+                            packet.pts -= shift
                     packet.stream = audio[packet.stream.index]
                     dst.mux(packet)
+                continue
+            if video_done:
                 continue
             for frame in packet.decode():
                 if cancelled():
                     return
-                result = model(frame.to_ndarray(format='rgb24'))
+                pts = frame.pts if frame.pts is not None else decoded
+                base = frame.time_base if frame.pts is not None else 1/rate
+                decoded += 1
+                if begin is not None:
+                    if frame.pts is None:
+                        raise ValueError('Trimming requires video timestamps.')
+                    if pts < round(begin / base):
+                        continue
+                    if stop is not None and pts >= round(stop / base):
+                        video_done = True
+                        break
+                    pts -= round(begin / base)
+                result = model(cropped(frame.to_ndarray(format='rgb24'), box))
                 encoded = av.VideoFrame.from_ndarray(result, format='rgb24')
-                encoded.pts = frame.pts if frame.pts is not None else count
-                encoded.time_base = frame.time_base if frame.pts is not None else 1/rate
+                encoded.pts = pts
+                encoded.time_base = base
                 for p in out.encode(encoded):
                     dst.mux(p)
                 count += 1
@@ -121,17 +158,17 @@ def video(path, tmp, model, progress, cancelled):
             dst.mux(packet)
 
 
-def export(path, target, scale, progress=lambda n: None, cancelled=lambda: False):
+def export(path, target, scale, progress=lambda n: None, cancelled=lambda: False, *, box=None, start=0, end=None):
     if target.exists():
         raise FileExistsError('Choose a new file name. Existing files are kept intact.')
     model = Wave(scale)
     with tempfile.TemporaryDirectory(dir=target.parent, prefix='.wave-') as folder:
         tmp = Path(folder) / target.name
         if still(path):
-            Image.fromarray(model(inspect(path)[0])).save(tmp, format='PNG')
+            Image.fromarray(model(cropped(inspect(path)[0], box))).save(tmp, format='PNG')
             progress(1)
         else:
-            video(path, tmp, model, progress, cancelled)
+            video(path, tmp, model, progress, cancelled, box, start, end)
         if cancelled():
             return
         # Publish only a complete file, with an exclusive destination.
