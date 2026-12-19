@@ -17,7 +17,7 @@
 
 <p align="center">
   <img src="assets/wave-rule.svg" width="100%" alt=""><br>
-  <b>Wave v1 is a proof of concept (PoC).</b> Trained for <a href="docs/RESEARCH.md#training-and-provenance">about 2 h 18 min of training</a>.<br>
+  <b>Wave v1 is a proof of concept (PoC).</b> I trained it for <a href="docs/RESEARCH.md#training-and-provenance">about 2 h 18 min</a>.<br>
   I’m already working on an improved version.<br>
   <img src="assets/wave-rule.svg" width="100%" alt="">
 </p>
