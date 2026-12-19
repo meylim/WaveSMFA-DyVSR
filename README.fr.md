@@ -1,22 +1,97 @@
-# WaveSMFA-DyVSR · Agrandissement vidéo pour l’animation japonaise
+<h1 align="center"><img src="docs/views/wave.svg" width="100%" alt="WaveSMFA-DyVSR · Super-résolution vidéo pour l’animation japonaise"></h1>
 
-[English](README.md) · [Vidéo MP4](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4) · [Mesures](docs/BENCHMARKS.md) · [Architecture et publications](docs/RESEARCH.md)
+<p align="center">
+  <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>◐ Comparer les images</b></a>　·　
+  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>▶ Vidéo 4K</b></a>　·　
+  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Poids · 3.55 MiB</a>　·　
+  <a href="docs/BENCHMARKS.md">Mesures</a>　·　
+  <a href="README.md">English</a>
+</p>
 
-**Wave** agrandit les images et les vidéos d’animation en **×2 et ×4**. Le projet cherche à préserver les couleurs, la douceur des éclairages et l’épaisseur du trait avec un modèle assez léger pour une carte graphique grand public.
+**WaveSMFA-DyVSR** agrandit les vidéos d’animation en **×2 et ×4** avec un seul modèle récurrent de **901 326 paramètres**. Le but est de conserver la palette, la douceur des éclairages et le poids du trait avec un coût de calcul réduit.
 
-[![Sol Levante, entrée 540p à gauche et rendu Wave ×4 à droite](assets/wave-input-x4.webp)](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4)
+[![Sol Levante en plein cadre, bicubique puis Wave ×4 et Wave ×2](docs/views/full.webp)](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4)
 
-**À gauche, l’entrée 540p** est agrandie au plus proche voisin pour rendre les pixels visibles. **À droite, Wave ×4** reconstruit la même zone en 4K. Observe les cheveux dans la lumière bleue, puis les mèches qui traversent l’œil.
+<p align="center"><b>01</b>　Bicubique 540p　 →　 <b>02</b>　Wave 540p ×4　 →　 <b>03</b>　Wave 1080p ×2</p>
 
-[Vidéo à 24 images/s · 8 s](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4) · [Préparation de l’entrée 540p](docs/BENCHMARKS.md) · *Sol Levante* (2020), Netflix / Production I.G. [Extraits adaptés sous CC BY 4.0](docs/MEDIA.md). L’aperçu animé est à 12 images/s.
+Chaque plan est rejoué trois fois en entier. Le bicubique et Wave ×4 partagent la même entrée 540p compressée. Wave ×2 part d’un 1080p propre. L’aperçu montre deux scènes à 10 images/s. Le [montage 4K de 24 secondes](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4) en montre quatre à 24 images/s.
 
-| Paramètres déployés | Poids | 540p → 4K | 1080p → 4K |
-|---:|---:|---:|---:|
-| **901 326** | **3,55 Mio** | **71,76 ms** · 13,94 im/s | **189,20 ms** · 5,29 im/s |
+*Sol Levante* (2020) · Netflix / Production I.G · [CC BY 4.0 · extraits adaptés](docs/MEDIA.md)
 
-Temps de calcul par image sur RTX 3070 8 Go en TensorRT FP16. La vidéo retrouve sa cadence d’origine après traitement.
+## Voir la différence
+
+**[Ouvrir le comparateur avant/après ↗](https://meylim.github.io/WaveSMFA-DyVSR/)**　Choisis les deux versions, puis déplace la séparation sur les cheveux, le visage ou les feuillages.
+
+| Vidéos sans légende · 3840 × 2160 | Lecture | Rendu complet |
+|:---|:---:|---:|
+| Bicubique · 540p → 4K | 8 s · 24 fps | [MP4 · 73 MB](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/bicubic-540p.mp4) |
+| **Wave ×4** · 540p → 4K | 8 s · 24 fps | [MP4 · 75 MB](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-540p-x4.mp4) |
+| **Wave ×2** · 1080p → 4K | 8 s · 24 fps | [MP4 · 106 MB](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-1080p-x2.mp4) |
+
+<details>
+<summary><b>Déplier　·　540p → 4K　/　Wave ×4</b></summary>
+
+| Entrée · 540p | Wave ×4 · 4K |
+|:---:|:---:|
+| [![540p](docs/views/mini-sky-source-540p.webp)](docs/views/sky-source-540p.webp) | [![Wave ×4](docs/views/mini-sky-wave-540p-x4.webp)](docs/views/sky-wave-540p-x4.webp) |
+
+Clique sur une image pour ouvrir sa version sans perte.
+
+[Curseur](https://meylim.github.io/WaveSMFA-DyVSR/?a=source-540p&b=wave-540p-x4) · [Référence 4K](docs/views/sky-master.webp) · [Détail vidéo](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4)
+
+</details>
+
+<details>
+<summary><b>Déplier　·　1080p → 4K　/　Wave ×2</b></summary>
+
+| Entrée · 1080p | Wave ×2 · 4K |
+|:---:|:---:|
+| [![1080p](docs/views/mini-sky-source-1080p.webp)](docs/views/sky-source-1080p.webp) | [![Wave ×2](docs/views/mini-sky-wave-1080p-x2.webp)](docs/views/sky-wave-1080p-x2.webp) |
+
+Clique sur une image pour ouvrir sa version sans perte.
+
+[Curseur](https://meylim.github.io/WaveSMFA-DyVSR/?a=source-1080p&b=wave-1080p-x2) · [Référence 4K](docs/views/sky-master.webp) · [Détail vidéo](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-detail-x2.mp4) · [Vidéo côte à côte](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x2.mp4)
+
+</details>
+
+<details>
+<summary><b>Comparer la texture des arbres　·　Bicubique, Wave et master</b></summary>
+
+[540p → 4K · Bicubique et Wave ×4](https://meylim.github.io/WaveSMFA-DyVSR/?scene=forest) · [1080p → 4K · Wave ×2](https://meylim.github.io/WaveSMFA-DyVSR/?scene=forest&a=source-1080p&b=wave-1080p-x2) · [Wave ×2 / Master](https://meylim.github.io/WaveSMFA-DyVSR/?scene=forest&a=wave-1080p-x2&b=master)
+
+</details>
+
+## Essayer sur une image
+
+Les poids des deux échelles sont inclus dans le dépôt. Utilise Python 3.10 à 3.13 dans un environnement dédié.
+
+```bash
+git clone https://github.com/meylim/WaveSMFA-DyVSR.git
+cd WaveSMFA-DyVSR
+python -m pip install -r requirements.txt
+python wave_image.py docs/views/sky-source-540p.webp outputs/exemple.png --scale 4
+```
+
+Le script fonctionne sur CPU ou CUDA. Remplace le chemin du WebP par ton image. Pour tester la récurrence, lance `python -m unittest -v`.
+
+## Traiter une vidéo
+
+Dans un environnement avec PyTorch 2.6 CUDA, TensorRT 11.5 et NVENC HEVC, construis les moteurs sur ta carte graphique. [Installation détaillée et dimensions compatibles](docs/VIDEO.md).
+
+```bash
+python -m pip install -r requirements-trt.txt
+python src/export_wavesmfa_trt.py
+python src/upscale_video_trt.py --input episode.mkv --output outputs/episode_4k.mkv --engine cache/wave_x2_fp16.engine --scale 2
+```
+
+Pour une entrée 960×540, choisis `--scale 4 --engine cache/wave_x4_fp16.engine`. Pour traiter toutes les images, ajoute `--dedup_thresh 0`. La sortie vidéo est en SDR BT.709 8 bits.
 
 ## Wave et Real-ESRGAN Anime 6B
+
+Wave conserve des transitions plus douces. Anime 6B renforce les contours et obtient un meilleur LPIPS sur les entrées 540p dégradées. Sur ces mêmes entrées, Wave met **71,76 ms** par image contre **168,66 ms** pour Anime 6B.
+
+<details>
+<summary><b>Voir les différences de trait, de texture et de couleur</b></summary>
 
 [Comparatif vidéo à trois colonnes](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-sol-levante.mp4) · [Aperçu animé](assets/demo.webp)
 
@@ -26,7 +101,9 @@ Regarde les cheveux devant le visage et les reflets dans l’œil. Real-ESRGAN A
 
 [![Comparatif des contours et de la lumière en ×4](assets/sky.png)](assets/sky.png)
 
-Avec les mêmes entrées dégradées, Wave traite une image de 540p vers 4K en **71,76 ms**, contre **168,66 ms** pour Anime 6B. Sur les quatre scènes de la démo, l’écart moyen ΔE76 par rapport au master atteint **3,58** pour Wave, **4,01** pour Anime 6B et **3,88** pour le bicubique. Cette mesure inclut la luminosité et les différences de contours. Les 32 images proviennent du même film.
+Sur les quatre scènes de la démo, l’écart moyen ΔE76 par rapport au master atteint **3,58** pour Wave, **4,01** pour Anime 6B et **3,88** pour le bicubique. Cette mesure inclut la luminosité et les différences de contours. Les 32 images proviennent du même film.
+
+</details>
 
 ## Limites actuelles et axes d’amélioration
 
@@ -46,31 +123,6 @@ Avec les mêmes entrées dégradées, Wave traite une image de 540p vers 4K en *
 | 540p ×4 | 71,76 ms | 168,66 ms | 27,66 / 26,38 | 0,3380 / 0,2705 |
 
 Mesures sur RTX 3070 8 Go, TensorRT FP16, sans décodage ni encodage. En ×2, Anime 6B calcule une image ×4 par tuiles, ensuite réduite en 4K. Ce redimensionnement est exclu du chronométrage. En ×4 dégradé, Anime 6B obtient un meilleur LPIPS. Sur les entrées propres, le bicubique obtient les meilleurs PSNR et SSIM. [Protocole complet](docs/BENCHMARKS.md).
-
-## Essayer sur une image
-
-Les poids des deux échelles sont inclus dans le dépôt. Utilise Python 3.10 à 3.13 dans un environnement dédié.
-
-```bash
-git clone https://github.com/meylim/WaveSMFA-DyVSR.git
-cd WaveSMFA-DyVSR
-python -m pip install -r requirements.txt
-python wave_image.py assets/sky-reference.png outputs/exemple.png --scale 2
-```
-
-Le script fonctionne sur CPU ou CUDA. Remplace le chemin du PNG par ton image. Pour tester la récurrence, lance `python -m unittest -v`.
-
-## Traiter une vidéo
-
-Dans un environnement avec PyTorch 2.6 CUDA, TensorRT 11.5 et NVENC HEVC, construis les moteurs sur ta carte graphique. [Installation détaillée et dimensions compatibles](docs/VIDEO.md).
-
-```bash
-python -m pip install -r requirements-trt.txt
-python src/export_wavesmfa_trt.py
-python src/upscale_video_trt.py --input episode.mkv --output outputs/episode_4k.mkv --engine cache/wave_x2_fp16.engine --scale 2
-```
-
-Pour une entrée 960×540, choisis `--scale 4 --engine cache/wave_x4_fp16.engine`. Pour traiter toutes les images, ajoute `--dedup_thresh 0`. La sortie vidéo est en SDR BT.709 8 bits.
 
 ## Fonctionnement
 

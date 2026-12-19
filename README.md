@@ -1,20 +1,65 @@
-# WaveSMFA-DyVSR · Lightweight anime video upscaler
+<h1 align="center"><img src="docs/views/wave.svg" width="100%" alt="WaveSMFA-DyVSR · Lightweight anime video upscaler"></h1>
 
-[Français](README.fr.md) · [Download the demo](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4) · [Benchmarks](docs/BENCHMARKS.md) · [Research](docs/RESEARCH.md) · [Model card](docs/MODEL_CARD.md)
+<p align="center">
+  <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>◐ Interactive comparison</b></a>　·　
+  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>▶ 4K demo</b></a>　·　
+  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Weights · 3.55 MiB</a>　·　
+  <a href="docs/BENCHMARKS.md">Benchmarks</a>　·　
+  <a href="README.fr.md">Français</a>
+</p>
 
-**Wave** is a recurrent anime video super-resolution model for **2× and 4× upscaling**. It aims to keep the original palette, soft lighting and line weight while reducing inference cost. One 3.55 MiB checkpoint includes both scales. Run it in PyTorch or export it to TensorRT FP16 for NVIDIA GPUs.
+**WaveSMFA-DyVSR** is a lightweight **2× and 4× anime video upscaler**. One recurrent model with **901,326 deployed parameters** aims to preserve the original palette, soft lighting and line weight while keeping inference costs low.
 
-[![Sol Levante, 540p input on the left and Wave 4× on the right](assets/wave-input-x4.webp)](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4)
+[![Full-frame Sol Levante comparison, bicubic followed by Wave 4× and Wave 2×](docs/views/full.webp)](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4)
 
-**Left · 540p input** enlarged with nearest-neighbor sampling so you can see the source pixels. **Right · Wave 4×** at the same location in the 4K output. Watch the hair against the blue glow and the fine lines crossing the eye.
+<p align="center"><b>01</b>　Bicubic 540p　 →　 <b>02</b>　Wave 540p ×4　 →　 <b>03</b>　Wave 1080p ×2</p>
 
-[Watch at 24 fps · 8 s](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4) · [How the 540p input was made](docs/BENCHMARKS.md) · *Sol Levante* (2020), Netflix / Production I.G, [CC BY 4.0, adapted](docs/MEDIA.md). The inline preview is reduced to 12 fps.
+Each shot plays three times at full width. Bicubic and Wave 4× share a compressed 540p input. Wave 2× starts from clean 1080p. The preview shows two scenes at 10 fps. The [24-second 4K video](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4) shows all four at 24 fps.
 
-| Deployed parameters | Weights | 540p → 4K | 1080p → 4K |
-|---:|---:|---:|---:|
-| **901,326** | **3.55 MiB** | **71.76 ms** · 13.94 fps | **189.20 ms** · 5.29 fps |
+*Sol Levante* (2020) · Netflix / Production I.G · [CC BY 4.0 · adapted excerpts](docs/MEDIA.md)
 
-RTX 3070 8 GB, TensorRT FP16, active inference on degraded inputs. The video plays back at the original frame rate after processing.
+## Compare the frames
+
+**[Open the before/after slider ↗](https://meylim.github.io/WaveSMFA-DyVSR/)**　Pick two versions and drag the divider across the hair, face or foliage.
+
+| Unlabeled video · 3840 × 2160 | Playback | Full frame |
+|:---|:---:|---:|
+| Bicubic · 540p → 4K | 8 s · 24 fps | [MP4 · 73 MB](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/bicubic-540p.mp4) |
+| **Wave ×4** · 540p → 4K | 8 s · 24 fps | [MP4 · 75 MB](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-540p-x4.mp4) |
+| **Wave ×2** · 1080p → 4K | 8 s · 24 fps | [MP4 · 106 MB](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-1080p-x2.mp4) |
+
+<details>
+<summary><b>Expand　·　540p → 4K　/　Wave ×4</b></summary>
+
+| Input · 540p | Wave ×4 · 4K |
+|:---:|:---:|
+| [![540p](docs/views/mini-sky-source-540p.webp)](docs/views/sky-source-540p.webp) | [![Wave ×4](docs/views/mini-sky-wave-540p-x4.webp)](docs/views/sky-wave-540p-x4.webp) |
+
+Click either preview for the lossless image.
+
+[Slider](https://meylim.github.io/WaveSMFA-DyVSR/?a=source-540p&b=wave-540p-x4) · [4K master](docs/views/sky-master.webp) · [Detail video](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4)
+
+</details>
+
+<details>
+<summary><b>Expand　·　1080p → 4K　/　Wave ×2</b></summary>
+
+| Input · 1080p | Wave ×2 · 4K |
+|:---:|:---:|
+| [![1080p](docs/views/mini-sky-source-1080p.webp)](docs/views/sky-source-1080p.webp) | [![Wave ×2](docs/views/mini-sky-wave-1080p-x2.webp)](docs/views/sky-wave-1080p-x2.webp) |
+
+Click either preview for the lossless image.
+
+[Slider](https://meylim.github.io/WaveSMFA-DyVSR/?a=source-1080p&b=wave-1080p-x2) · [4K master](docs/views/sky-master.webp) · [Detail video](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-detail-x2.mp4) · [Side-by-side video](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x2.mp4)
+
+</details>
+
+<details>
+<summary><b>Inspect the forest textures　·　Bicubic, Wave and master</b></summary>
+
+[540p → 4K · Bicubic vs Wave 4×](https://meylim.github.io/WaveSMFA-DyVSR/?scene=forest) · [1080p → 4K · Wave ×2](https://meylim.github.io/WaveSMFA-DyVSR/?scene=forest&a=source-1080p&b=wave-1080p-x2) · [Wave ×2 / Master](https://meylim.github.io/WaveSMFA-DyVSR/?scene=forest&a=wave-1080p-x2&b=master)
+
+</details>
 
 ## Try it on an image
 
@@ -24,10 +69,10 @@ Use Python 3.10–3.13 in a fresh environment. The checkpoint is included in the
 git clone https://github.com/meylim/WaveSMFA-DyVSR.git
 cd WaveSMFA-DyVSR
 python -m pip install -r requirements.txt
-python wave_image.py assets/sky-reference.png outputs/example.png --scale 2
+python wave_image.py docs/views/sky-source-540p.webp outputs/example.png --scale 4
 ```
 
-The example enlarges a reference crop to test the installation. For your own images, replace the input path and choose `--scale 2` or `--scale 4`. Run `python -m unittest -v` to check the weights, recurrence, state reset and odd dimensions.
+The example runs the full 540p input through the 4× head without temporal history. For your own images, replace the input path and choose `--scale 2` or `--scale 4`. Run `python -m unittest -v` to check the weights, recurrence, state reset and odd dimensions.
 
 ## Upscale a video
 
@@ -43,6 +88,11 @@ For 540p → 4K, pair `--scale 4` with `--engine cache/wave_x4_fp16.engine`. Use
 
 ## Wave vs Real-ESRGAN Anime 6B
 
+Wave keeps softer transitions. Anime 6B draws stronger outlines and scores better on LPIPS for degraded 540p. On those same inputs, Wave takes **71.76 ms** per frame and Anime 6B takes **168.66 ms**.
+
+<details>
+<summary><b>Compare line weight, texture and color</b></summary>
+
 [Watch the three-way comparison](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-sol-levante.mp4) · [Animated preview](assets/demo.webp)
 
 Real-ESRGAN Anime 6B restores each frame independently. Wave carries information forward from the previous frame and predicts a correction to a bilinear enlargement. In these shots, the difference is easiest to see where crisp outlines meet soft shading.
@@ -55,8 +105,7 @@ In the shaded bark, follow the thin hatching inside the knots. Anime 6B smooths 
 
 [![Bark texture and shadow comparison at 4×](assets/forest.png)](assets/forest.png)
 
-<details>
-<summary>Two more comparisons · soft focus and fine highlights</summary>
+**Soft focus and fine highlights**
 
 [![Sky and face at 4×](assets/sky.png)](assets/sky.png)
 
@@ -65,9 +114,11 @@ In the shaded bark, follow the thin hatching inside the knots. Anime 6B smooths 
 [![Iris and hair highlights at 4×](assets/iris.png)](assets/iris.png)
 
 [Original iris crop](assets/iris-reference.png)
-</details>
+
 
 On 32 frames from these four shots, mean color distance to the 4K master was **3.58 ΔE76 for Wave**, 4.01 for Anime 6B and 3.88 for bicubic. Lower is closer. This includes lightness and edge differences. [Color protocol and chart](docs/BENCHMARKS.md#color-check-on-the-demo).
+
+</details>
 
 ## Current limits and what to improve
 
