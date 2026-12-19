@@ -1,8 +1,10 @@
 # Wave Desktop
 
-[Download for Windows, Linux or macOS](https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.2.0)
+[Download for Windows, Linux or macOS](https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.3.0)
 
 ![Nox on the local import screen](https://raw.githubusercontent.com/meylim/WaveSMFA-DyVSR/main/assets/desktop-home.png)
+
+Nox blinks on the welcome screen and flaps her wings during preview and export. **Animate Nox** toggles motion and remembers your preference. The animation never appears in your exported footage.
 
 Open the extracted folder and launch **Wave/Wave.exe** on Windows, **Wave.app** on macOS, or **./Wave/Wave** on Linux x64 (Ubuntu 22.04 or newer with Qt's X11 dependencies including libxcb-cursor0). Packages have no verified publisher signature or Apple notarization. Only run software from a source you trust.
 

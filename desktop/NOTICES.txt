@@ -1,6 +1,6 @@
-Wave Desktop 1.2.0
+Wave Desktop 1.3.0
 Wave application and models by meylim, BSD-3-Clause. See LICENSE.
-Source and build scripts: https://github.com/meylim/WaveSMFA-DyVSR/tree/desktop-v1.2.0/desktop
+Source and build scripts: https://github.com/meylim/WaveSMFA-DyVSR/tree/desktop-v1.3.0/desktop
 
 Sol Levante (2020), Netflix and Production I.G. https://opencontent.netflix.com/
 Adapted excerpts, silent, downsampled and re-encoded at 320 x 180, 12 fps.

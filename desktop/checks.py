@@ -11,7 +11,15 @@ def run(win, app):
     app.processEvents()
     assert not win.home.art.isNull() and not win.windowIcon().pixmap(48,48).isNull()
     assert not win.grab().isNull()
+    win.motion_button.setChecked(True)
+    for mode, count in [('idle',144),('work',72)]:
+        win.motion.start(mode)
+        for _ in range(count):
+            win.motion.tick()
+        assert win.motion.mode == mode and win.motion.timer.isActive()
+    assert not win.worker_art.pixmap().isNull()
     win.sample.click()
+    assert not win.motion.timer.isActive()
     assert win.path == SAMPLE and win.count == 96
     win.seek.setValue(30)
     win.mark_in.click()

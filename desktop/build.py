@@ -16,7 +16,7 @@ if mac or windows:
     file = 'icon.icns' if mac else 'icon.ico'
     icon.save(file)
     args.extend(['--icon',file])
-for file in ['wave2.onnx','wave4.onnx','Sol-Levante.mp4','nox.png','nox-icon.png','NOTICES.txt','../LICENSE']:
+for file in ['wave2.onnx','wave4.onnx','Sol-Levante.mp4','nox.png','nox-icon.png','../docs/views/nox-idle.mp4','../docs/views/nox-work.mp4','NOTICES.txt','../LICENSE']:
     args.extend(['--add-data',file+':.'])
 subprocess.run(args+['app.py'],check=True)
 dist = Path('dist')

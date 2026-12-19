@@ -2,7 +2,7 @@
 import os
 import sys
 from pathlib import Path
-from PySide6.QtCore import Qt, QThread, Signal, QRect, QUrl, QTimer
+from PySide6.QtCore import Qt, QThread, Signal, QRect, QUrl, QTimer, QSettings
 from PySide6.QtGui import QPainter, QImage, QColor, QFont, QDesktopServices, QIcon
 from PySide6.QtWidgets import (QApplication, QWidget, QLabel, QPushButton, QFrame,
     QVBoxLayout, QHBoxLayout, QFileDialog, QProgressBar, QMessageBox, QSlider)
@@ -18,6 +18,58 @@ def image(rgb, box=None):
     h, w = rgb.shape[:2]
     frame = QImage(rgb.data, w, h, rgb.strides[0], QImage.Format_RGB888)
     return frame.copy(*box) if box else frame.copy()
+
+
+class Motion:
+    """Stream only the current mascot pose. Never touch the inference queue."""
+    def __init__(self, window):
+        self.window = window
+        self.timer = QTimer(window)
+        self.timer.setTimerType(Qt.PreciseTimer)
+        self.timer.timeout.connect(self.tick)
+        self.clip = self.frames = self.mode = None
+
+    def stop(self):
+        self.timer.stop()
+        self.frames = self.mode = None
+        if self.clip is not None:
+            self.clip.close()
+            self.clip = None
+
+    def start(self, mode):
+        self.stop()
+        if not mode or not self.window.motion_button.isChecked():
+            return
+        folder = ROOT if getattr(sys,'frozen',False) else ROOT.parent/'docs/views'
+        try:
+            self.clip = av.open(str(folder/f'nox-{mode}.mp4'))
+            self.clip.streams.video[0].thread_count = 1
+            self.frames = self.clip.decode(video=0)
+            self.mode = mode
+            self.timer.start(42)
+            self.tick()
+        except Exception:
+            self.stop()
+
+    def tick(self):
+        if not self.mode or self.window.isMinimized() or not self.window.isVisible():
+            return
+        try:
+            frame = next(self.frames,None)
+            if frame is None:
+                self.clip.seek(0)
+                self.frames = self.clip.decode(video=0)
+                frame = next(self.frames)
+            if self.mode == 'work':
+                frame = frame.reformat(192,240,format='rgb24')
+            pix = QPixmap.fromImage(image(frame.to_ndarray(format='rgb24')))
+            if self.mode == 'idle':
+                self.window.home.art = pix
+                self.window.home.update()
+            else:
+                self.window.worker_art.setPixmap(pix.scaled(88,110,Qt.KeepAspectRatio,Qt.SmoothTransformation))
+        except Exception:
+            self.stop()
 
 
 class Welcome(QWidget):
@@ -294,6 +346,10 @@ class Window(QWidget):
             btn.setCheckable(True)
         self.dimensions = label(panel,'','large')
         self.format = label(panel,'')
+        self.worker_art = label(panel,'')
+        self.worker_art.setAlignment(Qt.AlignCenter)
+        self.worker_art.setFixedHeight(110)
+        self.worker_art.hide()
         panel.addStretch()
         self.preview = button(panel,'Compare frame',self.compare)
         self.save = button(panel,'Export',self.save_as)
@@ -309,6 +365,11 @@ class Window(QWidget):
         self.status = label(line,'')
         line.addStretch()
         label(line,'OFFLINE   /   CPU','small')
+        self.motion = Motion(self)
+        self.motion_button = button(line,'Animate Nox',self.toggle_motion)
+        self.motion_button.setCheckable(True)
+        self.motion_button.setChecked(QSettings('Wave','Desktop').value('animate', True, type=bool))
+        self.motion.start('idle')
         button(line,'About',self.about)
         self.editor.hide()
         self.mark.hide()
@@ -316,9 +377,20 @@ class Window(QWidget):
         self.bar.hide()
         self.status.setText('Your files stay on this computer.')
 
+    def toggle_motion(self, enabled):
+        QSettings('Wave','Desktop').setValue('animate', enabled)
+        if self.path is None:
+            self.motion.start('idle')
+            if not enabled:
+                self.home.art = QPixmap(str(ROOT/'nox.png'))
+                self.home.update()
+        elif self.job:
+            self.motion.start('work')
+            self.worker_art.setVisible(enabled)
+
     def about(self):
         QMessageBox.information(self,'About Wave Desktop',
-            'Wave Desktop 1.2 · WaveSMFA-DyVSR by meylim\nBSD-3-Clause · See bundled notices.\n\n'
+            'Wave Desktop 1.3 · WaveSMFA-DyVSR by meylim\nBSD-3-Clause · See bundled notices.\n\n'
             'Sample: Sol Levante (2020), Netflix / Production I.G.\n'
             'Adapted, downscaled silent excerpts under CC BY 4.0.\n'
             'https://opencontent.netflix.com/\nhttps://creativecommons.org/licenses/by/4.0/')
@@ -351,6 +423,7 @@ class Window(QWidget):
         except Exception as exc:
             QMessageBox.warning(self, 'Cannot open file', str(exc))
             return
+        self.motion.stop()
         self.home.hide()
         self.home.art = QPixmap()
         self.editor.show()
@@ -535,9 +608,13 @@ class Window(QWidget):
             self.begin(target)
 
     def busy(self, value):
+        self.motion.start('work' if value else None)
+        self.worker_art.setVisible(value and self.motion.mode is not None)
         for widget in (self.open,self.sample,self.timeline,self.crop,self.uncrop,self.two,self.four,self.preview,self.save):
             widget.setEnabled(not value)
         self.uncrop.setEnabled(not value and self.box is not None)
+        self.preview.setVisible(not value)
+        self.save.setVisible(not value)
         self.cancel.setVisible(value)
         self.cancel.setEnabled(value)
         self.reveal.hide()
@@ -601,6 +678,7 @@ class Window(QWidget):
             self.stop()
             e.ignore()
         else:
+            self.motion.stop()
             e.accept()
 
 
