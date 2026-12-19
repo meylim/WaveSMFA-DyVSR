@@ -27,3 +27,7 @@ The 24-second GitHub player and the Pages player use a 1280×720 H.264 preview w
 The videos use silent H.264. The detail previews are resized and sampled at 12 fps.
 
 The media remain available under CC BY 4.0. Preserve this attribution when sharing them. No endorsement by Netflix, Production I.G or the Real-ESRGAN authors is implied. Real-ESRGAN weights are available from the [upstream repository](https://github.com/xinntao/Real-ESRGAN) and are excluded from this package.
+
+### Wave Desktop
+
+The sample is a silent 320×180, 12 fps adaptation of the four 540p input excerpts. The PNG is a frame from that sample. The demo records the desktop interface with scripted controls and a pointer overlay. File dialogs and inference waits are omitted. The same Sol Levante attribution and CC BY 4.0 terms apply to the footage.
