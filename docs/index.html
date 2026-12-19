@@ -3,48 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="views/pip.svg">
+<link rel="icon" type="image/png" href="views/nox.png">
 <title>Wave · 4K anime video and image comparison</title>
 <meta name="description" content="Slide between the original anime frame, bicubic scaling, Wave 2× and 4× and the 4K master from Sol Levante.">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#ffefd4;color:#291b2b;font:16px/1.5 system-ui,sans-serif}
-body{border-top:7px solid #f14526}main{width:min(94%,1360px);margin:0 auto 2rem}
+:root{color-scheme:dark;--ink:#0d1426;--panel:#141f39;--edge:#35476d;--gold:#ffbe59;--paper:#fff0d9;--blue:#a6c2ff}
+body{margin:0;background:radial-gradient(ellipse at 75% 0,#1d2b56,transparent 58%) no-repeat 0 0/100% 720px,var(--ink);color:#edf2ff;font:16px/1.5 system-ui,sans-serif}
+main{margin:0 auto 2rem}
 nav,.tools,.links,.switches{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 nav,.links{justify-content:space-between;padding:18px 0}
-a{color:#9d210e;text-underline-offset:4px}
-button,select{background:#fff7e6;padding:10px 14px;border:2px solid #291b2b;border-radius:2px;color:inherit;font:inherit;cursor:pointer}
-button:hover,select:hover{border-color:#e0381c}
-[aria-pressed=true]{color:#291b2b;background:#ffb72d;box-shadow:3px 3px #291b2b}
+a{color:var(--blue);text-underline-offset:4px}
+a:hover{color:var(--gold)}
+button,select{background:#1a294c;padding:10px 14px;border:1px solid var(--edge);border-radius:8px;color:inherit;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:var(--blue)}
+[aria-pressed=true]{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .tools{margin-bottom:14px;justify-content:space-between}
-#frame{position:relative;overflow:hidden;outline:2px solid #291b2b;box-shadow:5px 5px #f14526;background:#291b2b;aspect-ratio:16/9;--pos:50%}
-#frame:focus-within{outline:2px solid #d73a1b}
+#frame{position:relative;overflow:hidden;outline:1px solid var(--edge);border-radius:14px;background:#090f20;aspect-ratio:16/9;--pos:50%}
+#frame:focus-within{outline:2px solid var(--gold)}
 #frame img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
 #frame #left{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 #frame input{margin:0;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
 #bar{position:absolute;height:100%;width:2px;left:var(--pos);background:white;box-shadow:0 0 8px #0006;pointer-events:none}
-#bar:after{content:"↔";position:absolute;top:50%;transform:translate(-50%,-50%);font-size:24px;border-radius:100%;background:#ffb72d;color:#291b2b;line-height:42px;width:42px;text-align:center;box-shadow:0 3px 15px #0005}
-#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ffefd4ef;padding:10px 16px;border-radius:10px}
+#bar:after{content:"↔";position:absolute;top:50%;transform:translate(-50%,-50%);font-size:24px;border-radius:100%;background:var(--gold);color:var(--ink);line-height:42px;width:42px;text-align:center;box-shadow:0 3px 15px #0005}
+#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#141f39ee;padding:10px 16px;border-radius:10px}
 #status:empty{display:none}
-p,footer{color:#514056;font-size:14px}
+p,footer{color:#b2c2e0;font-size:14px}
 p{margin:0 0 18px}
 footer{padding-top:16px;border-top:1px solid #274058}
-label{color:#291b2b;font-size:14px;display:grid;gap:4px}
+label{color:#c3d2ee;font-size:14px;display:grid;gap:4px}
 select{font-size:16px}
 @media(max-width:740px){.switches{width:100%;gap:6px}.switches label{flex:1;min-width:0}select{font-size:13px;width:100%;padding:8px 4px}button,.links{font-size:13px}.links{gap:4px}#bar:after{line-height:30px;width:30px;font-size:19px}}
-:root{--ink:#291b2b;--red:#f14526;--gold:#ffba32;--paper:#ffefd4}
 main{width:min(94%,1120px,max(760px,116vh))}
-nav .brand{display:inline-flex;align-items:center;gap:8px;font:italic 1000 43px/1 Arial,sans-serif;letter-spacing:-3px;text-decoration:none;text-transform:uppercase;text-shadow:3px 2px var(--red);color:var(--ink)}
-nav div{font-weight:650;font-size:15px}
+nav .brand{display:inline-flex;align-items:center;gap:8px;font:italic 1000 43px/1 Arial,sans-serif;letter-spacing:-3px;text-decoration:none;text-transform:uppercase;color:var(--paper)}
+nav div{font-weight:600;font-size:15px}
+nav div a{text-decoration:none}
+nav div a:first-child{background:var(--gold);color:var(--ink);padding:8px 14px;border-radius:9px}
+nav img{width:50px;height:50px}
+@media(max-width:520px){nav{row-gap:16px}nav div{display:flex;justify-content:space-between;width:100%;align-items:center}}
 .slate,.caption,.settings,.transport,.choice{display:flex;align-items:center;justify-content:space-between}
-.slate{font:700 14px/1.1 Consolas,monospace;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;border-top:2px solid var(--ink)}
-.slate b{color:#fff1ce;background:var(--ink);padding:10px 24px 10px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 100%,0 100%)}
-#cinema{background:var(--ink);color:var(--paper);box-shadow:5px 5px var(--red);border:2px solid var(--ink)}
-.screen{position:relative;background:#160f19;cursor:pointer}
+.slate{font:700 13px/1.3 Consolas,monospace;text-transform:uppercase;letter-spacing:1.5px;margin:12px 0 14px;color:#a6bae6;gap:18px}
+.slate b{color:var(--gold)}
+.slate:before{content:"";flex:1;background:var(--edge);height:1px;order:1}
+.slate span{order:2}
+#cinema{background:#090f20;color:var(--paper);overflow:hidden;border-radius:16px;border:1px solid var(--edge);box-shadow:0 12px 32px #03081655}
+#cinema:fullscreen{border:0;border-radius:0}
+.screen{position:relative;background:#090f20;cursor:pointer}
 #film{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;max-height:68vh}
 #cinema:fullscreen{display:flex;flex-direction:column;justify-content:center}
 #cinema:fullscreen #film{max-height:calc(100dvh - 153px)}
-#cinema button{font-weight:700;border-radius:0}
+#cinema button{font-weight:650;border-radius:8px}
 .choice select{display:none}
 #loading:not(:empty){position:absolute;bottom:10px;left:10px;background:var(--ink);color:var(--paper);padding:5px 10px;font-size:14px}
 .transport{gap:12px;padding:4px 10px}
@@ -53,24 +62,24 @@ nav div{font-weight:650;font-size:15px}
 .transport button:hover{color:var(--gold)}
 #time{flex:1;min-width:40px;cursor:pointer;accent-color:var(--gold)}
 #clock{font:15px Consolas,monospace;white-space:nowrap}
-.settings{background:#ffebc5;color:var(--ink);padding:12px 18px;gap:12px}
+.settings{background:var(--panel);color:#d9e5ff;padding:12px 18px;gap:12px}
 .choice{gap:10px}
 .choice>span{font:700 13px Consolas,monospace;text-transform:uppercase;letter-spacing:1px}
-.choice>div{display:flex}
-.choice button{padding:8px 18px;min-width:88px;margin-left:-2px}
-.choice [aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:none}
-.choice [data-mode=wave][aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.choice>div{display:flex;gap:5px}
+.choice button{padding:8px 18px;min-width:88px;margin:0}
+.choice [aria-pressed=true]{background:var(--blue);color:var(--ink);border-color:var(--blue)}
+.choice [data-mode=wave][aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .caption{margin:19px 0 5px;flex-wrap:wrap;font-size:15px;gap:4px}
-#track{color:#a92a13}
+#track{color:var(--gold)}
 #stills{padding-top:22px}
 #stills .slate{margin-bottom:20px}
-@media(max-width:800px){.choice>div{display:none}.choice select{display:block;color:var(--ink);width:100%;font-weight:700}.choice{flex:1;display:grid;gap:4px}.settings{padding:10px}.choice select{font-size:16px;padding:6px}.slate{font-size:11px;letter-spacing:1px}.transport{gap:5px;padding:3px}#clock{font-size:12px}nav .brand{font-size:32px}nav div{font-size:13px}.caption{font-size:14px}#film{max-height:none}}
+@media(max-width:800px){.choice>div{display:none}.choice select{display:block;color:var(--paper);width:100%;font-weight:700}.choice{flex:1;display:grid;gap:4px}.settings{padding:10px}.choice select{font-size:16px;padding:6px}.slate{font-size:11px;letter-spacing:1px}.transport{gap:5px;padding:3px}#clock{font-size:12px}nav .brand{font-size:32px}nav div{font-size:13px}.caption{font-size:14px}#film{max-height:none}}
 @media(max-height:460px) and (orientation:landscape){#cinema:fullscreen #film{max-height:calc(100dvh - 110px)}#cinema:fullscreen .choice>span{display:none}.settings{padding:4px 8px}}
 </style>
 </head>
 <body>
 <main>
-<nav><a class="brand" href="#screening" aria-label="Wave home"><img src="views/pip.svg" width="44" height="44" alt="">Wave</a><div><a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.1.0">Desktop ↓</a>　<a href="#stills">Compare stills</a>　<a href="https://github.com/meylim/WaveSMFA-DyVSR">GitHub ↗</a></div></nav>
+<nav><a class="brand" href="#screening" aria-label="Wave home"><img src="views/nox.png" width="44" height="44" alt="">Wave</a><div><a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.2.0">Desktop ↓</a>　<a href="#stills">Compare stills</a>　<a href="https://github.com/meylim/WaveSMFA-DyVSR">GitHub ↗</a></div></nav>
 <section id="screening" aria-label="Wave video comparison">
 <div class="slate"><b>01　/　Motion</b><span>Sol Levante　·　24 fps</span></div>
 <div id="cinema">

@@ -1,7 +1,7 @@
-<h1 align="center"><img src="docs/views/wave.svg" width="100%" alt="WaveSMFA-DyVSR · Lightweight anime video upscaler"></h1>
+<h1 align="center"><img src="assets/wave-en.jpg" width="100%" alt="WaveSMFA-DyVSR · Lightweight anime video upscaler"></h1>
 
 <p align="center">
-  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.1.0"><b>↓ Wave Desktop</b></a>　·　
+  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.2.0"><b>↓ Wave Desktop</b></a>　·　
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Try Wave</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>4K demo</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Weights · 3.55 MiB</a>　·　
@@ -15,13 +15,13 @@
 
 **[Try the player ↗](https://meylim.github.io/WaveSMFA-DyVSR/)**　Choose 540p or 1080p, then switch between input, bicubic and Wave at the same instant. Pause and use ← or → to step through individual frames.
 
-## <img src="desktop/pip.svg" width="48" alt="Pip" align="center"> Wave Desktop　/　Bring your own footage
+## <img src="docs/views/nox.png" width="48" alt="Nox" align="center"> Wave Desktop　/　Bring your own footage
 
-https://github.com/user-attachments/assets/ff949d21-7280-4f6d-a98a-8cf8cb730b3c
+https://github.com/user-attachments/assets/e430cfb3-7efa-4479-8962-ea83b6af9662
 
-**[Download Wave Desktop](https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.1.0)**　·　[Quick start](desktop/README.md)　·　[Sample clip](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.1.0/Sol-Levante.mp4)
+**[Download Wave Desktop](https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.2.0)**　·　[Quick start](desktop/README.md)　·　[Sample clip](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Sol-Levante.mp4)
 
-[Windows x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.1.0/Wave-Windows-x64.zip)　·　[Mac Apple Silicon](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.1.0/Wave-macOS-AppleSilicon.zip)　·　[Mac Intel](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.1.0/Wave-macOS-Intel.zip)　·　[Linux x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.1.0/Wave-Linux-x64.tar.gz)
+[Windows x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Wave-Windows-x64.zip)　·　[Mac Apple Silicon](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Wave-macOS-AppleSilicon.zip)　·　[Mac Intel](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Wave-macOS-Intel.zip)　·　[Linux x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Wave-Linux-x64.tar.gz)
 
 Drop your video, mark the first and last frames, then use **Crop** to draw the area to keep. Choose **2×** or **4×** and compare before exporting. Playback is muted. Export keeps compatible audio tracks. Everything runs offline on your CPU.
 
@@ -184,3 +184,5 @@ Wave separates low frequencies and detail with a Haar transform. A learned gate 
 ## License and credits
 
 Wave code and weights are released under [BSD-3-Clause](LICENSE). The comparison media are adapted from [Netflix Open Content](https://opencontent.netflix.com/) under [CC BY 4.0](docs/MEDIA.md). Thanks to the [Real-ESRGAN authors](https://github.com/xinntao/Real-ESRGAN) for the Anime 6B baseline. To report an issue, include your GPU, software versions, input dimensions, command and a short sample you have permission to share.
+
+[Nox and the Wave visual identity](docs/BRAND.md)

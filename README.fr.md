@@ -1,7 +1,7 @@
-<h1 align="center"><img src="docs/views/wave.svg" width="100%" alt="WaveSMFA-DyVSR · Super-résolution vidéo pour l’animation japonaise"></h1>
+<h1 align="center"><img src="assets/wave-fr.jpg" width="100%" alt="WaveSMFA-DyVSR · Super-résolution vidéo pour l’animation japonaise"></h1>
 
 <p align="center">
-  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.1.0"><b>↓ Wave Desktop</b></a>　·　
+  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.2.0"><b>↓ Wave Desktop</b></a>　·　
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Tester Wave</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>Vidéo 4K</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Poids · 3,55 Mio</a>　·　
@@ -15,13 +15,13 @@
 
 **[Essayer le lecteur ↗](https://meylim.github.io/WaveSMFA-DyVSR/)**　Choisis 540p ou 1080p, puis passe de l’entrée au bicubique ou à Wave sans perdre ta position. Mets en pause et utilise les flèches ← et → pour avancer image par image.
 
-## <img src="desktop/pip.svg" width="48" alt="Pip" align="center"> Wave Desktop　/　Tes images, tes vidéos
+## <img src="docs/views/nox.png" width="48" alt="Nox" align="center"> Wave Desktop　/　Tes images, tes vidéos
 
-https://github.com/user-attachments/assets/ff949d21-7280-4f6d-a98a-8cf8cb730b3c
+https://github.com/user-attachments/assets/e430cfb3-7efa-4479-8962-ea83b6af9662
 
-**[Télécharger Wave Desktop](https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.1.0)**　·　[Mode d’emploi](desktop/README.md)　·　[Clip d’essai](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.1.0/Sol-Levante.mp4)
+**[Télécharger Wave Desktop](https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.2.0)**　·　[Mode d’emploi](desktop/README.md)　·　[Clip d’essai](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Sol-Levante.mp4)
 
-[Windows x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.1.0/Wave-Windows-x64.zip)　·　[Mac Apple Silicon](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.1.0/Wave-macOS-AppleSilicon.zip)　·　[Mac Intel](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.1.0/Wave-macOS-Intel.zip)　·　[Linux x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.1.0/Wave-Linux-x64.tar.gz)
+[Windows x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Wave-Windows-x64.zip)　·　[Mac Apple Silicon](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Wave-macOS-AppleSilicon.zip)　·　[Mac Intel](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Wave-macOS-Intel.zip)　·　[Linux x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Wave-Linux-x64.tar.gz)
 
 Dépose ta vidéo, marque le début et la fin de l’extrait, puis trace le cadre à garder avec **Crop**. Choisis **×2** ou **×4** et compare avant d’exporter. La lecture de contrôle est muette. L’export conserve les pistes audio compatibles. Tout se passe sur ton CPU, hors ligne.
 
@@ -165,3 +165,5 @@ Mesures sur RTX 3070 8 Go, TensorRT FP16, sans décodage ni encodage. En ×2, An
 Une transformée de Haar sépare les basses fréquences et les détails. Une porte temporelle choisit les informations à conserver de l’image précédente. Douze blocs travaillent à demi-résolution sur chaque axe. La tête DySample ×2 ou ×4 prédit ensuite une correction ajoutée à un agrandissement bilinéaire. Le modèle déployé contient **901 326 paramètres**.
 
 [Documentation scientifique](docs/RESEARCH.md) · [Fiche du modèle](docs/MODEL_CARD.md) · [Résultats CSV](docs/results.csv) · [Licence BSD-3-Clause du code et des poids](LICENSE)
+
+[Nox et l’identité visuelle de Wave](docs/BRAND.md)

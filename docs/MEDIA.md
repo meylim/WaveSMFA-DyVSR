@@ -6,7 +6,7 @@ All demos use excerpts from the SDR UHD 24 fps master. The 540p input uses a 5×
 
 ### Interactive player and posters
 
-The custom player serves six silent H.264 encodes of the same four excerpts, each eight seconds at 24 fps. Switch between 540p and 1080p sources, bicubic enlargement to UHD, and the matching Wave head. The inputs use their native dimensions. Wave and bicubic use 3840×2160. Streams are compressed for playback, so use the lossless stills when comparing fine detail. The linked posters combine crops from Light and Iris with lettering. Wide WebP images are resized previews. All stills and video excerpts follow the attribution above.
+The custom player serves six silent H.264 encodes of the same four excerpts, each eight seconds at 24 fps. Switch between 540p and 1080p sources, bicubic enlargement to UHD, and the matching Wave head. The inputs use their native dimensions. Wave and bicubic use 3840×2160. Streams are compressed for playback, so use the lossless stills when comparing fine detail. The linked posters combine crops from Sky and Forest with lettering. Wide WebP images are resized previews. All stills and video excerpts follow the attribution above.
 
 ### Native players
 
@@ -30,4 +30,4 @@ The media remain available under CC BY 4.0. Preserve this attribution when shari
 
 ### Wave Desktop
 
-The sample is a silent 320×180, 12 fps adaptation of the four 540p input excerpts. The PNG is a frame from that sample. The 1.1 demo imports a local copy of the clip, selects twelve frames, crops and exports at 4×. It records the desktop interface with scripted controls and a pointer overlay. File dialogs and inference waits are omitted. The same Sol Levante attribution and CC BY 4.0 terms apply to the footage.
+The sample is a silent 320×180, 12 fps adaptation of the four 540p input excerpts. The PNG is a frame from that sample. The 1.2 demo imports a local copy of the clip, selects twelve frames, crops and exports at 4×. It records the desktop interface with scripted controls and a pointer overlay. File dialogs and inference waits are omitted. The same Sol Levante attribution and CC BY 4.0 terms apply to the footage.
