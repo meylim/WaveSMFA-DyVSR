@@ -5,7 +5,7 @@
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Tester Wave</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>Vidéo 4K</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Poids · 3,55 Mio</a>　·　
-  <a href="docs/ROADMAP.fr.md">Feuille de route</a>　·　
+  <a href="docs/REPORT.md">Rapport scientifique</a>　·　
   <a href="docs/BENCHMARKS.md">Mesures</a>　·　
   <a href="README.md">English</a>
 </p>
@@ -140,15 +140,25 @@ Regarde les cheveux devant le visage et les reflets dans l’œil. Real-ESRGAN A
 
 Sur les quatre scènes de la démo, l’écart moyen ΔE76 par rapport au master atteint **3,58** pour Wave, **4,01** pour Anime 6B et **3,88** pour le bicubique. Cette mesure inclut la luminosité et les différences de contours. Les 32 images proviennent du même film.
 
-## Limites actuelles et axes d’amélioration
+## Limites de Wave v1
 
 - **Traits fins en ×4.** Sur le [gros plan original de l’œil](assets/iris-reference.png), certains cils et cheveux restent distincts alors qu’ils se confondent dans le rendu. Il faut tester davantage de petits visages, de mèches et de textes, tout en surveillant les dégradés autour des traits.
 - **Diversité des données.** L’entraînement s’appuie sur 2 000 séquences de cinq images issues de 48 vidéos. Deux images consécutives se ressemblent souvent. Enrichir le corpus en styles, transferts anciens, grains et niveaux de compression aiderait à tester la généralisation. Les quatre scènes de la démo viennent du même film.
-- **Temps d’entraînement court.** Les poids publiés correspondent à environ 2 h 18 d’entraînement enregistré. La validation a retenu le pas 6 000 sur les 16 000 de la seconde phase. Pour évaluer l’intérêt d’un entraînement plus long, il faudra comparer plusieurs durées sur un corpus élargi et contrôler les couleurs, les traits et le mouvement sur des scènes inédites. [Détail des durées](docs/RESEARCH.md#training-and-provenance).
+- **Temps d’entraînement court.** Les poids publiés correspondent à environ 2 h 18 d’entraînement enregistré. La validation a retenu le pas 6 000 sur les 16 000 de la seconde phase. Les données d’entraînement restent privées. [Détail des durées](docs/RESEARCH.md#training-and-provenance).
 - **Mouvements discrets.** La réutilisation d’images presque identiques peut figer une bouche. Le filtre vérifie les changements par zones d’environ 16×16 pixels. L’option `--dedup_thresh 0` force le traitement de chaque image. Les dialogues et les panoramiques rapides restent à surveiller.
-- **Performances.** L’objectif est de rester sous un million de paramètres pour les deux échelles réunies et de réduire le temps de calcul sur une carte de 8 Go. En 540p → 4K, le modèle prend 71,76 ms par image. Pour tenir 24 images/s, toute la chaîne devrait tenir en 41,67 ms. La priorité est de mesurer le coût des blocs du réseau et des transferts vidéo avant d’alourdir le modèle.
+- **Performances.** L’objectif est de rester sous un million de paramètres pour les deux échelles réunies et de réduire le temps de calcul sur une carte de 8 Go. En 540p → 4K, le modèle prend 71,76 ms par image. Pour tenir 24 images/s, toute la chaîne devrait tenir en 41,67 ms.
 
-## Performances et fidélité
+## Fidélité en 1080p sur quatre films
+
+**La qualité de la source change le résultat.** Sur *Morevna* en ×2, Wave gagne 1,40 dB de PSNR sur le bicubique après flou et compression JPEG. Sur les mêmes scènes sans dégradation ajoutée, le bicubique gagne 1,76 dB.
+
+[![Écart de PSNR entre Wave et le bicubique selon le film et la dégradation](assets/psnr-1080p.svg)](docs/REPORT.md)
+
+Sur les onze extraits de *Morevna*, *Big Buck Bunny*, *Sintel* et *Sol Levante*, Wave obtient le plus faible écart de couleur moyen ΔE00 pour chaque film aux deux échelles sur les entrées dégradées. Sur les entrées propres, le bicubique l’emporte en ΔE00 et FSRCNN en LPIPS Alex. Ces extraits courts ne permettent pas de conclure à une préférence visuelle.
+
+[Rapport technique et graphiques](docs/REPORT.md) · [Moyennes par film](docs/results-1080p.csv) · [Scores par extrait](docs/clips-1080p.csv)
+
+## Pilote 4K sur Sol Levante
 
 ![Temps GPU et nombre de paramètres](assets/performance.svg)
 
@@ -158,6 +168,8 @@ Sur les quatre scènes de la démo, l’écart moyen ΔE76 par rapport au master
 | 540p ×4 | 71,76 ms | 168,66 ms | 27,66 / 26,38 | 0,3380 / 0,2705 |
 
 Mesures sur RTX 3070 8 Go, TensorRT FP16, sans décodage ni encodage. En ×2, Anime 6B calcule une image ×4 par tuiles, ensuite réduite en 4K. Ce redimensionnement est exclu du chronométrage. En ×4 dégradé, Anime 6B obtient un meilleur LPIPS. Sur les entrées propres, le bicubique obtient les meilleurs PSNR et SSIM. [Protocole complet](docs/BENCHMARKS.md).
+
+**Répétition sur les mêmes pixels.** Les 60 valeurs de qualité concordent à l’arrondi près. En ×4 dégradé, la seconde mesure donne 71,84 ms pour Wave et 170,84 ms pour Anime 6B. [Résultats de la répétition](docs/REPORT.md#separate-4k-repeat).
 
 [![Architecture et recherche](assets/paper-fr.jpg)](docs/RESEARCH.md)
 

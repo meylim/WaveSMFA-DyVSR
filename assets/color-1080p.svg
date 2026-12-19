@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="812" viewBox="0 0 1200 812" font-family="Arial, sans-serif">
+<title>Color difference   /   ΔE00 · 1080p</title>
+<rect width="1200" height="812" rx="14" fill="#141f39"/>
+<text x="38" y="53" fill="#fff0d9" font-size="34" font-weight="700">Color difference   /   ΔE00</text>
+<text x="38" y="91" fill="#bac9ed" font-size="22" font-weight="400">Degraded inputs   ·   SDR, assumed sRGB   ·   Sampled CIEDE2000</text>
+<text x="38" y="136" fill="#ffbe59" font-size="23" font-weight="700">●  Wave</text>
+<text x="253" y="136" fill="#92b3ff" font-size="23" font-weight="700">●  Anime 6B</text>
+<text x="468" y="136" fill="#78dbce" font-size="23" font-weight="700">●  FSRCNN</text>
+<text x="683" y="136" fill="#ebd9ce" font-size="23" font-weight="700">●  Bicubic</text>
+<text x="234" y="190" fill="#fff0d9" font-size="23" font-weight="700">540p → 1080p   /   2×</text>
+<text x="38" y="248" fill="#fff0d9" font-size="22" font-weight="700">Morevna</text>
+<text x="38" y="278" fill="#bac9ed" font-size="19" font-weight="400">3 clips</text>
+<rect x="234" y="216" width="92.85" height="15" rx="4" fill="#ffbe59"/>
+<text x="337" y="231" fill="#ffbe59" font-size="19" font-weight="400">1.0828</text>
+<rect x="234" y="245" width="124.77" height="15" rx="4" fill="#92b3ff"/>
+<text x="369" y="260" fill="#92b3ff" font-size="19" font-weight="400">1.4551</text>
+<rect x="234" y="274" width="97.59" height="15" rx="4" fill="#78dbce"/>
+<text x="342" y="289" fill="#78dbce" font-size="19" font-weight="400">1.1381</text>
+<rect x="234" y="303" width="98.35" height="15" rx="4" fill="#ebd9ce"/>
+<text x="342" y="318" fill="#ebd9ce" font-size="19" font-weight="400">1.1469</text>
+<text x="38" y="386" fill="#fff0d9" font-size="22" font-weight="700">Big Buck Bunny</text>
+<text x="38" y="416" fill="#bac9ed" font-size="19" font-weight="400">3 clips</text>
+<rect x="234" y="354" width="148.19" height="15" rx="4" fill="#ffbe59"/>
+<text x="392" y="369" fill="#ffbe59" font-size="19" font-weight="400">1.7281</text>
+<rect x="234" y="383" width="194.00" height="15" rx="4" fill="#92b3ff"/>
+<text x="438" y="398" fill="#92b3ff" font-size="19" font-weight="400">2.2624</text>
+<rect x="234" y="412" width="160.77" height="15" rx="4" fill="#78dbce"/>
+<text x="405" y="427" fill="#78dbce" font-size="19" font-weight="400">1.8749</text>
+<rect x="234" y="441" width="162.73" height="15" rx="4" fill="#ebd9ce"/>
+<text x="407" y="456" fill="#ebd9ce" font-size="19" font-weight="400">1.8978</text>
+<text x="38" y="524" fill="#fff0d9" font-size="22" font-weight="700">Sintel</text>
+<text x="38" y="554" fill="#bac9ed" font-size="19" font-weight="400">3 clips</text>
+<rect x="234" y="492" width="86.40" height="15" rx="4" fill="#ffbe59"/>
+<text x="330" y="507" fill="#ffbe59" font-size="19" font-weight="400">1.0076</text>
+<rect x="234" y="521" width="108.81" height="15" rx="4" fill="#92b3ff"/>
+<text x="353" y="536" fill="#92b3ff" font-size="19" font-weight="400">1.2689</text>
+<rect x="234" y="550" width="88.04" height="15" rx="4" fill="#78dbce"/>
+<text x="332" y="565" fill="#78dbce" font-size="19" font-weight="400">1.0267</text>
+<rect x="234" y="579" width="89.15" height="15" rx="4" fill="#ebd9ce"/>
+<text x="333" y="594" fill="#ebd9ce" font-size="19" font-weight="400">1.0397</text>
+<text x="38" y="662" fill="#fff0d9" font-size="22" font-weight="700">Sol Levante</text>
+<text x="38" y="692" fill="#bac9ed" font-size="19" font-weight="400">2 clips</text>
+<rect x="234" y="630" width="226.13" height="15" rx="4" fill="#ffbe59"/>
+<text x="470" y="645" fill="#ffbe59" font-size="19" font-weight="400">2.6371</text>
+<rect x="234" y="659" width="256.36" height="15" rx="4" fill="#92b3ff"/>
+<text x="500" y="674" fill="#92b3ff" font-size="19" font-weight="400">2.9896</text>
+<rect x="234" y="688" width="230.78" height="15" rx="4" fill="#78dbce"/>
+<text x="475" y="703" fill="#78dbce" font-size="19" font-weight="400">2.6913</text>
+<rect x="234" y="717" width="230.92" height="15" rx="4" fill="#ebd9ce"/>
+<text x="475" y="732" fill="#ebd9ce" font-size="19" font-weight="400">2.6929</text>
+<text x="710" y="190" fill="#fff0d9" font-size="23" font-weight="700">270p → 1080p   /   4×</text>
+<rect x="710" y="216" width="147.02" height="15" rx="4" fill="#ffbe59"/>
+<text x="867" y="231" fill="#ffbe59" font-size="19" font-weight="400">1.7145</text>
+<rect x="710" y="245" width="152.21" height="15" rx="4" fill="#92b3ff"/>
+<text x="872" y="260" fill="#92b3ff" font-size="19" font-weight="400">1.7750</text>
+<rect x="710" y="274" width="173.21" height="15" rx="4" fill="#78dbce"/>
+<text x="893" y="289" fill="#78dbce" font-size="19" font-weight="400">2.0200</text>
+<rect x="710" y="303" width="170.31" height="15" rx="4" fill="#ebd9ce"/>
+<text x="890" y="318" fill="#ebd9ce" font-size="19" font-weight="400">1.9861</text>
+<rect x="710" y="354" width="245.99" height="15" rx="4" fill="#ffbe59"/>
+<text x="966" y="369" fill="#ffbe59" font-size="19" font-weight="400">2.8687</text>
+<rect x="710" y="383" width="274.19" height="15" rx="4" fill="#92b3ff"/>
+<text x="994" y="398" fill="#92b3ff" font-size="19" font-weight="400">3.1976</text>
+<rect x="710" y="412" width="277.19" height="15" rx="4" fill="#78dbce"/>
+<text x="997" y="427" fill="#78dbce" font-size="19" font-weight="400">3.2325</text>
+<rect x="710" y="441" width="276.15" height="15" rx="4" fill="#ebd9ce"/>
+<text x="996" y="456" fill="#ebd9ce" font-size="19" font-weight="400">3.2204</text>
+<rect x="710" y="492" width="139.46" height="15" rx="4" fill="#ffbe59"/>
+<text x="859" y="507" fill="#ffbe59" font-size="19" font-weight="400">1.6263</text>
+<rect x="710" y="521" width="158.05" height="15" rx="4" fill="#92b3ff"/>
+<text x="878" y="536" fill="#92b3ff" font-size="19" font-weight="400">1.8432</text>
+<rect x="710" y="550" width="147.59" height="15" rx="4" fill="#78dbce"/>
+<text x="868" y="565" fill="#78dbce" font-size="19" font-weight="400">1.7212</text>
+<rect x="710" y="579" width="146.40" height="15" rx="4" fill="#ebd9ce"/>
+<text x="866" y="594" fill="#ebd9ce" font-size="19" font-weight="400">1.7073</text>
+<rect x="710" y="630" width="303.72" height="15" rx="4" fill="#ffbe59"/>
+<text x="1024" y="645" fill="#ffbe59" font-size="19" font-weight="400">3.5420</text>
+<rect x="710" y="659" width="325.01" height="15" rx="4" fill="#92b3ff"/>
+<text x="1045" y="674" fill="#92b3ff" font-size="19" font-weight="400">3.7902</text>
+<rect x="710" y="688" width="311.76" height="15" rx="4" fill="#78dbce"/>
+<text x="1032" y="703" fill="#78dbce" font-size="19" font-weight="400">3.6357</text>
+<rect x="710" y="717" width="312.90" height="15" rx="4" fill="#ebd9ce"/>
+<text x="1033" y="732" fill="#ebd9ce" font-size="19" font-weight="400">3.6490</text>
+<text x="38" y="784" fill="#bac9ed" font-size="20" font-weight="400">Lower is closer to the reference   /   Same scale in both columns   /   Mean by film</text>
+</svg>

@@ -5,7 +5,7 @@
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Try Wave</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>4K demo</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Weights · 3.55 MiB</a>　·　
-  <a href="docs/ROADMAP.md">Roadmap</a>　·　
+  <a href="docs/REPORT.md">Technical report</a>　·　
   <a href="docs/BENCHMARKS.md">Benchmarks</a>　·　
   <a href="README.fr.md">Français</a>
 </p>
@@ -149,15 +149,25 @@ In the shaded bark, follow the thin hatching inside the knots. Anime 6B smooths 
 
 On 32 frames from these four shots, mean color distance to the 4K master was **3.58 ΔE76 for Wave**, 4.01 for Anime 6B and 3.88 for bicubic. Lower is closer. This includes lightness and edge differences. [Color protocol and chart](docs/BENCHMARKS.md#color-check-on-the-demo).
 
-## Current limits and what to improve
+## Wave v1 limitations
 
 - **Fine lines at 4×.** The [original eye crop](assets/iris-reference.png) shows individual lashes and strands that merge in the output. Test more close-ups, small faces and lettering, checking that sharper lines do not change the surrounding gradients.
 - **Training coverage.** Wave trained on 2,000 five-frame sequences from 48 videos. Adjacent frames share much of their content. More distinct styles, older transfers, grain and compression levels would broaden coverage. The four demo shots all come from one film.
-- **Short training run.** The released weights come from about 2 h 18 min of logged training. Validation selected step 6,000 of the 16,000-step second stage. The next experiment should compare longer runs on a broader dataset using held-out shots for color, line detail and motion. [Training breakdown](docs/RESEARCH.md#training-and-provenance).
+- **Short training run.** The released weights come from about 2 h 18 min of logged training. Validation selected step 6,000 of the 16,000-step second stage. Training data remain private. [Training breakdown](docs/RESEARCH.md#training-and-provenance).
 - **Motion.** Small mouth movements can disappear when near-duplicate frames are reused. The video tool checks local changes in roughly 16×16 regions. Use `--dedup_thresh 0` for every frame. Dialogue and fast pans are useful regression tests.
-- **Speed.** The goal is to keep both scales under one million deployed parameters and reduce processing time on an 8 GB GPU. At 540p → 4K, active inference takes 71.76 ms. Sustaining 24 fps would allow only 41.67 ms for the entire frame. Profile the feature blocks and video transfers before adding more computation.
+- **Speed.** The goal is to keep both scales under one million deployed parameters and reduce processing time on an 8 GB GPU. At 540p → 4K, active inference takes 71.76 ms. Sustaining 24 fps would allow only 41.67 ms for the entire frame.
 
-## Performance and fidelity
+## 1080p fidelity across four films
+
+**Source quality changes the outcome.** On *Morevna* at 2×, Wave gained 1.40 dB PSNR over bicubic after blur and JPEG compression. On the same scenes without added degradation, bicubic led by 1.76 dB.
+
+[![PSNR difference between Wave and bicubic by film, scale and degradation](assets/psnr-1080p.svg)](docs/REPORT.md)
+
+Across eleven clips from *Morevna*, *Big Buck Bunny*, *Sintel* and *Sol Levante*, Wave had the lowest mean color error (ΔE00) for each film at both scales on degraded inputs. On clean inputs, bicubic led on ΔE00 and FSRCNN on LPIPS Alex. These short excerpts cannot establish viewer preference.
+
+[Technical report and charts](docs/REPORT.md) · [Film means](docs/results-1080p.csv) · [Clip scores](docs/clips-1080p.csv)
+
+## 4K pilot on Sol Levante
 
 ![GPU time and model size compared with Real-ESRGAN Anime 6B](assets/performance.svg)
 
@@ -173,6 +183,8 @@ Wave has about 80% fewer deployed parameters than Anime 6B (901,326 vs 4,467,779
 **Which one should you use?** Try Wave for lower compute cost and restrained contours. If the source is extremely soft and you prefer stronger ink lines, compare Anime 6B first. It scores better on both LPIPS variants at degraded 4×. On clean inputs, bicubic wins PSNR and SSIM. These results cover two short excerpts from one film.
 
 [Full results, clean inputs and protocol](docs/BENCHMARKS.md) · [CSV](docs/results.csv)
+
+**Matched-input repeat.** All 60 quality values agreed within rounding. The second degraded 4× run measured 71.84 ms for Wave and 170.84 ms for Anime 6B. [Repeat results](docs/REPORT.md#separate-4k-repeat).
 
 [![Architecture and research](assets/paper-en.jpg)](docs/RESEARCH.md)
 

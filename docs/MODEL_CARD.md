@@ -2,6 +2,10 @@
 
 [Overview](../README.md) · [Architecture and training](RESEARCH.md) · [Evaluation](BENCHMARKS.md) · [Video inference](VIDEO.md)
 
+[Four-film technical report](REPORT.md) · [1080p scores](results-1080p.csv) · [4K repeat](results-4k-repeat.csv)
+
+Wave v1 showed lower color error on synthetically degraded inputs than on competing reconstructions of the same inputs. Bicubic had lower color error on clean input. The private training corpus and incomplete provenance records limit independent verification. See [training and provenance](RESEARCH.md#training-and-provenance).
+
 | Field | Release |
 |---|---|
 | Maintainer | [meylim](https://github.com/meylim) |

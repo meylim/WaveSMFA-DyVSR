@@ -4,7 +4,7 @@
 
 **Question.** On unseen animation titles, can a compact causal model reduce compute while keeping the original color, stroke weight and small facial movements?
 
-**Starting point.** Wave v1 has 901,326 deployed parameters. On the two degraded 4× restoration clips from one title, Wave used 71.76 ms of GPU inference per frame versus 168.66 ms for Anime 6B. Anime 6B had lower LPIPS Alex (0.2705 versus 0.3380). Bicubic had the highest PSNR on clean inputs. The separate color check covers four shots. These results establish a pilot only. Desktop CPU export needs separate measurements.
+The [Wave v1 technical report](REPORT.md) covers eleven clips from four films at 1080p and a repeat of the original 4K pilot. Desktop CPU export times remain unmeasured.
 
 ## Milestones and acceptance criteria
 
@@ -24,4 +24,4 @@ Select a held-out clip with a still background and changing lips. Annotate mouth
 
 Report PSNR, SSIM, LPIPS, CIE76 and temporal error beside median and p95 latency, peak memory and model size. Record resolution, precision, warm-up, decoding and encoding costs. Use titles as resampling units. A single title cannot support a cross-title confidence interval.
 
-**Current status.** File inventory prepared. Independent replication, broader benchmarks, panel results, manuscript submission and archival identifiers remain pending.
+**Current status.** Local repeat and per-clip scores published. Training provenance remains incomplete. Independent replication and blinded evaluation are outstanding. No manuscript has been submitted.

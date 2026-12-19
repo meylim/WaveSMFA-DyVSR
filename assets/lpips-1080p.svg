@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="812" viewBox="0 0 1200 812" font-family="Arial, sans-serif">
+<title>Perceptual distance   /   LPIPS Alex · 1080p</title>
+<rect width="1200" height="812" rx="14" fill="#141f39"/>
+<text x="38" y="53" fill="#fff0d9" font-size="34" font-weight="700">Perceptual distance   /   LPIPS Alex</text>
+<text x="38" y="91" fill="#bac9ed" font-size="22" font-weight="400">Degraded inputs   ·   Tiled evaluation   ·   A proxy for perception, without human ratings</text>
+<text x="38" y="136" fill="#ffbe59" font-size="23" font-weight="700">●  Wave</text>
+<text x="253" y="136" fill="#92b3ff" font-size="23" font-weight="700">●  Anime 6B</text>
+<text x="468" y="136" fill="#78dbce" font-size="23" font-weight="700">●  FSRCNN</text>
+<text x="683" y="136" fill="#ebd9ce" font-size="23" font-weight="700">●  Bicubic</text>
+<text x="234" y="190" fill="#fff0d9" font-size="23" font-weight="700">540p → 1080p   /   2×</text>
+<text x="38" y="248" fill="#fff0d9" font-size="22" font-weight="700">Morevna</text>
+<text x="38" y="278" fill="#bac9ed" font-size="19" font-weight="400">3 clips</text>
+<rect x="234" y="216" width="18.52" height="15" rx="4" fill="#ffbe59"/>
+<text x="263" y="231" fill="#ffbe59" font-size="19" font-weight="400">0.0324</text>
+<rect x="234" y="245" width="39.01" height="15" rx="4" fill="#92b3ff"/>
+<text x="283" y="260" fill="#92b3ff" font-size="19" font-weight="400">0.0682</text>
+<rect x="234" y="274" width="34.79" height="15" rx="4" fill="#78dbce"/>
+<text x="279" y="289" fill="#78dbce" font-size="19" font-weight="400">0.0609</text>
+<rect x="234" y="303" width="41.33" height="15" rx="4" fill="#ebd9ce"/>
+<text x="285" y="318" fill="#ebd9ce" font-size="19" font-weight="400">0.0723</text>
+<text x="38" y="386" fill="#fff0d9" font-size="22" font-weight="700">Big Buck Bunny</text>
+<text x="38" y="416" fill="#bac9ed" font-size="19" font-weight="400">3 clips</text>
+<rect x="234" y="354" width="58.51" height="15" rx="4" fill="#ffbe59"/>
+<text x="303" y="369" fill="#ffbe59" font-size="19" font-weight="400">0.1023</text>
+<rect x="234" y="383" width="84.91" height="15" rx="4" fill="#92b3ff"/>
+<text x="329" y="398" fill="#92b3ff" font-size="19" font-weight="400">0.1485</text>
+<rect x="234" y="412" width="79.97" height="15" rx="4" fill="#78dbce"/>
+<text x="324" y="427" fill="#78dbce" font-size="19" font-weight="400">0.1399</text>
+<rect x="234" y="441" width="85.80" height="15" rx="4" fill="#ebd9ce"/>
+<text x="330" y="456" fill="#ebd9ce" font-size="19" font-weight="400">0.1501</text>
+<text x="38" y="524" fill="#fff0d9" font-size="22" font-weight="700">Sintel</text>
+<text x="38" y="554" fill="#bac9ed" font-size="19" font-weight="400">3 clips</text>
+<rect x="234" y="492" width="43.94" height="15" rx="4" fill="#ffbe59"/>
+<text x="288" y="507" fill="#ffbe59" font-size="19" font-weight="400">0.0769</text>
+<rect x="234" y="521" width="64.36" height="15" rx="4" fill="#92b3ff"/>
+<text x="308" y="536" fill="#92b3ff" font-size="19" font-weight="400">0.1126</text>
+<rect x="234" y="550" width="58.88" height="15" rx="4" fill="#78dbce"/>
+<text x="303" y="565" fill="#78dbce" font-size="19" font-weight="400">0.1030</text>
+<rect x="234" y="579" width="61.84" height="15" rx="4" fill="#ebd9ce"/>
+<text x="306" y="594" fill="#ebd9ce" font-size="19" font-weight="400">0.1082</text>
+<text x="38" y="662" fill="#fff0d9" font-size="22" font-weight="700">Sol Levante</text>
+<text x="38" y="692" fill="#bac9ed" font-size="19" font-weight="400">2 clips</text>
+<rect x="234" y="630" width="154.47" height="15" rx="4" fill="#ffbe59"/>
+<text x="398" y="645" fill="#ffbe59" font-size="19" font-weight="400">0.2702</text>
+<rect x="234" y="659" width="107.93" height="15" rx="4" fill="#92b3ff"/>
+<text x="352" y="674" fill="#92b3ff" font-size="19" font-weight="400">0.1888</text>
+<rect x="234" y="688" width="173.26" height="15" rx="4" fill="#78dbce"/>
+<text x="417" y="703" fill="#78dbce" font-size="19" font-weight="400">0.3031</text>
+<rect x="234" y="717" width="183.62" height="15" rx="4" fill="#ebd9ce"/>
+<text x="428" y="732" fill="#ebd9ce" font-size="19" font-weight="400">0.3212</text>
+<text x="710" y="190" fill="#fff0d9" font-size="23" font-weight="700">270p → 1080p   /   4×</text>
+<rect x="710" y="216" width="42.96" height="15" rx="4" fill="#ffbe59"/>
+<text x="763" y="231" fill="#ffbe59" font-size="19" font-weight="400">0.0751</text>
+<rect x="710" y="245" width="47.90" height="15" rx="4" fill="#92b3ff"/>
+<text x="768" y="260" fill="#92b3ff" font-size="19" font-weight="400">0.0838</text>
+<rect x="710" y="274" width="88.21" height="15" rx="4" fill="#78dbce"/>
+<text x="808" y="289" fill="#78dbce" font-size="19" font-weight="400">0.1543</text>
+<rect x="710" y="303" width="112.93" height="15" rx="4" fill="#ebd9ce"/>
+<text x="833" y="318" fill="#ebd9ce" font-size="19" font-weight="400">0.1975</text>
+<rect x="710" y="354" width="125.61" height="15" rx="4" fill="#ffbe59"/>
+<text x="846" y="369" fill="#ffbe59" font-size="19" font-weight="400">0.2197</text>
+<rect x="710" y="383" width="124.61" height="15" rx="4" fill="#92b3ff"/>
+<text x="845" y="398" fill="#92b3ff" font-size="19" font-weight="400">0.2180</text>
+<rect x="710" y="412" width="155.35" height="15" rx="4" fill="#78dbce"/>
+<text x="875" y="427" fill="#78dbce" font-size="19" font-weight="400">0.2718</text>
+<rect x="710" y="441" width="193.47" height="15" rx="4" fill="#ebd9ce"/>
+<text x="913" y="456" fill="#ebd9ce" font-size="19" font-weight="400">0.3384</text>
+<rect x="710" y="492" width="76.25" height="15" rx="4" fill="#ffbe59"/>
+<text x="796" y="507" fill="#ffbe59" font-size="19" font-weight="400">0.1334</text>
+<rect x="710" y="521" width="84.21" height="15" rx="4" fill="#92b3ff"/>
+<text x="804" y="536" fill="#92b3ff" font-size="19" font-weight="400">0.1473</text>
+<rect x="710" y="550" width="100.56" height="15" rx="4" fill="#78dbce"/>
+<text x="821" y="565" fill="#78dbce" font-size="19" font-weight="400">0.1759</text>
+<rect x="710" y="579" width="125.95" height="15" rx="4" fill="#ebd9ce"/>
+<text x="846" y="594" fill="#ebd9ce" font-size="19" font-weight="400">0.2203</text>
+<rect x="710" y="630" width="255.53" height="15" rx="4" fill="#ffbe59"/>
+<text x="976" y="645" fill="#ffbe59" font-size="19" font-weight="400">0.4470</text>
+<rect x="710" y="659" width="192.69" height="15" rx="4" fill="#92b3ff"/>
+<text x="913" y="674" fill="#92b3ff" font-size="19" font-weight="400">0.3371</text>
+<rect x="710" y="688" width="280.13" height="15" rx="4" fill="#78dbce"/>
+<text x="1000" y="703" fill="#78dbce" font-size="19" font-weight="400">0.4900</text>
+<rect x="710" y="717" width="326.21" height="15" rx="4" fill="#ebd9ce"/>
+<text x="1046" y="732" fill="#ebd9ce" font-size="19" font-weight="400">0.5706</text>
+<text x="38" y="784" fill="#bac9ed" font-size="20" font-weight="400">Lower is closer to the reference   /   Same scale in both columns   /   Mean by film</text>
+</svg>

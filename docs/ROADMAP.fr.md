@@ -4,7 +4,7 @@
 
 **Question de recherche** — Sur des œuvres inédites, Wave peut-il réduire le coût de calcul tout en respectant les couleurs, l’épaisseur des traits et les petits mouvements du visage ?
 
-Les mesures actuelles de restauration portent sur deux extraits d’une seule œuvre. En ×4 dégradé, Wave prend 71,76 ms par image sur GPU contre 168,66 ms pour Anime 6B. Ce dernier obtient un meilleur LPIPS Alex. Sur les entrées propres, le bicubique obtient le meilleur PSNR. Le contrôle des couleurs porte séparément sur quatre plans. Ces résultats pilotes ne permettent pas de conclure à une supériorité générale.
+Le [rapport technique de Wave v1](REPORT.md) couvre onze extraits de quatre films en 1080p et une répétition du pilote 4K. Les mesures de temps GPU ne couvrent pas les exports sur processeur.
 
 | Étape | Livrable attendu et condition de passage |
 | --- | --- |
@@ -18,4 +18,4 @@ Les mesures actuelles de restauration portent sur deux extraits d’une seule œ
 
 **Premier test proposé.** Isoler une scène où seule la bouche bouge, une pause immobile et une coupe franche. Comparer Wave avec et sans mémoire temporelle. Contrôler chaque horodatage, mesurer le mouvement des lèvres et le scintillement du fond face au master, puis examiner les traces éventuelles après la coupe. Publier aussi les séquences où Wave échoue.
 
-Les étapes P1 à P6 restent à valider. Aucun article n’a été soumis dans le cadre de cette feuille de route.
+**Bilan de la v1.** Les mesures locales et les tableaux par extrait sont disponibles. La vérification complète de la provenance, la réplication indépendante et les tests en aveugle restent ouverts. Aucun article soumis.

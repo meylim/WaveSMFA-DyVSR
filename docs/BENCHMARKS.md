@@ -1,4 +1,6 @@
-# Wave vs Real-ESRGAN Anime 6B
+# Wave v1 · 4K pilot and demo color check
+
+**Looking for the latest results?** See the [four-film 1080p report](REPORT.md), [color and perceptual charts](REPORT.md#color-and-perceptual-distance) and [4K repeat](REPORT.md#separate-4k-repeat). The original measurements below are preserved for comparison.
 
 [Overview](../README.md) · [Raw results](results.csv) · [Why the model behaves this way](RESEARCH.md)
 
