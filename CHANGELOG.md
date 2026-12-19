@@ -2,7 +2,13 @@
 
 [Get the desktop app](https://meylim.github.io/WaveSMFA-DyVSR/download.html) · [All GitHub releases](https://github.com/meylim/WaveSMFA-DyVSR/releases)
 
-The model and desktop app have separate version numbers.
+Wave v1, Wave Desktop and Wave Local are versioned independently.
+
+## Wave Local 0.2.0
+
+- [Python wheel and setup guide](https://meylim.github.io/WaveSMFA-DyVSR/integrations.html) with verified downloads from [Hugging Face](https://huggingface.co/Sajidla/WaveSMFA-DyVSR).
+- [ComfyUI image and video workflows and VapourSynth example](integrations/README.md).
+- Wave v1 weights are unchanged.
 
 ## Documentation and website
 

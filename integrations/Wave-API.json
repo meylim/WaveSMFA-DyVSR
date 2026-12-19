@@ -1,0 +1,29 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "wave-test.png"
+    }
+  },
+  "2": {
+    "class_type": "WaveLocalUpscale",
+    "inputs": {
+      "images": [
+        "1",
+        0
+      ],
+      "scale": "2x",
+      "mode": "independent"
+    }
+  },
+  "3": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "2",
+        0
+      ],
+      "filename_prefix": "Wave"
+    }
+  }
+}

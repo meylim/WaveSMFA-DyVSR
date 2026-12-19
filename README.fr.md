@@ -8,6 +8,7 @@
   <a href="docs/REPORT.md">Rapport scientifique</a>　·　
   <a href="docs/BENCHMARKS.md">Mesures</a>　·　
   <a href="README.md">English</a>
+　·　<a href="https://huggingface.co/Sajidla/WaveSMFA-DyVSR">Hugging Face</a>　·　<a href="https://meylim.github.io/WaveSMFA-DyVSR/integrations.html">Intégrations</a>
 </p>
 
 **WaveSMFA-DyVSR** agrandit les vidéos d’animation en **×2 et ×4** avec un seul modèle récurrent de **901 326 paramètres**. Le but est de conserver la palette, la douceur des éclairages et l’épaisseur du trait avec un coût de calcul réduit.
@@ -27,6 +28,12 @@ https://github.com/user-attachments/assets/52c93414-e624-4336-8d9e-ad6289a10db3
 Dépose ta vidéo, marque le début et la fin de l’extrait, puis trace le cadre à garder avec **Crop**. Choisis **×2** ou **×4** et compare avant d’exporter. La lecture de contrôle est muette. L’export conserve les pistes audio compatibles. Tout se passe sur ton CPU, hors ligne.
 
 *Capture de l’application avec [Sol Levante](docs/MEDIA.md). Sélection des fichiers et attentes raccourcies. Les exports HD peuvent être longs. Archives sans signature d’éditeur.*
+
+## Wave Local　/　Python · ComfyUI · VapourSynth
+
+[Installer Wave Local](https://meylim.github.io/WaveSMFA-DyVSR/integrations.html) · [Télécharger le kit](https://meylim.github.io/WaveSMFA-DyVSR/downloads/Wave-Local-0.2.0.zip) · [Guide technique](integrations/README.md)
+
+Sur CPU, `Wave.from_pretrained(scale=2)` télécharge et vérifie le fichier ONNX depuis [Hugging Face](https://huggingface.co/Sajidla/WaveSMFA-DyVSR). Choisis 4 pour le ×4. Les deux exports utilisent un état entre les images. Le kit inclut les workflows ComfyUI et un exemple VapourSynth. Les poids sont disponibles séparément.
 
 ## Projection　/　Quatre scènes en mouvement
 

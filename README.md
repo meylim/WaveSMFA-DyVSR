@@ -8,6 +8,7 @@
   <a href="docs/REPORT.md">Technical report</a>　·　
   <a href="docs/BENCHMARKS.md">Benchmarks</a>　·　
   <a href="README.fr.md">Français</a>
+　·　<a href="https://huggingface.co/Sajidla/WaveSMFA-DyVSR">Hugging Face</a>　·　<a href="https://meylim.github.io/WaveSMFA-DyVSR/integrations.html">Integrations</a>
 </p>
 
 **WaveSMFA-DyVSR** is a lightweight **2× and 4× anime video upscaler**. One recurrent model with **901,326 deployed parameters** aims to preserve the original palette, soft lighting and line weight while keeping inference costs low.
@@ -27,6 +28,12 @@ https://github.com/user-attachments/assets/52c93414-e624-4336-8d9e-ad6289a10db3
 Drop your video, mark the first and last frames, then use **Crop** to draw the area to keep. Choose **2×** or **4×** and compare before exporting. Playback is muted. Export keeps compatible audio tracks. Everything runs offline on your CPU.
 
 *App capture featuring [Sol Levante](docs/MEDIA.md). File selection and wait times shortened. HD exports can take time. Packages have no verified publisher signature.*
+
+## Wave Local　/　Python · ComfyUI · VapourSynth
+
+[Install Wave Local](https://meylim.github.io/WaveSMFA-DyVSR/integrations.html) · [Download kit](https://meylim.github.io/WaveSMFA-DyVSR/downloads/Wave-Local-0.2.0.zip) · [Technical guide](integrations/README.md)
+
+On CPU, `Wave.from_pretrained(scale=2)` downloads and verifies the ONNX graph from [Hugging Face](https://huggingface.co/Sajidla/WaveSMFA-DyVSR). Use 4 for 4×. Both exports require recurrent state. The kit includes ComfyUI workflows and a VapourSynth example. Weights are available separately.
 
 ## Screening　/　Four scenes in motion
 
