@@ -10,3 +10,9 @@ outputs/
 !docs/views/screening.mp4
 *.tmp
 .env
+!docs/film/in540.mp4
+!docs/film/in1080.mp4
+!docs/film/bi540.mp4
+!docs/film/bi1080.mp4
+!docs/film/wave540.mp4
+!docs/film/wave1080.mp4
