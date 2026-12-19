@@ -13,6 +13,8 @@
 
 **WaveSMFA-DyVSR** agrandit les vidéos d’animation en **×2 et ×4** avec un seul modèle récurrent de **901 326 paramètres**. Le but est de conserver la palette, la douceur des éclairages et l’épaisseur du trait avec un coût de calcul réduit.
 
+**Wave v1 est une preuve de concept (PoC).** Il a fallu environ **2 h 18 d’entraînement** pour obtenir les poids publiés. L’expérience complète a duré [5 h 04 d’entraînement enregistré](docs/RESEARCH.md#training-and-provenance), essais ultérieurs compris. Je travaille déjà sur une version améliorée.
+
 [![Tester le lecteur Wave et comparer les six versions](assets/player-fr.jpg)](https://meylim.github.io/WaveSMFA-DyVSR/)
 
 **[Essayer le lecteur ↗](https://meylim.github.io/WaveSMFA-DyVSR/)**　Choisis 540p ou 1080p, puis passe de l’entrée au bicubique ou à Wave sans perdre ta position. Mets en pause et utilise les flèches ← et → pour avancer image par image.
@@ -193,3 +195,7 @@ Une transformée de Haar sépare les basses fréquences et les détails. Une por
 [Nox et l’identité visuelle de Wave](docs/BRAND.md)
 
 [Aide et FAQ](https://meylim.github.io/WaveSMFA-DyVSR/download.html#faq) · [Historique](CHANGELOG.md) · [Discussions](https://github.com/meylim/WaveSMFA-DyVSR/discussions) · [Signaler un problème](https://github.com/meylim/WaveSMFA-DyVSR/issues/new/choose)
+
+## Suivre mes projets
+
+[Abonne-toi à mon profil GitHub](https://github.com/meylim) pour suivre les progrès de Wave et découvrir mes autres projets dès leur publication.

@@ -13,6 +13,8 @@
 
 **WaveSMFA-DyVSR** is a lightweight **2× and 4× anime video upscaler**. One recurrent model with **901,326 deployed parameters** aims to preserve the original palette, soft lighting and line weight while keeping inference costs low.
 
+**Wave v1 is a proof of concept (PoC).** The released weights took about **2 h 18 min of training**. The full experiment logged [5 h 04 min of training](docs/RESEARCH.md#training-and-provenance), including later checkpoints. I’m already working on an improved version.
+
 [![Try the Wave player and compare all six versions](assets/player-en.jpg)](https://meylim.github.io/WaveSMFA-DyVSR/)
 
 **[Try the player ↗](https://meylim.github.io/WaveSMFA-DyVSR/)**　Choose 540p or 1080p, then switch between input, bicubic and Wave at the same instant. Pause and use ← or → to step through individual frames.
@@ -212,3 +214,7 @@ Wave code and weights are released under [BSD-3-Clause](LICENSE). The comparison
 [Nox and the Wave visual identity](docs/BRAND.md)
 
 [FAQ](https://meylim.github.io/WaveSMFA-DyVSR/download.html#faq) · [Release history](CHANGELOG.md) · [Discussions](https://github.com/meylim/WaveSMFA-DyVSR/discussions) · [Report a problem](https://github.com/meylim/WaveSMFA-DyVSR/issues/new/choose)
+
+## Follow my projects
+
+[Follow me on GitHub](https://github.com/meylim) for updates on Wave and a first look at my other projects when they go public.
