@@ -1,7 +1,7 @@
 <h1 align="center"><img src="docs/views/wave.svg" width="100%" alt="WaveSMFA-DyVSR · Super-résolution vidéo pour l’animation japonaise"></h1>
 
 <p align="center">
-  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.0.0"><b>↓ Wave Desktop</b></a>　·　
+  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.1.0"><b>↓ Wave Desktop</b></a>　·　
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Tester Wave</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>Vidéo 4K</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Poids · 3,55 Mio</a>　·　
@@ -15,15 +15,15 @@
 
 **[Essayer le lecteur ↗](https://meylim.github.io/WaveSMFA-DyVSR/)**　Choisis 540p ou 1080p, puis passe de l’entrée au bicubique ou à Wave sans perdre ta position. Mets en pause et utilise les flèches ← et → pour avancer image par image.
 
-## Wave Desktop　/　Tes images, tes vidéos
+## <img src="desktop/pip.svg" width="48" alt="Pip" align="center"> Wave Desktop　/　Tes images, tes vidéos
 
-https://github.com/user-attachments/assets/6ffc2802-168c-4ae5-951a-9e7c20ab9cc7
+https://github.com/user-attachments/assets/ff949d21-7280-4f6d-a98a-8cf8cb730b3c
 
-**[Télécharger Wave Desktop](https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.0.0)**　·　[Mode d’emploi](desktop/README.md)　·　[Clip d’essai](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.0.0/Sol-Levante.mp4)
+**[Télécharger Wave Desktop](https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.1.0)**　·　[Mode d’emploi](desktop/README.md)　·　[Clip d’essai](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.1.0/Sol-Levante.mp4)
 
-[Windows x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.0.0/Wave-Windows-x64.zip)　·　[Mac Apple Silicon](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.0.0/Wave-macOS-AppleSilicon.zip)　·　[Mac Intel](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.0.0/Wave-macOS-Intel.zip)　·　[Linux x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.0.0/Wave-Linux-x64.tar.gz)
+[Windows x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.1.0/Wave-Windows-x64.zip)　·　[Mac Apple Silicon](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.1.0/Wave-macOS-AppleSilicon.zip)　·　[Mac Intel](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.1.0/Wave-macOS-Intel.zip)　·　[Linux x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.1.0/Wave-Linux-x64.tar.gz)
 
-Dépose un fichier, choisis **×2** ou **×4**, puis fais glisser le séparateur sur l’aperçu. À l’export, Wave traite chaque image de la vidéo en tenant compte des précédentes. Les modèles et le clip de huit secondes sont inclus. Tout tourne sur ton CPU, hors ligne.
+Dépose ta vidéo, marque le début et la fin de l’extrait, puis trace le cadre à garder avec **Crop**. Choisis **×2** ou **×4** et compare avant d’exporter. La lecture de contrôle est muette. L’export conserve les pistes audio compatibles. Tout se passe sur ton CPU, hors ligne.
 
 *Capture de l’application avec [Sol Levante](docs/MEDIA.md). Sélection des fichiers et attentes raccourcies. Les exports HD peuvent être longs. Archives sans signature d’éditeur.*
 

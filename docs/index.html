@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="views/pip.svg">
 <title>Wave · 4K anime video and image comparison</title>
 <meta name="description" content="Slide between the original anime frame, bicubic scaling, Wave 2× and 4× and the 4K master from Sol Levante.">
 <style>
@@ -33,7 +34,7 @@ select{font-size:16px}
 @media(max-width:740px){.switches{width:100%;gap:6px}.switches label{flex:1;min-width:0}select{font-size:13px;width:100%;padding:8px 4px}button,.links{font-size:13px}.links{gap:4px}#bar:after{line-height:30px;width:30px;font-size:19px}}
 :root{--ink:#291b2b;--red:#f14526;--gold:#ffba32;--paper:#ffefd4}
 main{width:min(94%,1120px,max(760px,116vh))}
-nav .brand{font:italic 1000 43px/1 Arial,sans-serif;letter-spacing:-3px;text-decoration:none;text-transform:uppercase;text-shadow:3px 2px var(--red);color:var(--ink)}
+nav .brand{display:inline-flex;align-items:center;gap:8px;font:italic 1000 43px/1 Arial,sans-serif;letter-spacing:-3px;text-decoration:none;text-transform:uppercase;text-shadow:3px 2px var(--red);color:var(--ink)}
 nav div{font-weight:650;font-size:15px}
 .slate,.caption,.settings,.transport,.choice{display:flex;align-items:center;justify-content:space-between}
 .slate{font:700 14px/1.1 Consolas,monospace;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;border-top:2px solid var(--ink)}
@@ -69,7 +70,7 @@ nav div{font-weight:650;font-size:15px}
 </head>
 <body>
 <main>
-<nav><a class="brand" href="#screening" aria-label="Wave home">Wave</a><div><a href="#stills">Compare stills</a>　<a href="https://github.com/meylim/WaveSMFA-DyVSR">GitHub ↗</a></div></nav>
+<nav><a class="brand" href="#screening" aria-label="Wave home"><img src="views/pip.svg" width="44" height="44" alt="">Wave</a><div><a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.1.0">Desktop ↓</a>　<a href="#stills">Compare stills</a>　<a href="https://github.com/meylim/WaveSMFA-DyVSR">GitHub ↗</a></div></nav>
 <section id="screening" aria-label="Wave video comparison">
 <div class="slate"><b>01　/　Motion</b><span>Sol Levante　·　24 fps</span></div>
 <div id="cinema">
