@@ -63,6 +63,6 @@ def delta_e76(output, reference):
     return np.linalg.norm(lab(output) - lab(reference), axis=-1).mean()
 ```
 
-OpenCV treats normalized RGB as sRGB here. This is a relative SDR check, with no display calibration or HDR validation. The video uses 640×720 crops at native output scale. The PNGs show frame 12 of each shot.
+OpenCV treats normalized RGB as sRGB here. This is a relative SDR check, with no display calibration or HDR validation. The three-way comparison uses 640×720 crops at native output scale. The two-panel opening demo shows a 240×208 input region enlarged by nearest-neighbor sampling beside the corresponding 960×832 Wave crop. Both use the same source frames and degradation. The nearest-neighbor display is only a way to show the input pixels. All bicubic scores use cubic interpolation. The PNGs show frame 12 of each shot.
 
 [Media credits and changes](MEDIA.md)

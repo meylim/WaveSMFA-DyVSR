@@ -30,6 +30,15 @@ flowchart LR
 
 ## Training and provenance
 
+The split assigned 48 source videos to training, seven to validation and eleven to testing, grouped by series. *Sol Levante* was reserved for testing. The training cache contained **2,000 five-frame sequences** (1,000 clean HR, 500 for 2× distillation and 500 for 4× distillation). A separate 140 sequences were used for validation. The 10,000 training frames include close temporal neighbors.
+
+| Phase | Steps run | Logged training time | Point used in the release |
+|---|---:|---:|---:|
+| Single frame | 24,000 | 47.13 min | 24,000 |
+| Three-frame recurrence | 16,000 | 257.00 min | 6,000 |
+
+The training timer restarted after step 4,000 in the second phase. The elapsed entries were 57.19 minutes before restart and 33.26 minutes from restart to the selected checkpoint. Including the first phase gives **137.58 minutes** to the published weights. The full experiment logged about **5 h 04 min** including later checkpoints (47.13 + 57.19 + 199.81 minutes). These are estimates from validation logs and exclude preparation, downtime and export.
+
 The first stage used single-frame crops, multi-scale distillation from Real-ESRGAN Anime 6B and degraded clean sources, with Charbonnier, Haar detail and AlexNet perceptual losses. The second used three-frame sequences, VGG perceptual features, localized artifact weighting, a hinge adversarial loss, temporal consistency and a gate penalty. The second-stage configuration used 256-pixel HR crops, batch three and two gradient accumulation steps.
 
 The released weights are the exponential moving average selected at step 6,000 of stage two. The training collection included commercial animation excerpts and synthetic degraded pairs. This distribution covers inference and export. It excludes training media, optimizer state and the training pipeline. The measurements below are reproducible in design, while exact retraining requires the original training collection and recipe.

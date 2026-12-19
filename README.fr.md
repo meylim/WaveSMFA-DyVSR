@@ -1,20 +1,42 @@
 # WaveSMFA-DyVSR · Agrandissement vidéo pour l’animation japonaise
 
-[English](README.md) · [Vidéo MP4](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-sol-levante.mp4) · [Mesures](docs/BENCHMARKS.md) · [Architecture et publications](docs/RESEARCH.md)
+[English](README.md) · [Vidéo MP4](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4) · [Mesures](docs/BENCHMARKS.md) · [Architecture et publications](docs/RESEARCH.md)
 
 **Wave** agrandit les images et les vidéos d’animation en **×2 et ×4**. Le projet cherche à préserver les couleurs, la douceur des éclairages et l’épaisseur du trait avec un modèle assez léger pour une carte graphique grand public.
 
-[![Comparaison animée de Sol Levante en ×4 avec le bicubique, Real-ESRGAN Anime 6B et Wave](assets/demo.webp)](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-sol-levante.mp4)
+[![Sol Levante, entrée 540p à gauche et rendu Wave ×4 à droite](assets/wave-input-x4.webp)](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4)
 
-*Sol Levante* (2020), Netflix / Production I.G. [Extraits adaptés sous CC BY 4.0](docs/MEDIA.md). La vidéo de huit secondes présente quatre scènes en 24 images/s. Les trois colonnes montrent la même zone du rendu 4K à sa taille réelle.
+**À gauche, l’entrée 540p** est agrandie au plus proche voisin pour rendre les pixels visibles. **À droite, Wave ×4** reconstruit la même zone en 4K. Observe les cheveux dans la lumière bleue, puis les mèches qui traversent l’œil.
 
-## Ce que Wave change
+[Vidéo à 24 images/s · 8 s](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4) · [Préparation de l’entrée 540p](docs/BENCHMARKS.md) · *Sol Levante* (2020), Netflix / Production I.G. [Extraits adaptés sous CC BY 4.0](docs/MEDIA.md). L’aperçu animé est à 12 images/s.
+
+| Paramètres déployés | Poids | 540p → 4K | 1080p → 4K |
+|---:|---:|---:|---:|
+| **901 326** | **3,55 Mio** | **71,76 ms** · 13,94 im/s | **189,20 ms** · 5,29 im/s |
+
+Temps de calcul par image sur RTX 3070 8 Go en TensorRT FP16. La vidéo retrouve sa cadence d’origine après traitement.
+
+## Wave et Real-ESRGAN Anime 6B
+
+[Comparatif vidéo à trois colonnes](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-sol-levante.mp4) · [Aperçu animé](assets/demo.webp)
+
+Real-ESRGAN Anime 6B traite chaque image indépendamment. Wave réutilise des informations de l’image précédente et corrige un agrandissement bilinéaire. La différence se voit surtout là où un trait net rencontre une ombre douce.
 
 Regarde les cheveux devant le visage et les reflets dans l’œil. Real-ESRGAN Anime 6B dessine des contours plus francs. Wave garde des transitions plus douces. Des mèches fines présentes dans le [master 4K](assets/sky-reference.png) disparaissent dans les deux versions.
 
 [![Comparatif des contours et de la lumière en ×4](assets/sky.png)](assets/sky.png)
 
 Avec les mêmes entrées dégradées, Wave traite une image de 540p vers 4K en **71,76 ms**, contre **168,66 ms** pour Anime 6B. Sur les quatre scènes de la démo, l’écart moyen ΔE76 par rapport au master atteint **3,58** pour Wave, **4,01** pour Anime 6B et **3,88** pour le bicubique. Cette mesure inclut la luminosité et les différences de contours. Les 32 images proviennent du même film.
+
+## Limites actuelles et axes d’amélioration
+
+- **Traits fins en ×4.** Sur le [gros plan original de l’œil](assets/iris-reference.png), certains cils et cheveux restent distincts alors qu’ils se confondent dans le rendu. Il faut tester davantage de petits visages, de mèches et de textes, tout en surveillant les dégradés autour des traits.
+- **Diversité des données.** L’entraînement s’appuie sur 2 000 séquences de cinq images issues de 48 vidéos. Deux images consécutives se ressemblent souvent. Enrichir le corpus en styles, transferts anciens, grains et niveaux de compression aiderait à tester la généralisation. Les quatre scènes de la démo viennent du même film.
+- **Temps d’entraînement court.** Les poids publiés correspondent à environ 2 h 18 d’entraînement enregistré. La validation a retenu le pas 6 000 sur les 16 000 de la seconde phase. Pour évaluer l’intérêt d’un entraînement plus long, il faudra comparer plusieurs durées sur un corpus élargi et contrôler les couleurs, les traits et le mouvement sur des scènes inédites. [Détail des durées](docs/RESEARCH.md#training-and-provenance).
+- **Mouvements discrets.** La réutilisation d’images presque identiques peut figer une bouche. Le filtre vérifie les changements par zones d’environ 16×16 pixels. L’option `--dedup_thresh 0` force le traitement de chaque image. Les dialogues et les panoramiques rapides restent à surveiller.
+- **Performances.** L’objectif est de rester sous un million de paramètres pour les deux échelles réunies et de réduire le temps de calcul sur une carte de 8 Go. En 540p → 4K, le modèle prend 71,76 ms par image. Pour tenir 24 images/s, toute la chaîne devrait tenir en 41,67 ms. La priorité est de mesurer le coût des blocs du réseau et des transferts vidéo avant d’alourdir le modèle.
+
+## Performances et fidélité
 
 ![Temps GPU et nombre de paramètres](assets/performance.svg)
 

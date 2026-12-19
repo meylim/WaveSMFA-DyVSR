@@ -1,19 +1,20 @@
 # WaveSMFA-DyVSR · Lightweight anime video upscaler
 
-[Français](README.fr.md) · [Download the demo](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-sol-levante.mp4) · [Benchmarks](docs/BENCHMARKS.md) · [Research](docs/RESEARCH.md) · [Model card](docs/MODEL_CARD.md)
+[Français](README.fr.md) · [Download the demo](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4) · [Benchmarks](docs/BENCHMARKS.md) · [Research](docs/RESEARCH.md) · [Model card](docs/MODEL_CARD.md)
 
 **Wave** is a recurrent anime video super-resolution model for **2× and 4× upscaling**. It aims to keep the original palette, soft lighting and line weight while reducing inference cost. One 3.55 MiB checkpoint includes both scales. Run it in PyTorch or export it to TensorRT FP16 for NVIDIA GPUs.
 
-[![Sol Levante anime upscaling comparison at 4× with bicubic, Real-ESRGAN Anime 6B and Wave side by side](assets/demo.webp)](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-sol-levante.mp4)
+[![Sol Levante, 540p input on the left and Wave 4× on the right](assets/wave-input-x4.webp)](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4)
 
-*Sol Levante* (2020) · Netflix / Production I.G · [CC BY 4.0, adapted](docs/MEDIA.md). Four 540p → 4K comparisons. The preview runs at 12 fps. The [8-second MP4](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-sol-levante.mp4) shows matched 1:1 crops at 24 fps.
+**Left · 540p input** enlarged with nearest-neighbor sampling so you can see the source pixels. **Right · Wave 4×** at the same location in the 4K output. Watch the hair against the blue glow and the fine lines crossing the eye.
 
-| Deployed parameters | 540p → 4K | 1080p → 4K | Mean color error on demo ↓ |
+[Watch at 24 fps · 8 s](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4) · [How the 540p input was made](docs/BENCHMARKS.md) · *Sol Levante* (2020), Netflix / Production I.G, [CC BY 4.0, adapted](docs/MEDIA.md). The inline preview is reduced to 12 fps.
+
+| Deployed parameters | Weights | 540p → 4K | 1080p → 4K |
 |---:|---:|---:|---:|
-| **901,326** | **71.76 ms** | **189.20 ms** | **3.58 ΔE76** |
-| 80% fewer than Anime 6B | 13.94 fps | 5.29 fps | Anime 6B 4.01 · Bicubic 3.88 |
+| **901,326** | **3.55 MiB** | **71.76 ms** · 13.94 fps | **189.20 ms** · 5.29 fps |
 
-RTX 3070 8 GB, TensorRT FP16, active inference on degraded inputs. Playback speed is independent of processing speed. The color check covers 32 sampled frames from one film.
+RTX 3070 8 GB, TensorRT FP16, active inference on degraded inputs. The video plays back at the original frame rate after processing.
 
 ## Try it on an image
 
@@ -40,7 +41,11 @@ python src/upscale_video_trt.py --input input.mkv --output outputs/wave.mkv --sc
 
 For 540p → 4K, pair `--scale 4` with `--engine cache/wave_x4_fp16.engine`. Use SDR sources. The video pipeline writes 8-bit BT.709 HEVC and attempts to copy audio, subtitles and attachments.
 
-## What changes in the image?
+## Wave vs Real-ESRGAN Anime 6B
+
+[Watch the three-way comparison](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-sol-levante.mp4) · [Animated preview](assets/demo.webp)
+
+Real-ESRGAN Anime 6B restores each frame independently. Wave carries information forward from the previous frame and predicts a correction to a bilinear enlargement. In these shots, the difference is easiest to see where crisp outlines meet soft shading.
 
 Look at the strands of hair against the blue glow. Real-ESRGAN Anime 6B draws crisp boundaries across the face. Wave keeps a softer transition across the fringe and cheek. Both lose individual strands visible in the [original 4K crop](assets/light-reference.png).
 
@@ -62,11 +67,21 @@ In the shaded bark, follow the thin hatching inside the knots. Anime 6B smooths 
 [Original iris crop](assets/iris-reference.png)
 </details>
 
+On 32 frames from these four shots, mean color distance to the 4K master was **3.58 ΔE76 for Wave**, 4.01 for Anime 6B and 3.88 for bicubic. Lower is closer. This includes lightness and edge differences. [Color protocol and chart](docs/BENCHMARKS.md#color-check-on-the-demo).
+
+## Current limits and what to improve
+
+- **Fine lines at 4×.** The [original eye crop](assets/iris-reference.png) shows individual lashes and strands that merge in the output. Test more close-ups, small faces and lettering, checking that sharper lines do not change the surrounding gradients.
+- **Training coverage.** Wave trained on 2,000 five-frame sequences from 48 videos. Adjacent frames share much of their content. More distinct styles, older transfers, grain and compression levels would broaden coverage. The four demo shots all come from one film.
+- **Short training run.** The released weights come from about 2 h 18 min of logged training. Validation selected step 6,000 of the 16,000-step second stage. The next experiment should compare longer runs on a broader dataset using held-out shots for color, line detail and motion. [Training breakdown](docs/RESEARCH.md#training-and-provenance).
+- **Motion.** Small mouth movements can disappear when near-duplicate frames are reused. The video tool checks local changes in roughly 16×16 regions. Use `--dedup_thresh 0` for every frame. Dialogue and fast pans are useful regression tests.
+- **Speed.** The goal is to keep both scales under one million deployed parameters and reduce processing time on an 8 GB GPU. At 540p → 4K, active inference takes 71.76 ms. Sustaining 24 fps would allow only 41.67 ms for the entire frame. Profile the feature blocks and video transfers before adding more computation.
+
 ## Performance and fidelity
 
 ![GPU time and model size compared with Real-ESRGAN Anime 6B](assets/performance.svg)
 
-At **4×**, both models process a full 540p frame. Wave takes 71.76 ms versus 168.66 ms for Anime 6B. At **2×**, Wave uses a dedicated head while Anime 6B runs tiled 4× inference followed by downsampling. Timings exclude that final resize and video I/O.
+Wave has about 80% fewer deployed parameters than Anime 6B (901,326 vs 4,467,779). At **4×**, both models process a full 540p frame. Wave takes 71.76 ms versus 168.66 ms for Anime 6B. At **2×**, Wave uses a dedicated head while Anime 6B runs tiled 4× inference followed by downsampling. Timings exclude that final resize and video I/O.
 
 | Degraded input → 4K | PSNR ↑ | SSIM ↑ | LPIPS Alex ↓ | Temporal error ↓ |
 |---|---:|---:|---:|---:|
