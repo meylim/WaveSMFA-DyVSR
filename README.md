@@ -10,23 +10,41 @@
 
 **WaveSMFA-DyVSR** is a lightweight **2× and 4× anime video upscaler**. One recurrent model with **901,326 deployed parameters** aims to preserve the original palette, soft lighting and line weight while keeping inference costs low.
 
-[![Full-frame Sol Levante comparison, bicubic followed by Wave 4× and Wave 2×](docs/views/full.webp)](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4)
+https://github.com/user-attachments/assets/4c81cbaf-3dc7-4af9-87ac-0d4846ff7b0b
 
-<p align="center"><b>01</b>　Bicubic 540p　 →　 <b>02</b>　Wave 540p ×4　 →　 <b>03</b>　Wave 1080p ×2</p>
+![Playback order · 540p / Wave ×4 / Wave ×2](docs/views/sequence.svg)
 
-Each shot plays three times at full width. Bicubic and Wave 4× share a compressed 540p input. Wave 2× starts from clean 1080p. The preview shows two scenes at 10 fps. The [24-second 4K video](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4) shows all four at 24 fps.
+Each of the four shots plays three times. Bicubic and Wave 4× use the same compressed 540p input. Wave 2× starts from clean 1080p. The player shows a 720p preview. **[Watch in 4K · 24 s](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4)**
 
 *Sol Levante* (2020) · Netflix / Production I.G · [CC BY 4.0 · adapted excerpts](docs/MEDIA.md)
 
 ## Compare the frames
 
-**[Open the before/after slider ↗](https://meylim.github.io/WaveSMFA-DyVSR/)**　Pick two versions and drag the divider across the hair, face or foliage.
+**Play, pause, then drag the video timeline.** The divider follows playback. Start with bicubic and move to the end for Wave. Watch the strands crossing the eye.
+
+### 540p → 4K　/　Wave ×4
+
+https://github.com/user-attachments/assets/60c3d2f7-bcd2-4312-9fd0-7001fcb67963
+
+<details>
+<summary><b>Show the same wipe at 1080p → 4K　/　Wave ×2</b></summary>
+
+https://github.com/user-attachments/assets/9b3d5fd9-afb4-459c-902a-3dd2878c44ba
+
+</details>
+
+Both players show a compressed detail. To drag directly on a lossless still, open the **[full-frame slider ↗](https://meylim.github.io/WaveSMFA-DyVSR/)**.
+
+<details>
+<summary><b>Download the three unlabeled 4K videos</b></summary>
 
 | Unlabeled video · 3840 × 2160 | Playback | Full frame |
 |:---|:---:|---:|
 | Bicubic · 540p → 4K | 8 s · 24 fps | [MP4 · 73 MB](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/bicubic-540p.mp4) |
 | **Wave ×4** · 540p → 4K | 8 s · 24 fps | [MP4 · 75 MB](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-540p-x4.mp4) |
 | **Wave ×2** · 1080p → 4K | 8 s · 24 fps | [MP4 · 106 MB](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-1080p-x2.mp4) |
+
+</details>
 
 <details>
 <summary><b>Expand　·　540p → 4K　/　Wave ×4</b></summary>

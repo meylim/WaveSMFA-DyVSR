@@ -8,25 +8,43 @@
   <a href="README.md">English</a>
 </p>
 
-**WaveSMFA-DyVSR** agrandit les vidéos d’animation en **×2 et ×4** avec un seul modèle récurrent de **901 326 paramètres**. Le but est de conserver la palette, la douceur des éclairages et le poids du trait avec un coût de calcul réduit.
+**WaveSMFA-DyVSR** agrandit les vidéos d’animation en **×2 et ×4** avec un seul modèle récurrent de **901 326 paramètres**. Le but est de conserver la palette, la douceur des éclairages et l’épaisseur du trait avec un coût de calcul réduit.
 
-[![Sol Levante en plein cadre, bicubique puis Wave ×4 et Wave ×2](docs/views/full.webp)](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4)
+https://github.com/user-attachments/assets/4c81cbaf-3dc7-4af9-87ac-0d4846ff7b0b
 
-<p align="center"><b>01</b>　Bicubique 540p　 →　 <b>02</b>　Wave 540p ×4　 →　 <b>03</b>　Wave 1080p ×2</p>
+![Ordre de lecture · 540p / Wave ×4 / Wave ×2](docs/views/sequence-fr.svg)
 
-Chaque plan est rejoué trois fois en entier. Le bicubique et Wave ×4 partagent la même entrée 540p compressée. Wave ×2 part d’un 1080p propre. L’aperçu montre deux scènes à 10 images/s. Le [montage 4K de 24 secondes](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4) en montre quatre à 24 images/s.
+Les quatre plans passent chacun trois fois. Le bicubique et Wave ×4 utilisent la même entrée 540p compressée. Wave ×2 part d’un 1080p propre. Le lecteur affiche un aperçu en 720p. **[Voir en 4K · 24 s](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4)**
 
 *Sol Levante* (2020) · Netflix / Production I.G · [CC BY 4.0 · extraits adaptés](docs/MEDIA.md)
 
 ## Voir la différence
 
-**[Ouvrir le comparateur avant/après ↗](https://meylim.github.io/WaveSMFA-DyVSR/)**　Choisis les deux versions, puis déplace la séparation sur les cheveux, le visage ou les feuillages.
+**Lance la vidéo, mets-la en pause, puis déplace la barre de lecture.** La séparation suit la position de lecture. Au début, tu vois le bicubique. À la fin, Wave occupe toute l’image. Observe les mèches devant l’œil.
+
+### 540p → 4K　/　Wave ×4
+
+https://github.com/user-attachments/assets/60c3d2f7-bcd2-4312-9fd0-7001fcb67963
+
+<details>
+<summary><b>Voir le même balayage en 1080p → 4K　/　Wave ×2</b></summary>
+
+https://github.com/user-attachments/assets/9b3d5fd9-afb4-459c-902a-3dd2878c44ba
+
+</details>
+
+Les deux lecteurs montrent un détail compressé. Pour déplacer la séparation directement sur une image sans perte, utilise le **[comparateur plein cadre ↗](https://meylim.github.io/WaveSMFA-DyVSR/)**.
+
+<details>
+<summary><b>Télécharger les trois vidéos 4K sans légende</b></summary>
 
 | Vidéos sans légende · 3840 × 2160 | Lecture | Rendu complet |
 |:---|:---:|---:|
 | Bicubique · 540p → 4K | 8 s · 24 fps | [MP4 · 73 MB](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/bicubic-540p.mp4) |
 | **Wave ×4** · 540p → 4K | 8 s · 24 fps | [MP4 · 75 MB](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-540p-x4.mp4) |
 | **Wave ×2** · 1080p → 4K | 8 s · 24 fps | [MP4 · 106 MB](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-1080p-x2.mp4) |
+
+</details>
 
 <details>
 <summary><b>Déplier　·　540p → 4K　/　Wave ×4</b></summary>

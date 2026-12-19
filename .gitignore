@@ -7,5 +7,6 @@ outputs/
 *.onnx
 *.mkv
 *.mp4
+!docs/views/screening.mp4
 *.tmp
 .env

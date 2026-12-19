@@ -4,6 +4,10 @@
 
 All demos use excerpts from the SDR UHD 24 fps master. The 540p input uses a 5×5 Gaussian blur (σ 1.1), area downsampling and JPEG quality 65. The new 1080p input uses area downsampling alone. Colors have no additional artistic grade.
 
+### Native players
+
+The 24-second GitHub player and the Pages player use a 1280×720 H.264 preview with new labels over the full-frame comparison. Each eight-second wipe shows one detail at 75 seconds. The 540p and 1080p inputs are enlarged with bicubic interpolation, then compared with the corresponding Wave result. Moving the playback position changes the visible portion of each image. These compressed previews are for viewing only. Use the lossless frames for close inspection.
+
 ### Full-frame set
 
 - **wave-full-frame.mp4** shows each two-second scene three times in sequence, labeled Bicubic, Wave ×4 and Wave ×2. All 576 frames are 3840×2160 at 24 fps. **full.webp** previews the Sky and Light sequences at 10 fps.
