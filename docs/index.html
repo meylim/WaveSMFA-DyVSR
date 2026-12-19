@@ -44,10 +44,7 @@ nav div{font-weight:650;font-size:15px}
 #cinema:fullscreen{display:flex;flex-direction:column;justify-content:center}
 #cinema:fullscreen #film{max-height:calc(100dvh - 153px)}
 #cinema button{font-weight:700;border-radius:0}
-#cover{position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:clamp(54px,7vw,88px);height:auto;aspect-ratio:1;border:3px solid var(--ink);border-radius:50%!important;background:var(--gold);color:var(--ink);box-shadow:4px 4px var(--ink);padding:0}
-#cover:hover{background:#ff683b}
-#cover svg{width:52%}
-#cover[hidden],.choice select{display:none}
+.choice select{display:none}
 #loading:not(:empty){position:absolute;bottom:10px;left:10px;background:var(--ink);color:var(--paper);padding:5px 10px;font-size:14px}
 .transport{gap:12px;padding:4px 10px}
 .transport button{background:none;border:0;padding:7px;line-height:0}
@@ -77,14 +74,14 @@ nav div{font-weight:650;font-size:15px}
 <div class="slate"><b>01　/　Motion</b><span>Sol Levante　·　24 fps</span></div>
 <div id="cinema">
 <div class="screen">
-<video id="film" playsinline muted loop preload="none" poster="views/wide-sky-wave-540p-x4.webp" aria-label="Sol Levante video comparison"></video>
-<button id="cover" aria-label="Play video"><svg viewBox="0 0 40 40"><path fill="currentColor" d="M11 4L36 20 11 36Z"/></svg></button>
+<video id="film" playsinline muted loop preload="none" poster="views/wave-start.svg" aria-label="Sol Levante video comparison"></video>
 <span id="loading" role="status"></span>
 </div>
 <div class="transport">
 <button id="play" aria-label="Play" title="Play or pause (space)"><svg viewBox="0 0 24 24"><path id="icon" d="M6 3L21 12 6 21Z" fill="currentColor"/></svg></button>
-<input id="time" type="range" min="0" max="191" value="12" aria-label="Video frame">
-<output id="clock">0.50 / 8 s</output>
+<button id="video-reset" aria-label="Reset video to start and pause" title="Reset to start and pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M3 4v6h6 M3 10a9 9 0 1 1 1 7"/></svg></button>
+<input id="time" type="range" min="0" max="191" value="57" aria-label="Video frame">
+<output id="clock">2.38 / 8 s</output>
 <button id="full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.3" d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button>
 </div>
 <div class="settings">
@@ -158,5 +155,5 @@ const observer=new IntersectionObserver(entries=>{
 },{rootMargin:'180px'});
 observer.observe($('stills'));
 </script>
-<script src="player.js"></script>
+<script src="player.js?v=2"></script>
 </body></html>

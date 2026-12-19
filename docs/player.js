@@ -3,7 +3,7 @@
   const rate = 24;
   let source = opts.get('res') === '1080' ? '1080' : '540';
   let mode = ['in','bi','wave'].includes(opts.get('view')) ? opts.get('view') : 'wave';
-  let frame = 12;
+  let frame = 57; // Match the opening poster before the first interaction.
   let playing = false, loading = false;
   const labels = { in: 'Input', bi: 'Bicubic', wave: 'Wave' };
 
@@ -31,7 +31,6 @@
   function updateButtons() {
     play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
     $('icon').setAttribute('d', playing ? 'M5 3H10V21H5ZM14 3H19V21H14Z' : 'M6 3L21 12 6 21Z');
-    $('cover').hidden = !!film.getAttribute('src') && !film.error;
   }
 
   function resume() {
@@ -113,7 +112,14 @@
     b.onclick = () => change(source, b.dataset.mode);
   for (const b of document.querySelectorAll('[data-source]'))
     b.onclick = () => change(b.dataset.source, mode);
-  play.onclick = film.onclick = $('cover').onclick = toggle;
+  play.onclick = film.onclick = toggle;
+  $('video-reset').onclick = () => {
+    playing = false;
+    film.pause();
+    if (!loading) $('loading').textContent = '';
+    seek(0);
+    updateButtons();
+  };
   $('full').onclick = async () => {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
