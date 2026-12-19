@@ -1,5 +1,7 @@
 <h1 align="center"><img src="assets/wave-en.jpg" width="100%" alt="WaveSMFA-DyVSR · Lightweight anime video upscaler"></h1>
 
+<p align="center">⭐ Enjoying Wave? <a href="https://github.com/meylim/WaveSMFA-DyVSR"><b>Star the project</b></a> to help others find it.</p>
+
 <p align="center">
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/download.html"><b>↓ Wave Desktop</b></a>　·　
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Try Wave</b></a>　·　
@@ -13,7 +15,14 @@
 
 **WaveSMFA-DyVSR** is a lightweight **2× and 4× anime video upscaler**. One recurrent model with **901,326 deployed parameters** aims to preserve the original palette, soft lighting and line weight while keeping inference costs low.
 
-**Wave v1 is a proof of concept (PoC).** The released weights took about **2 h 18 min of training**. The full experiment logged [5 h 04 min of training](docs/RESEARCH.md#training-and-provenance), including later checkpoints. I’m already working on an improved version.
+<p align="center">
+  <img src="assets/wave-rule.svg" width="100%" alt=""><br>
+  <b>Wave v1 is a proof of concept (PoC).</b> Trained for <a href="docs/RESEARCH.md#training-and-provenance">about 2 h 18 min of training</a>.<br>
+  I’m already working on an improved version.<br>
+  <img src="assets/wave-rule.svg" width="100%" alt="">
+</p>
+
+<p align="center"><a href="https://github.com/meylim"><b>Follow me on GitHub for updates ↗</b></a></p>
 
 [![Try the Wave player and compare all six versions](assets/player-en.jpg)](https://meylim.github.io/WaveSMFA-DyVSR/)
 
@@ -166,7 +175,7 @@ On 32 frames from these four shots, mean color distance to the 4K master was **3
 
 - **Fine lines at 4×.** The [original eye crop](assets/iris-reference.png) shows individual lashes and strands that merge in the output. Test more close-ups, small faces and lettering, checking that sharper lines do not change the surrounding gradients.
 - **Training coverage.** Wave trained on 2,000 five-frame sequences from 48 videos. Adjacent frames share much of their content. More distinct styles, older transfers, grain and compression levels would broaden coverage. The four demo shots all come from one film.
-- **Short training run.** The released weights come from about 2 h 18 min of logged training. Validation selected step 6,000 of the 16,000-step second stage. Training data remain private. [Training breakdown](docs/RESEARCH.md#training-and-provenance).
+- **Short training run.** The full experiment logged about 5 h 04 min of training, including later checkpoints. Validation selected step 6,000 of the 16,000-step second stage. Training data remain private. [Training breakdown](docs/RESEARCH.md#training-and-provenance).
 - **Motion.** Small mouth movements can disappear when near-duplicate frames are reused. The video tool checks local changes in roughly 16×16 regions. Use `--dedup_thresh 0` for every frame. Dialogue and fast pans are useful regression tests.
 - **Speed.** The goal is to keep both scales under one million deployed parameters and reduce processing time on an 8 GB GPU. At 540p → 4K, active inference takes 71.76 ms. Sustaining 24 fps would allow only 41.67 ms for the entire frame.
 

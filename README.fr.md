@@ -1,5 +1,7 @@
 <h1 align="center"><img src="assets/wave-fr.jpg" width="100%" alt="WaveSMFA-DyVSR · Super-résolution vidéo pour l’animation japonaise"></h1>
 
+<p align="center">⭐ Wave t’est utile ? <a href="https://github.com/meylim/WaveSMFA-DyVSR"><b>Ajoute une étoile au dépôt</b></a> pour le faire découvrir.</p>
+
 <p align="center">
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/download.html"><b>↓ Wave Desktop</b></a>　·　
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Tester Wave</b></a>　·　
@@ -13,7 +15,14 @@
 
 **WaveSMFA-DyVSR** agrandit les vidéos d’animation en **×2 et ×4** avec un seul modèle récurrent de **901 326 paramètres**. Le but est de conserver la palette, la douceur des éclairages et l’épaisseur du trait avec un coût de calcul réduit.
 
-**Wave v1 est une preuve de concept (PoC).** Il a fallu environ **2 h 18 d’entraînement** pour obtenir les poids publiés. L’expérience complète a duré [5 h 04 d’entraînement enregistré](docs/RESEARCH.md#training-and-provenance), essais ultérieurs compris. Je travaille déjà sur une version améliorée.
+<p align="center">
+  <img src="assets/wave-rule.svg" width="100%" alt=""><br>
+  <b>Wave v1 est une preuve de concept (PoC).</b> Environ <a href="docs/RESEARCH.md#training-and-provenance">2 h 18 d’entraînement</a> pour cette version.<br>
+  Je travaille déjà sur une version améliorée.<br>
+  <img src="assets/wave-rule.svg" width="100%" alt="">
+</p>
+
+<p align="center"><a href="https://github.com/meylim"><b>Suivez-moi sur GitHub pour découvrir la suite ↗</b></a></p>
 
 [![Tester le lecteur Wave et comparer les six versions](assets/player-fr.jpg)](https://meylim.github.io/WaveSMFA-DyVSR/)
 
@@ -163,7 +172,7 @@ Sur les quatre scènes de la démo, l’écart moyen ΔE76 par rapport au master
 
 - **Traits fins en ×4.** Sur le [gros plan original de l’œil](assets/iris-reference.png), certains cils et cheveux restent distincts alors qu’ils se confondent dans le rendu. Il faut tester davantage de petits visages, de mèches et de textes, tout en surveillant les dégradés autour des traits.
 - **Diversité des données.** L’entraînement s’appuie sur 2 000 séquences de cinq images issues de 48 vidéos. Deux images consécutives se ressemblent souvent. Enrichir le corpus en styles, transferts anciens, grains et niveaux de compression aiderait à tester la généralisation. Les quatre scènes de la démo viennent du même film.
-- **Temps d’entraînement court.** Les poids publiés correspondent à environ 2 h 18 d’entraînement enregistré. La validation a retenu le pas 6 000 sur les 16 000 de la seconde phase. Les données d’entraînement restent privées. [Détail des durées](docs/RESEARCH.md#training-and-provenance).
+- **Temps d’entraînement court.** L’expérience complète a totalisé environ 5 h 04 d’entraînement, essais ultérieurs compris. La validation a retenu le pas 6 000 sur les 16 000 de la seconde phase. Les données d’entraînement restent privées. [Détail des durées](docs/RESEARCH.md#training-and-provenance).
 - **Mouvements discrets.** La réutilisation d’images presque identiques peut figer une bouche. Le filtre vérifie les changements par zones d’environ 16×16 pixels. L’option `--dedup_thresh 0` force le traitement de chaque image. Les dialogues et les panoramiques rapides restent à surveiller.
 - **Performances.** L’objectif est de rester sous un million de paramètres pour les deux échelles réunies et de réduire le temps de calcul sur une carte de 8 Go. En 540p → 4K, le modèle prend 71,76 ms par image. Pour tenir 24 images/s, toute la chaîne devrait tenir en 41,67 ms.
 

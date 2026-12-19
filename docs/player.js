@@ -3,7 +3,7 @@
   const rate = 24;
   let source = opts.get('res') === '1080' ? '1080' : '540';
   let mode = ['in','bi','wave'].includes(opts.get('view')) ? opts.get('view') : 'wave';
-  let frame = 57; // Match the opening poster before the first interaction.
+  let frame = 0; // The poster is independent of the playback position.
   let playing = false, loading = false;
   const labels = { in: 'Input', bi: 'Bicubic', wave: 'Wave' };
 
@@ -54,7 +54,7 @@
   }
 
   film.onloadedmetadata = () => {
-    film.currentTime = frame / rate;
+    if (frame !== 0) film.currentTime = frame / rate;
   };
   film.oncanplay = () => {
     if (film.seeking || film.readyState < 3) return;

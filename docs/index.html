@@ -109,14 +109,14 @@ h1{font-size:clamp(18px,2.4vw,27px);letter-spacing:-.03em;color:var(--paper);mar
 <div class="slate"><b>01　/　Motion</b><span>Sol Levante　·　24 fps</span></div>
 <div id="cinema">
 <div class="screen">
-<video id="film" playsinline muted loop preload="none" poster="views/wave-start.svg" aria-label="Sol Levante video comparison"></video>
+<video id="film" playsinline muted loop preload="none" poster="views/wave-poster.webp" aria-label="Sol Levante video comparison"></video>
 <span id="loading" role="status"></span>
 </div>
 <div class="transport">
 <button id="play" aria-label="Play" title="Play or pause (space)"><svg viewBox="0 0 24 24"><path id="icon" d="M6 3L21 12 6 21Z" fill="currentColor"/></svg></button>
 <button id="video-reset" aria-label="Reset video to start and pause" title="Reset to start and pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M3 4v6h6 M3 10a9 9 0 1 1 1 7"/></svg></button>
-<input id="time" type="range" min="0" max="191" value="57" aria-label="Video frame">
-<output id="clock">2.38 / 8 s</output>
+<input id="time" type="range" min="0" max="191" value="0" aria-label="Video frame">
+<output id="clock">0.00 / 8 s</output>
 <button id="full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.3" d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button>
 </div>
 <div class="settings">
@@ -198,7 +198,7 @@ const observer=new IntersectionObserver(entries=>{
 },{rootMargin:'180px'});
 observer.observe($('stills'));
 </script>
-<script src="player.js?v=2"></script>
+<script src="player.js?v=3"></script>
 <script>
 (() => {
   const button = document.getElementById('nox');
