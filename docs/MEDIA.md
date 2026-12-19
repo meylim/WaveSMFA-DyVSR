@@ -30,4 +30,4 @@ The media remain available under CC BY 4.0. Preserve this attribution when shari
 
 ### Wave Desktop
 
-The sample is a silent 320×180, 12 fps adaptation of the four 540p input excerpts. The PNG is a frame from that sample. The 1.2 demo imports a local copy of the clip, selects twelve frames, crops and exports at 4×. It records the desktop interface with scripted controls and a pointer overlay. File dialogs and inference waits are omitted. The same Sol Levante attribution and CC BY 4.0 terms apply to the footage.
+The sample is a silent 320×180, 12 fps adaptation of the four 540p input excerpts. The PNG is a frame from that sample. The 1.3 demo imports a local copy of the clip, selects twelve frames, crops and exports at 4×. It records the desktop interface with scripted controls and a pointer overlay. File dialogs and inference waits are omitted. The same Sol Levante attribution and CC BY 4.0 terms apply to the footage.

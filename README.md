@@ -1,10 +1,11 @@
 <h1 align="center"><img src="assets/wave-en.jpg" width="100%" alt="WaveSMFA-DyVSR · Lightweight anime video upscaler"></h1>
 
 <p align="center">
-  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.2.0"><b>↓ Wave Desktop</b></a>　·　
+  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.3.0"><b>↓ Wave Desktop</b></a>　·　
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Try Wave</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>4K demo</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Weights · 3.55 MiB</a>　·　
+  <a href="docs/ROADMAP.md">Roadmap</a>　·　
   <a href="docs/BENCHMARKS.md">Benchmarks</a>　·　
   <a href="README.fr.md">Français</a>
 </p>
@@ -17,11 +18,11 @@
 
 ## <img src="docs/views/nox.png" width="48" alt="Nox" align="center"> Wave Desktop　/　Bring your own footage
 
-https://github.com/user-attachments/assets/e430cfb3-7efa-4479-8962-ea83b6af9662
+https://github.com/user-attachments/assets/52c93414-e624-4336-8d9e-ad6289a10db3
 
-**[Download Wave Desktop](https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.2.0)**　·　[Quick start](desktop/README.md)　·　[Sample clip](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Sol-Levante.mp4)
+**[Download Wave Desktop](https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.3.0)**　·　[Quick start](desktop/README.md)　·　[Sample clip](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Sol-Levante.mp4)
 
-[Windows x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Wave-Windows-x64.zip)　·　[Mac Apple Silicon](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Wave-macOS-AppleSilicon.zip)　·　[Mac Intel](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Wave-macOS-Intel.zip)　·　[Linux x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Wave-Linux-x64.tar.gz)
+[Windows x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Wave-Windows-x64.zip)　·　[Mac Apple Silicon](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Wave-macOS-AppleSilicon.zip)　·　[Mac Intel](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Wave-macOS-Intel.zip)　·　[Linux x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Wave-Linux-x64.tar.gz)
 
 Drop your video, mark the first and last frames, then use **Crop** to draw the area to keep. Choose **2×** or **4×** and compare before exporting. Playback is muted. Export keeps compatible audio tracks. Everything runs offline on your CPU.
 

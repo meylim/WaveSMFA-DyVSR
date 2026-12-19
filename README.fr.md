@@ -1,10 +1,11 @@
 <h1 align="center"><img src="assets/wave-fr.jpg" width="100%" alt="WaveSMFA-DyVSR · Super-résolution vidéo pour l’animation japonaise"></h1>
 
 <p align="center">
-  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.2.0"><b>↓ Wave Desktop</b></a>　·　
+  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.3.0"><b>↓ Wave Desktop</b></a>　·　
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Tester Wave</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>Vidéo 4K</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Poids · 3,55 Mio</a>　·　
+  <a href="docs/ROADMAP.fr.md">Feuille de route</a>　·　
   <a href="docs/BENCHMARKS.md">Mesures</a>　·　
   <a href="README.md">English</a>
 </p>
@@ -17,11 +18,11 @@
 
 ## <img src="docs/views/nox.png" width="48" alt="Nox" align="center"> Wave Desktop　/　Tes images, tes vidéos
 
-https://github.com/user-attachments/assets/e430cfb3-7efa-4479-8962-ea83b6af9662
+https://github.com/user-attachments/assets/52c93414-e624-4336-8d9e-ad6289a10db3
 
-**[Télécharger Wave Desktop](https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.2.0)**　·　[Mode d’emploi](desktop/README.md)　·　[Clip d’essai](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Sol-Levante.mp4)
+**[Télécharger Wave Desktop](https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.3.0)**　·　[Mode d’emploi](desktop/README.md)　·　[Clip d’essai](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Sol-Levante.mp4)
 
-[Windows x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Wave-Windows-x64.zip)　·　[Mac Apple Silicon](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Wave-macOS-AppleSilicon.zip)　·　[Mac Intel](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Wave-macOS-Intel.zip)　·　[Linux x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.2.0/Wave-Linux-x64.tar.gz)
+[Windows x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Wave-Windows-x64.zip)　·　[Mac Apple Silicon](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Wave-macOS-AppleSilicon.zip)　·　[Mac Intel](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Wave-macOS-Intel.zip)　·　[Linux x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Wave-Linux-x64.tar.gz)
 
 Dépose ta vidéo, marque le début et la fin de l’extrait, puis trace le cadre à garder avec **Crop**. Choisis **×2** ou **×4** et compare avant d’exporter. La lecture de contrôle est muette. L’export conserve les pistes audio compatibles. Tout se passe sur ton CPU, hors ligne.
 
