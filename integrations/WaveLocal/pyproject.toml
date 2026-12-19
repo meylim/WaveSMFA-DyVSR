@@ -1,14 +1,30 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "wave-sr-local"
-version = "0.2.0"
+version = "0.2.1"
 description = "Local CPU adapters for Wave v1, without model weights"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "onnxruntime>=1.23,<2"]
-license = {file = "LICENSE"}
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+readme = "README.md"
+authors = [{name = "meylim"}]
+keywords = ["anime", "video", "super-resolution", "onnxruntime", "vapoursynth"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+[project.urls]
+Homepage = "https://meylim.github.io/WaveSMFA-DyVSR/integrations.html"
+Repository = "https://github.com/meylim/WaveSMFA-DyVSR"
+Documentation = "https://github.com/meylim/WaveSMFA-DyVSR/tree/main/integrations"
+Issues = "https://github.com/meylim/WaveSMFA-DyVSR/issues"
+Models = "https://huggingface.co/Sajidla/WaveSMFA-DyVSR"
 
 [project.optional-dependencies]
 hub = ["huggingface_hub>=0.26"]
