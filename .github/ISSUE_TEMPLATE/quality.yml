@@ -1,0 +1,21 @@
+name: Report an image or motion artifact
+description: Describe lost details, color shifts, frozen features or flicker.
+title: "[Quality] "
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Use the sample or describe the problem without sharing private footage.
+  - type: input
+    id: setup
+    attributes:
+      label: App or script version, scale and source size
+      placeholder: Wave Desktop 1.3.0, 4x, 960 x 540
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Where is the artifact visible?
+      description: Describe the timestamp, area, type of motion and any difference between preview and export.
+    validations:
+      required: true

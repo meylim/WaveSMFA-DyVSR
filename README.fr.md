@@ -1,7 +1,7 @@
 <h1 align="center"><img src="assets/wave-fr.jpg" width="100%" alt="WaveSMFA-DyVSR · Super-résolution vidéo pour l’animation japonaise"></h1>
 
 <p align="center">
-  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.3.0"><b>↓ Wave Desktop</b></a>　·　
+  <a href="https://meylim.github.io/WaveSMFA-DyVSR/download.html"><b>↓ Wave Desktop</b></a>　·　
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Tester Wave</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>Vidéo 4K</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Poids · 3,55 Mio</a>　·　
@@ -180,3 +180,5 @@ Une transformée de Haar sépare les basses fréquences et les détails. Une por
 [Documentation scientifique](docs/RESEARCH.md) · [Fiche du modèle](docs/MODEL_CARD.md) · [Résultats CSV](docs/results.csv) · [Licence BSD-3-Clause du code et des poids](LICENSE)
 
 [Nox et l’identité visuelle de Wave](docs/BRAND.md)
+
+[Aide et FAQ](https://meylim.github.io/WaveSMFA-DyVSR/download.html#faq) · [Historique](CHANGELOG.md) · [Discussions](https://github.com/meylim/WaveSMFA-DyVSR/discussions) · [Signaler un problème](https://github.com/meylim/WaveSMFA-DyVSR/issues/new/choose)

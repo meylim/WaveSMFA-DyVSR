@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="524" viewBox="0 0 1200 524" font-family="Arial, sans-serif" fill="#fff0d9">
+<title>Wave minus bicubic PSNR for 1080p output</title>
+<rect width="1200" height="524" rx="14" fill="#141f39"/>
+<text x="38" y="52" font-size="32" font-weight="700">Wave − bicubic   /   PSNR difference in dB</text>
+<text x="38" y="94" font-size="22" fill="#ffbe59">● Degraded input</text>
+<text x="270" y="94" font-size="22" fill="#92b3ff">● Clean input</text>
+<text x="38" y="213" font-size="22">Morevna</text>
+<text x="485" y="149" font-size="23" text-anchor="middle">540p → 1080p</text>
+<path d="M485 170v310" stroke="#8594af"/>
+<rect x="485.00" y="185" width="97.69" height="16" fill="#ffbe59"/>
+<text x="590.69" y="200" fill="#ffbe59" font-size="19" text-anchor="start">+1.40</text>
+<rect x="361.66" y="213" width="123.34" height="16" fill="#92b3ff"/>
+<text x="353.66" y="228" fill="#92b3ff" font-size="19" text-anchor="end">-1.76</text>
+<text x="945" y="149" font-size="23" text-anchor="middle">270p → 1080p</text>
+<path d="M945 170v310" stroke="#8594af"/>
+<rect x="945.00" y="185" width="132.73" height="16" fill="#ffbe59"/>
+<text x="1085.73" y="200" fill="#ffbe59" font-size="19" text-anchor="start">+1.90</text>
+<rect x="927.35" y="213" width="17.65" height="16" fill="#92b3ff"/>
+<text x="919.35" y="228" fill="#92b3ff" font-size="19" text-anchor="end">-0.25</text>
+<text x="38" y="290" font-size="22">Big Buck Bunny</text>
+<rect x="485.00" y="262" width="33.60" height="16" fill="#ffbe59"/>
+<text x="526.60" y="277" fill="#ffbe59" font-size="19" text-anchor="start">+0.48</text>
+<rect x="423.78" y="290" width="61.22" height="16" fill="#92b3ff"/>
+<text x="415.78" y="305" fill="#92b3ff" font-size="19" text-anchor="end">-0.87</text>
+<rect x="945.00" y="262" width="38.74" height="16" fill="#ffbe59"/>
+<text x="991.74" y="277" fill="#ffbe59" font-size="19" text-anchor="start">+0.55</text>
+<rect x="814.01" y="290" width="130.99" height="16" fill="#92b3ff"/>
+<text x="806.01" y="305" fill="#92b3ff" font-size="19" text-anchor="end">-1.87</text>
+<text x="38" y="367" font-size="22">Sintel</text>
+<rect x="485.00" y="339" width="11.56" height="16" fill="#ffbe59"/>
+<text x="504.56" y="354" fill="#ffbe59" font-size="19" text-anchor="start">+0.17</text>
+<rect x="391.15" y="367" width="93.85" height="16" fill="#92b3ff"/>
+<text x="383.15" y="382" fill="#92b3ff" font-size="19" text-anchor="end">-1.34</text>
+<rect x="945.00" y="339" width="13.20" height="16" fill="#ffbe59"/>
+<text x="966.20" y="354" fill="#ffbe59" font-size="19" text-anchor="start">+0.19</text>
+<rect x="821.63" y="367" width="123.37" height="16" fill="#92b3ff"/>
+<text x="813.63" y="382" fill="#92b3ff" font-size="19" text-anchor="end">-1.76</text>
+<text x="38" y="444" font-size="22">Sol Levante</text>
+<rect x="485.00" y="416" width="8.41" height="16" fill="#ffbe59"/>
+<text x="501.41" y="431" fill="#ffbe59" font-size="19" text-anchor="start">+0.12</text>
+<rect x="455.42" y="444" width="29.58" height="16" fill="#92b3ff"/>
+<text x="447.42" y="459" fill="#92b3ff" font-size="19" text-anchor="end">-0.42</text>
+<rect x="945.00" y="416" width="16.74" height="16" fill="#ffbe59"/>
+<text x="969.74" y="431" fill="#ffbe59" font-size="19" text-anchor="start">+0.24</text>
+<rect x="945.00" y="444" width="6.96" height="16" fill="#92b3ff"/>
+<text x="959.96" y="459" fill="#92b3ff" font-size="19" text-anchor="start">+0.10</text>
+<text x="38" y="501" fill="#bac9ed" font-size="20">← Higher PSNR for bicubic     /     Zero at each vertical line     /     Higher PSNR for Wave →</text>
+</svg>

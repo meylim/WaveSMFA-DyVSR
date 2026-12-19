@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Usage questions and ideas
+    url: https://github.com/meylim/WaveSMFA-DyVSR/discussions
+    about: Ask the community or share an idea for using Wave.
+  - name: Installation help
+    url: https://meylim.github.io/WaveSMFA-DyVSR/download.html#faq
+    about: Find your package and read the FAQ.

@@ -1,0 +1,39 @@
+name: Report a problem
+description: Help reproduce a desktop, model or web issue.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Omit private paths, personal clips and credentials. Use the included sample where possible.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected component
+      options:
+        - Desktop installation
+        - Desktop preview or export
+        - Website or comparison player
+        - Python or TensorRT
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      placeholder: Desktop 1.3.0, Windows 11 x64
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include input dimensions, scale, file type and whether it happens with the sample.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+      description: Include relevant error text with identifying information removed.
+    validations:
+      required: true

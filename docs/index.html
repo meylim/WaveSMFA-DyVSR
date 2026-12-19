@@ -4,8 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="views/nox.png">
-<title>Wave · 4K anime video and image comparison</title>
-<meta name="description" content="Slide between the original anime frame, bicubic scaling, Wave 2× and 4× and the 4K master from Sol Levante.">
+<title>Wave · Anime video upscaler for Windows, macOS and Linux</title>
+<meta name="description" content="Compare 2× and 4× anime upscaling against bicubic and a 4K reference. Inspect motion, color and line detail, then try Wave Desktop offline.">
+<link rel="canonical" href="https://meylim.github.io/WaveSMFA-DyVSR/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wave">
+<meta property="og:url" content="https://meylim.github.io/WaveSMFA-DyVSR/">
+<meta property="og:title" content="Wave · Anime video upscaler for Windows, macOS and Linux">
+<meta property="og:description" content="Compare 2× and 4× anime upscaling against bicubic and a 4K reference. Inspect motion, color and line detail, then try Wave Desktop offline.">
+<meta property="og:image" content="https://meylim.github.io/WaveSMFA-DyVSR/views/share.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Wave Desktop with Nox, a cream kitten with blue wings">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wave · Anime video upscaler for Windows, macOS and Linux">
+<meta name="twitter:description" content="Compare 2× and 4× anime upscaling against bicubic and a 4K reference. Inspect motion, color and line detail, then try Wave Desktop offline.">
+<meta name="twitter:image" content="https://meylim.github.io/WaveSMFA-DyVSR/views/share.png">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#0d1426;--panel:#141f39;--edge:#35476d;--gold:#ffbe59;--paper:#fff0d9;--blue:#a6c2ff}
@@ -80,11 +94,17 @@ nav .brand{margin-right:auto}
 #stills .slate{margin-bottom:20px}
 @media(max-width:800px){.choice>div{display:none}.choice select{display:block;color:var(--paper);width:100%;font-weight:700}.choice{flex:1;display:grid;gap:4px}.settings{padding:10px}.choice select{font-size:16px;padding:6px}.slate{font-size:11px;letter-spacing:1px}.transport{gap:5px;padding:3px}#clock{font-size:12px}nav .brand{font-size:32px}nav div{font-size:13px}.caption{font-size:14px}#film{max-height:none}}
 @media(max-height:460px) and (orientation:landscape){#cinema:fullscreen #film{max-height:calc(100dvh - 110px)}#cinema:fullscreen .choice>span{display:none}.settings{padding:4px 8px}}
+h1{font-size:clamp(18px,2.4vw,27px);letter-spacing:-.03em;color:var(--paper);margin:0 0 14px}
+#results{margin:44px 0 28px}#results h2{color:var(--paper);font-size:clamp(24px,4vw,36px);line-height:1.15;letter-spacing:-.035em;margin:20px 0 12px}
+#results p{font-size:16px;max-width:76ch}#results img{width:100%;height:auto;display:block;margin:20px 0}
+#results .refs{display:flex;flex-wrap:wrap;gap:12px 24px;font-weight:bold}
+@media(max-width:600px){nav div{display:flex;flex-wrap:wrap;width:100%;gap:8px;align-items:center;justify-content:space-between}}
 </style>
 </head>
 <body>
 <main>
-<nav><button id="nox" aria-label="Play Nox animation" title="Play Nox animation"><video muted loop playsinline preload="none" poster="views/nox.png" aria-hidden="true"></video><span aria-hidden="true">▶</span></button><a class="brand" href="#screening" aria-label="Wave home">Wave</a><div><a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.3.0">Desktop ↓</a>　<a href="#stills">Compare stills</a>　<a href="https://github.com/meylim/WaveSMFA-DyVSR">GitHub ↗</a></div></nav>
+<nav><button id="nox" aria-label="Play Nox animation" title="Play Nox animation"><video muted loop playsinline preload="none" poster="views/nox.png" aria-hidden="true"></video><span aria-hidden="true">▶</span></button><a class="brand" href="#screening" aria-label="Wave home">Wave</a><div><a href="download.html">Desktop ↓</a>　<a href="#stills">Stills</a>　<a href="#results">Results</a>　<a href="https://github.com/meylim/WaveSMFA-DyVSR">GitHub ↗</a></div></nav>
+<h1>Anime video upscaling in motion · 2× and 4×</h1>
 <section id="screening" aria-label="Wave video comparison">
 <div class="slate"><b>01　/　Motion</b><span>Sol Levante　·　24 fps</span></div>
 <div id="cinema">
@@ -124,6 +144,14 @@ nav .brand{margin-right:auto}
 </div>
 <div class="links"><a id="openA" target="_blank" rel="noopener">Open left image ↗</a><button type="button" id="reset">50 / 50</button><a id="openB" target="_blank" rel="noopener">Open right image ↗</a></div>
 <p id="note">Drag the divider or use the arrow keys. Open either image for its original pixel dimensions. Smaller inputs use browser scaling. Choose Bicubic to see the explicit 4K baseline.</p>
+</section>
+<section id="results" aria-labelledby="results-title">
+<div class="slate"><b>03　/　Results</b><span>Four films · 1080p</span></div>
+<h2 id="results-title">When does Wave help?</h2>
+<p>On three clips from <i>Morevna</i>, Wave at 2× gained 1.40 dB of PSNR over bicubic after blur and JPEG compression. With no added degradation, bicubic led by 1.76 dB. The bars show the difference for each film. Higher PSNR means closer pixel values.</p>
+<a href="https://github.com/meylim/WaveSMFA-DyVSR/blob/main/docs/REPORT.md"><img src="views/psnr.svg" loading="lazy" width="1200" height="524" alt="At 1080p output Wave leads bicubic on degraded inputs across four films. Bicubic leads in seven of eight clean conditions."></a>
+<p>The study uses eleven short clips. The 4K player above uses different settings. The report includes all four methods, color measurements and limitations.</p>
+<div class="refs"><a href="https://github.com/meylim/WaveSMFA-DyVSR/blob/main/docs/REPORT.md">Read the report ↗</a><a href="results-1080p.csv" download>Film scores ↓</a><a href="download.html">Get Wave Desktop →</a></div>
 </section>
 <footer>Frames from <a href="https://opencontent.netflix.com/">Sol Levante</a> (2020), Netflix / Production I.G · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The 540p input uses blur, downsampling and JPEG compression. The 1080p input uses area downsampling only. Wave results include temporal context. <a href="https://github.com/meylim/WaveSMFA-DyVSR/blob/main/docs/MEDIA.md">Media credits</a></footer>
 </main>

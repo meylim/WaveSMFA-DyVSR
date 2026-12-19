@@ -1,7 +1,7 @@
 <h1 align="center"><img src="assets/wave-en.jpg" width="100%" alt="WaveSMFA-DyVSR · Lightweight anime video upscaler"></h1>
 
 <p align="center">
-  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.3.0"><b>↓ Wave Desktop</b></a>　·　
+  <a href="https://meylim.github.io/WaveSMFA-DyVSR/download.html"><b>↓ Wave Desktop</b></a>　·　
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Try Wave</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>4K demo</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Weights · 3.55 MiB</a>　·　
@@ -199,3 +199,5 @@ Wave separates low frequencies and detail with a Haar transform. A learned gate 
 Wave code and weights are released under [BSD-3-Clause](LICENSE). The comparison media are adapted from [Netflix Open Content](https://opencontent.netflix.com/) under [CC BY 4.0](docs/MEDIA.md). Thanks to the [Real-ESRGAN authors](https://github.com/xinntao/Real-ESRGAN) for the Anime 6B baseline. To report an issue, include your GPU, software versions, input dimensions, command and a short sample you have permission to share.
 
 [Nox and the Wave visual identity](docs/BRAND.md)
+
+[FAQ](https://meylim.github.io/WaveSMFA-DyVSR/download.html#faq) · [Release history](CHANGELOG.md) · [Discussions](https://github.com/meylim/WaveSMFA-DyVSR/discussions) · [Report a problem](https://github.com/meylim/WaveSMFA-DyVSR/issues/new/choose)
