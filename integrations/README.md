@@ -6,7 +6,7 @@ CPU integration for the frozen Wave v1 model. The adapter package contains code 
 
 ## Python with the official Hub client
 
-Use a virtual environment. From the extracted kit or this directory, install with `python -m pip install "./WaveLocal[hub]" Pillow`. Alternatively, install the prebuilt wheel from the setup page. Run Python from outside the WaveLocal source directory to use the installed package.
+Use a virtual environment. For [PyPI](https://pypi.org/project/wave-sr-local/), run `python -m pip install "wave-sr-local[hub]" Pillow`. From the extracted kit or this directory, install with `python -m pip install "./WaveLocal[hub]" Pillow`. Alternatively, install the prebuilt wheel from the setup page. Run Python from outside the WaveLocal source directory to use the installed package.
 
 ```python
 import numpy as np

@@ -31,7 +31,11 @@ Drop your video, mark the first and last frames, then use **Crop** to draw the a
 
 ## Wave Local　/　Python · ComfyUI · VapourSynth
 
-[Install Wave Local](https://meylim.github.io/WaveSMFA-DyVSR/integrations.html) · [Download kit](https://meylim.github.io/WaveSMFA-DyVSR/downloads/Wave-Local-0.2.0.zip) · [Technical guide](integrations/README.md)
+[Install Wave Local](https://meylim.github.io/WaveSMFA-DyVSR/integrations.html) · [Download kit](https://meylim.github.io/WaveSMFA-DyVSR/downloads/Wave-Local-0.2.0.zip) · [Technical guide](integrations/README.md) · [PyPI](https://pypi.org/project/wave-sr-local/)
+
+```sh
+python -m pip install "wave-sr-local[hub]" Pillow
+```
 
 On CPU, `Wave.from_pretrained(scale=2)` downloads and verifies the ONNX graph from [Hugging Face](https://huggingface.co/Sajidla/WaveSMFA-DyVSR). Use 4 for 4×. Both exports require recurrent state. The kit includes ComfyUI workflows and a VapourSynth example. Weights are available separately.
 

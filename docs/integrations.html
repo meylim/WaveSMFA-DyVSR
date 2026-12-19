@@ -28,8 +28,8 @@
 <img src="views/nox-desktop.png" alt="Nox, the winged Wave mascot"></header>
 <main><div class="row"><a href="#python">01 Python</a><a href="#comfy">02 ComfyUI</a><a href="#vs">03 VapourSynth</a></div>
 <section id="python"><b>01　/　ONE IMAGE</b><h2>Python</h2>
-<p>Install the <a href="downloads/wave_sr_local-0.2.1-py3-none-any.whl">0.2.1 wheel</a> in a virtual environment. The first run downloads the selected ONNX file using the official Hugging Face client and verifies its checksum.</p>
-<pre>python -m pip install huggingface_hub Pillow https://meylim.github.io/WaveSMFA-DyVSR/downloads/wave_sr_local-0.2.1-py3-none-any.whl</pre>
+<p>Install <a href="https://pypi.org/project/wave-sr-local/">Wave Local from PyPI</a> in a virtual environment. The <a href="downloads/wave_sr_local-0.2.1-py3-none-any.whl">direct wheel</a> is also available. The first run downloads the selected ONNX file using the official Hugging Face client and verifies its checksum.</p>
+<pre>python -m pip install "wave-sr-local[hub]" Pillow</pre>
 <p>Place input.png in the working directory. Change scale to 4 for a fourfold enlargement.</p>
 <pre>import numpy as np
 from PIL import Image, ImageOps

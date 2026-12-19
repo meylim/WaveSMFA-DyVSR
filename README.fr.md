@@ -31,7 +31,11 @@ Dépose ta vidéo, marque le début et la fin de l’extrait, puis trace le cadr
 
 ## Wave Local　/　Python · ComfyUI · VapourSynth
 
-[Installer Wave Local](https://meylim.github.io/WaveSMFA-DyVSR/integrations.html) · [Télécharger le kit](https://meylim.github.io/WaveSMFA-DyVSR/downloads/Wave-Local-0.2.0.zip) · [Guide technique](integrations/README.md)
+[Installer Wave Local](https://meylim.github.io/WaveSMFA-DyVSR/integrations.html) · [Télécharger le kit](https://meylim.github.io/WaveSMFA-DyVSR/downloads/Wave-Local-0.2.0.zip) · [Guide technique](integrations/README.md) · [PyPI](https://pypi.org/project/wave-sr-local/)
+
+```sh
+python -m pip install "wave-sr-local[hub]" Pillow
+```
 
 Sur CPU, `Wave.from_pretrained(scale=2)` télécharge et vérifie le fichier ONNX depuis [Hugging Face](https://huggingface.co/Sajidla/WaveSMFA-DyVSR). Choisis 4 pour le ×4. Les deux exports utilisent un état entre les images. Le kit inclut les workflows ComfyUI et un exemple VapourSynth. Les poids sont disponibles séparément.
 
