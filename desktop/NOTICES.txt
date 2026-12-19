@@ -1,0 +1,26 @@
+Wave Desktop 1.0.0
+Wave application and models by meylim, BSD-3-Clause. See LICENSE.
+Source and build scripts: https://github.com/meylim/WaveSMFA-DyVSR/tree/desktop-v1.0.0/desktop
+
+Sol Levante (2020), Netflix and Production I.G. https://opencontent.netflix.com/
+Adapted excerpts, silent, downsampled and re-encoded at 320 x 180, 12 fps.
+Creative Commons Attribution 4.0 https://creativecommons.org/licenses/by/4.0/
+
+Third-party components retain their own licenses. See licenses/ in the archive.
+Python https://www.python.org/downloads/
+Qt, PySide6 and Shiboken 6.8.3, dynamically linked, LGPLv3.
+https://download.qt.io/archive/qt/6.8/6.8.3/
+https://download.qt.io/official_releases/QtForPython/pyside6/
+FFmpeg and codec libraries are distributed with PyAV 16.1.0.
+https://github.com/PyAV-Org/PyAV/tree/v16.1.0
+https://github.com/PyAV-Org/pyav-ffmpeg
+https://ffmpeg.org/download.html
+https://code.videolan.org/videolan/x264
+ONNX Runtime https://github.com/microsoft/onnxruntime/tree/v1.23.2
+NumPy https://github.com/numpy/numpy/tree/v2.2.6
+Pillow https://github.com/python-pillow/Pillow/tree/11.3.0
+PyInstaller https://github.com/pyinstaller/pyinstaller/tree/v6.16.0
+
+You may replace the shared libraries with compatible modified versions and
+reverse engineer for debugging such changes. Rebuild with python build.py
+from the desktop directory to use alternative packages.

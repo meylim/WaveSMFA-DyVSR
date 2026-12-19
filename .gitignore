@@ -16,3 +16,13 @@ outputs/
 !docs/film/bi1080.mp4
 !docs/film/wave540.mp4
 !docs/film/wave1080.mp4
+!desktop/wave2.onnx
+!desktop/wave4.onnx
+!desktop/Sol-Levante.mp4
+desktop/build/
+desktop/dist/
+desktop/*.spec
+desktop/icon.ico
+desktop/icon.icns
+desktop/icon.png
+desktop/test-error.txt
