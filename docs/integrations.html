@@ -21,15 +21,15 @@
 *{box-sizing:border-box}body{background:#0d1426;color:#fff0d9;font:17px/1.6 system-ui;margin:auto;width:min(92%,1020px);overflow-wrap:anywhere}a{color:#a6c2ff;text-underline-offset:4px}nav,footer,.row{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}nav,footer{padding:24px 0;font-size:15px}nav a{text-decoration:none}nav a:first-child{margin-right:auto;font:italic 1000 32px Arial;color:inherit;letter-spacing:-2px}header{display:grid;grid-template-columns:58% 42%;align-items:center;padding:5% 0}img{width:100%;mask-image:linear-gradient(transparent,black 8%,black 89%,transparent),linear-gradient(90deg,transparent,black 17%,black 83%,transparent);mask-composite:intersect}h1,h2{line-height:1.04;letter-spacing:-.05em;margin:16px 0}h1{font-size:clamp(50px,8vw,95px)}h2{font-size:clamp(30px,5vw,46px)}b{color:#ffbe59;font:700 14px monospace;letter-spacing:.1em}section,footer{border-top:1px solid #374665;padding:32px 0}p,li{max-width:76ch}li+li{margin-top:12px}.cta,button{background:#ffbe59;color:#0d1426;padding:11px 16px;border:0;border-radius:10px;font-weight:bold;text-decoration:none;cursor:pointer}pre{background:#18233b;padding:20px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#dfebff}button{float:right;padding:6px 12px;margin:12px;background:#a6c2ff}a:hover,button:hover{filter:brightness(1.2);text-decoration:underline}code{color:#b6ceff}ol{padding-left:22px}@media(max-width:680px){header{display:block;position:relative}img{position:absolute;width:24%;right:0;top:8px;z-index:-1}h1{font-size:11vw}nav{gap:10px;font-size:13px}nav a:first-child{font-size:23px}body{font-size:16px}pre{padding:14px}header b{font-size:11px}}
 </style></head>
 <body><nav><a href="./">WAVE</a><a href="./#screening">Demo</a><a href="download.html">Desktop</a><a href="https://github.com/meylim/WaveSMFA-DyVSR">GitHub ↗</a></nav>
-<header><div><b>LOCAL 0.2.0　/　CPU</b><h1>Wave Local</h1>
+<header><div><b>WAVE V1　/　CPU</b><h1>Wave Local</h1>
 <p>Upscale animation at 2× or 4× in your own workflow. Wave runs on your machine and keeps frames local.</p>
-<div class="row"><a class="cta" href="downloads/Wave-Local-0.2.0.zip">Get the kit ↓</a><a href="https://huggingface.co/Sajidla/WaveSMFA-DyVSR">Model on Hugging Face ↗</a></div>
+<div class="row"><a class="cta" href="downloads/Wave-Local-0.2.0.zip">Get kit 0.2.0 ↓</a><a href="https://huggingface.co/Sajidla/WaveSMFA-DyVSR">Model on Hugging Face ↗</a></div>
 <p><small>Code and workflows only · <a href="downloads/SHA256SUMS.txt">SHA-256</a></small></p></div>
 <img src="views/nox-desktop.png" alt="Nox, the winged Wave mascot"></header>
 <main><div class="row"><a href="#python">01 Python</a><a href="#comfy">02 ComfyUI</a><a href="#vs">03 VapourSynth</a></div>
 <section id="python"><b>01　/　ONE IMAGE</b><h2>Python</h2>
-<p>Install the <a href="downloads/wave_sr_local-0.2.0-py3-none-any.whl">wheel</a> in a virtual environment. The first run downloads the selected ONNX file using the official Hugging Face client and verifies its checksum.</p>
-<pre>python -m pip install huggingface_hub Pillow https://meylim.github.io/WaveSMFA-DyVSR/downloads/wave_sr_local-0.2.0-py3-none-any.whl</pre>
+<p>Install the <a href="downloads/wave_sr_local-0.2.1-py3-none-any.whl">0.2.1 wheel</a> in a virtual environment. The first run downloads the selected ONNX file using the official Hugging Face client and verifies its checksum.</p>
+<pre>python -m pip install huggingface_hub Pillow https://meylim.github.io/WaveSMFA-DyVSR/downloads/wave_sr_local-0.2.1-py3-none-any.whl</pre>
 <p>Place input.png in the working directory. Change scale to 4 for a fourfold enlargement.</p>
 <pre>import numpy as np
 from PIL import Image, ImageOps

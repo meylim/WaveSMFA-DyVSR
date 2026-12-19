@@ -1,2 +1,3 @@
 a53a582cc92005d1a94c0a333b25ff98adbe2301cc6ccdca50fe6651ec06ad36  Wave-Local-0.2.0.zip
 1cbb61c776f3c27b2b26f2d37bbcb3aa0eebc1f4b52ca432a0a54c0337dc7bf4  wave_sr_local-0.2.0-py3-none-any.whl
+d6c42692b944faf2fe70a5eced17b08455e7a1e60879e881fa2251157692845c  wave_sr_local-0.2.1-py3-none-any.whl

@@ -4,6 +4,11 @@
 
 Wave v1, Wave Desktop and Wave Local are versioned independently.
 
+## Wave Local 0.2.1
+
+- [Python wheel](https://meylim.github.io/WaveSMFA-DyVSR/downloads/wave_sr_local-0.2.1-py3-none-any.whl) with package documentation, license metadata and automated distribution checks on Linux.
+- The 0.2.0 kit remains compatible. The model, inference code and host adapters are unchanged.
+
 ## Wave Local 0.2.0
 
 - [Python wheel and setup guide](https://meylim.github.io/WaveSMFA-DyVSR/integrations.html) with verified downloads from [Hugging Face](https://huggingface.co/Sajidla/WaveSMFA-DyVSR).

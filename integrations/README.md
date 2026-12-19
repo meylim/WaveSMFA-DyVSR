@@ -1,4 +1,4 @@
-# Wave Local 0.2.0
+# Wave Local · Python 0.2.1 and integration kit 0.2.0
 
 [Setup page](https://meylim.github.io/WaveSMFA-DyVSR/integrations.html) · [Integration kit](https://meylim.github.io/WaveSMFA-DyVSR/downloads/Wave-Local-0.2.0.zip) · [Hugging Face](https://huggingface.co/Sajidla/WaveSMFA-DyVSR) · [Checksums](https://meylim.github.io/WaveSMFA-DyVSR/downloads/SHA256SUMS.txt)
 
