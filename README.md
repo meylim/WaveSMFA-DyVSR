@@ -34,6 +34,8 @@ https://github.com/user-attachments/assets/52c93414-e624-4336-8d9e-ad6289a10db3
 
 **[Download Wave Desktop](https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.3.0)**　·　[Quick start](desktop/README.md)　·　[Sample clip](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Sol-Levante.mp4)
 
+**[Try Wave Studio 1.4 Alpha 3 and Android 0.4](https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.4.0-alpha.3)** · Windows, Mac, Ubuntu and Android installers. Desktop exports can resume after interruption. Test signatures only. Verify checksums before installing.
+
 [Windows x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Wave-Windows-x64.zip)　·　[Mac Apple Silicon](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Wave-macOS-AppleSilicon.zip)　·　[Mac Intel](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Wave-macOS-Intel.zip)　·　[Linux x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Wave-Linux-x64.tar.gz)
 
 Drop your video, mark the first and last frames, then use **Crop** to draw the area to keep. Choose **2×** or **4×** and compare before exporting. Playback is muted. Export keeps compatible audio tracks. Everything runs offline on your CPU.

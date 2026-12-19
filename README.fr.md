@@ -34,6 +34,8 @@ https://github.com/user-attachments/assets/52c93414-e624-4336-8d9e-ad6289a10db3
 
 **[Télécharger Wave Desktop](https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.3.0)**　·　[Mode d’emploi](desktop/README.md)　·　[Clip d’essai](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Sol-Levante.mp4)
 
+**[Essayer Wave Studio 1.4 Alpha 3 et Android 0.4](https://github.com/meylim/WaveSMFA-DyVSR/releases/tag/desktop-v1.4.0-alpha.3)** · Installateurs Windows, Mac, Ubuntu et Android. Sur ordinateur, les exports peuvent reprendre après interruption. Signatures de test uniquement. Vérifie les empreintes avant installation.
+
 [Windows x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Wave-Windows-x64.zip)　·　[Mac Apple Silicon](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Wave-macOS-AppleSilicon.zip)　·　[Mac Intel](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Wave-macOS-Intel.zip)　·　[Linux x64](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/desktop-v1.3.0/Wave-Linux-x64.tar.gz)
 
 Dépose ta vidéo, marque le début et la fin de l’extrait, puis trace le cadre à garder avec **Crop**. Choisis **×2** ou **×4** et compare avant d’exporter. La lecture de contrôle est muette. L’export conserve les pistes audio compatibles. Tout se passe sur ton CPU, hors ligne.
