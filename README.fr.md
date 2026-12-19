@@ -1,14 +1,20 @@
 <h1 align="center"><img src="docs/views/wave.svg" width="100%" alt="WaveSMFA-DyVSR · Super-résolution vidéo pour l’animation japonaise"></h1>
 
 <p align="center">
-  <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>◐ Comparer les images</b></a>　·　
-  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>▶ Vidéo 4K</b></a>　·　
-  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Poids · 3.55 MiB</a>　·　
+  <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Tester Wave</b></a>　·　
+  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>Vidéo 4K</b></a>　·　
+  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Poids · 3,55 Mio</a>　·　
   <a href="docs/BENCHMARKS.md">Mesures</a>　·　
   <a href="README.md">English</a>
 </p>
 
 **WaveSMFA-DyVSR** agrandit les vidéos d’animation en **×2 et ×4** avec un seul modèle récurrent de **901 326 paramètres**. Le but est de conserver la palette, la douceur des éclairages et l’épaisseur du trait avec un coût de calcul réduit.
+
+[![Tester le lecteur Wave et comparer les six versions](assets/player-fr.jpg)](https://meylim.github.io/WaveSMFA-DyVSR/)
+
+**[Essayer le lecteur ↗](https://meylim.github.io/WaveSMFA-DyVSR/)**　Choisis 540p ou 1080p, puis passe de l’entrée au bicubique ou à Wave sans perdre ta position. Mets en pause et utilise les flèches ← et → pour avancer image par image.
+
+## Projection　/　Quatre scènes en mouvement
 
 https://github.com/user-attachments/assets/4c81cbaf-3dc7-4af9-87ac-0d4846ff7b0b
 
@@ -18,66 +24,62 @@ Les quatre plans passent chacun trois fois. Le bicubique et Wave ×4 utilisent l
 
 *Sol Levante* (2020) · Netflix / Production I.G · [CC BY 4.0 · extraits adaptés](docs/MEDIA.md)
 
-## Voir la différence
-
-**Lance la vidéo, mets-la en pause, puis déplace la barre de lecture.** La séparation suit la position de lecture. Au début, tu vois le bicubique. À la fin, Wave occupe toute l’image. Observe les mèches devant l’œil.
-
-### 540p → 4K　/　Wave ×4
-
-https://github.com/user-attachments/assets/60c3d2f7-bcd2-4312-9fd0-7001fcb67963
-
-<details>
-<summary><b>Voir le même balayage en 1080p → 4K　/　Wave ×2</b></summary>
-
-https://github.com/user-attachments/assets/9b3d5fd9-afb4-459c-902a-3dd2878c44ba
-
-</details>
-
-Les deux lecteurs montrent un détail compressé. Pour déplacer la séparation directement sur une image sans perte, utilise le **[comparateur plein cadre ↗](https://meylim.github.io/WaveSMFA-DyVSR/)**.
-
 <details>
 <summary><b>Télécharger les trois vidéos 4K sans légende</b></summary>
 
 | Vidéos sans légende · 3840 × 2160 | Lecture | Rendu complet |
 |:---|:---:|---:|
-| Bicubique · 540p → 4K | 8 s · 24 fps | [MP4 · 73 MB](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/bicubic-540p.mp4) |
-| **Wave ×4** · 540p → 4K | 8 s · 24 fps | [MP4 · 75 MB](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-540p-x4.mp4) |
-| **Wave ×2** · 1080p → 4K | 8 s · 24 fps | [MP4 · 106 MB](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-1080p-x2.mp4) |
+| Bicubique · 540p → 4K | 8 s · 24 fps | [MP4 · 73 Mo](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/bicubic-540p.mp4) |
+| **Wave ×4** · 540p → 4K | 8 s · 24 fps | [MP4 · 75 Mo](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-540p-x4.mp4) |
+| **Wave ×2** · 1080p → 4K | 8 s · 24 fps | [MP4 · 106 Mo](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-1080p-x2.mp4) |
 
 </details>
 
-<details>
-<summary><b>Déplier　·　540p → 4K　/　Wave ×4</b></summary>
+## Voir la différence
 
-| Entrée · 540p | Wave ×4 · 4K |
-|:---:|:---:|
-| [![540p](docs/views/mini-sky-source-540p.webp)](docs/views/sky-source-540p.webp) | [![Wave ×4](docs/views/mini-sky-wave-540p-x4.webp)](docs/views/sky-wave-540p-x4.webp) |
+**Lance la vidéo, mets-la en pause, puis déplace la barre de lecture.** La séparation suit la position de lecture. Au début, tu vois le bicubique. À la fin, Wave occupe toute l’image. Observe les mèches devant l’œil.
 
-Clique sur une image pour ouvrir sa version sans perte.
+### Du 540p à la 4K　/　Wave ×4
 
-[Curseur](https://meylim.github.io/WaveSMFA-DyVSR/?a=source-540p&b=wave-540p-x4) · [Référence 4K](docs/views/sky-master.webp) · [Détail vidéo](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4)
+https://github.com/user-attachments/assets/60c3d2f7-bcd2-4312-9fd0-7001fcb67963
 
-</details>
+### Du 1080p à la 4K　/　Wave ×2
 
-<details>
-<summary><b>Déplier　·　1080p → 4K　/　Wave ×2</b></summary>
+https://github.com/user-attachments/assets/9b3d5fd9-afb4-459c-902a-3dd2878c44ba
 
-| Entrée · 1080p | Wave ×2 · 4K |
-|:---:|:---:|
-| [![1080p](docs/views/mini-sky-source-1080p.webp)](docs/views/sky-source-1080p.webp) | [![Wave ×2](docs/views/mini-sky-wave-1080p-x2.webp)](docs/views/sky-wave-1080p-x2.webp) |
+## Plein cadre　/　Avant et après
 
-Clique sur une image pour ouvrir sa version sans perte.
+Clique sur chaque aperçu pour ouvrir le fichier sans perte. Les deux exemples utilisent des scènes différentes pour montrer les détails du visage et du décor.
 
-[Curseur](https://meylim.github.io/WaveSMFA-DyVSR/?a=source-1080p&b=wave-1080p-x2) · [Référence 4K](docs/views/sky-master.webp) · [Détail vidéo](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-detail-x2.mp4) · [Vidéo côte à côte](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x2.mp4)
+### 01　/　La lumière dans les cheveux　·　Wave ×4
 
-</details>
+Observe les mèches devant l’œil et la transition entre le ciel et les cheveux.
 
-<details>
-<summary><b>Comparer la texture des arbres　·　Bicubique, Wave et master</b></summary>
+**Entrée　/　540p**　·　Source compressée
 
-[540p → 4K · Bicubique et Wave ×4](https://meylim.github.io/WaveSMFA-DyVSR/?scene=forest) · [1080p → 4K · Wave ×2](https://meylim.github.io/WaveSMFA-DyVSR/?scene=forest&a=source-1080p&b=wave-1080p-x2) · [Wave ×2 / Master](https://meylim.github.io/WaveSMFA-DyVSR/?scene=forest&a=wave-1080p-x2&b=master)
+<a href="docs/views/sky-source-540p.webp"><img src="docs/views/sky-source-540p.webp" width="100%" alt="Sol Levante · 540p"></a>
 
-</details>
+**Wave ×4　/　3840 × 2160**　·　[Ouvrir en pleine résolution](docs/views/sky-wave-540p-x4.webp)
+
+<a href="docs/views/sky-wave-540p-x4.webp"><img src="docs/views/wide-sky-wave-540p-x4.webp" width="100%" alt="Wave ×4 · 4K"></a>
+
+**[Déplacer le curseur ↗](https://meylim.github.io/WaveSMFA-DyVSR/?scene=sky&a=source-540p&b=wave-540p-x4#stills)**　·　[Master 4K](docs/views/sky-master.webp)　·　[Détail vidéo](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4)
+
+### 02　/　Les textures de la forêt　·　Wave ×2
+
+Suis les contours du bois sculpté, puis regarde le feuillage derrière les branches.
+
+**Entrée　/　1080p**　·　Source propre
+
+<a href="docs/views/forest-source-1080p.webp"><img src="docs/views/wide-forest-source-1080p.webp" width="100%" alt="Sol Levante · 1080p"></a>
+
+**Wave ×2　/　3840 × 2160**　·　[Ouvrir en pleine résolution](docs/views/forest-wave-1080p-x2.webp)
+
+<a href="docs/views/forest-wave-1080p-x2.webp"><img src="docs/views/wide-forest-wave-1080p-x2.webp" width="100%" alt="Wave ×2 · 4K"></a>
+
+**[Déplacer le curseur ↗](https://meylim.github.io/WaveSMFA-DyVSR/?scene=forest&a=source-1080p&b=wave-1080p-x2#stills)**　·　[Master 4K](docs/views/forest-master.webp)　·　[Détail vidéo](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-detail-x2.mp4)　·　[Côte à côte](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x2.mp4)
+
+[![Télécharger les poids](assets/weights-fr.svg)](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth)
 
 ## Essayer sur une image
 
@@ -108,9 +110,6 @@ Pour une entrée 960×540, choisis `--scale 4 --engine cache/wave_x4_fp16.engine
 
 Wave conserve des transitions plus douces. Anime 6B renforce les contours et obtient un meilleur LPIPS sur les entrées 540p dégradées. Sur ces mêmes entrées, Wave met **71,76 ms** par image contre **168,66 ms** pour Anime 6B.
 
-<details>
-<summary><b>Voir les différences de trait, de texture et de couleur</b></summary>
-
 [Comparatif vidéo à trois colonnes](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-sol-levante.mp4) · [Aperçu animé](assets/demo.webp)
 
 Real-ESRGAN Anime 6B traite chaque image indépendamment. Wave réutilise des informations de l’image précédente et corrige un agrandissement bilinéaire. La différence se voit surtout là où un trait net rencontre une ombre douce.
@@ -119,9 +118,13 @@ Regarde les cheveux devant le visage et les reflets dans l’œil. Real-ESRGAN A
 
 [![Comparatif des contours et de la lumière en ×4](assets/sky.png)](assets/sky.png)
 
-Sur les quatre scènes de la démo, l’écart moyen ΔE76 par rapport au master atteint **3,58** pour Wave, **4,01** pour Anime 6B et **3,88** pour le bicubique. Cette mesure inclut la luminosité et les différences de contours. Les 32 images proviennent du même film.
+[![Texture du bois en ×4](assets/forest.png)](assets/forest.png)
 
-</details>
+[![Cheveux et dégradés sur le ciel](assets/sky.png)](assets/sky.png)
+
+[![Reflets et mèches devant l’œil](assets/iris.png)](assets/iris.png)
+
+Sur les quatre scènes de la démo, l’écart moyen ΔE76 par rapport au master atteint **3,58** pour Wave, **4,01** pour Anime 6B et **3,88** pour le bicubique. Cette mesure inclut la luminosité et les différences de contours. Les 32 images proviennent du même film.
 
 ## Limites actuelles et axes d’amélioration
 
@@ -141,6 +144,8 @@ Sur les quatre scènes de la démo, l’écart moyen ΔE76 par rapport au master
 | 540p ×4 | 71,76 ms | 168,66 ms | 27,66 / 26,38 | 0,3380 / 0,2705 |
 
 Mesures sur RTX 3070 8 Go, TensorRT FP16, sans décodage ni encodage. En ×2, Anime 6B calcule une image ×4 par tuiles, ensuite réduite en 4K. Ce redimensionnement est exclu du chronométrage. En ×4 dégradé, Anime 6B obtient un meilleur LPIPS. Sur les entrées propres, le bicubique obtient les meilleurs PSNR et SSIM. [Protocole complet](docs/BENCHMARKS.md).
+
+[![Architecture et recherche](assets/paper-fr.jpg)](docs/RESEARCH.md)
 
 ## Fonctionnement
 

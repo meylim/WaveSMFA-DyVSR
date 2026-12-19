@@ -6,7 +6,7 @@ All demos use excerpts from the SDR UHD 24 fps master. The 540p input uses a 5×
 
 ### Interactive player and posters
 
-The custom player serves six silent H.264 encodes of the same four excerpts, each eight seconds at 24 fps. Switch between 540p and 1080p sources, bicubic enlargement to UHD, and the matching Wave head. The inputs use their native dimensions. Wave and bicubic use 3840×2160. Streams are compressed for playback, so use the lossless stills when comparing fine detail. The linked player posters combine a crop of the Light shot with lettering. Wide WebP images are resized previews. All stills and video excerpts follow the attribution above.
+The custom player serves six silent H.264 encodes of the same four excerpts, each eight seconds at 24 fps. Switch between 540p and 1080p sources, bicubic enlargement to UHD, and the matching Wave head. The inputs use their native dimensions. Wave and bicubic use 3840×2160. Streams are compressed for playback, so use the lossless stills when comparing fine detail. The linked posters combine crops from Light and Iris with lettering. Wide WebP images are resized previews. All stills and video excerpts follow the attribution above.
 
 ### Native players
 

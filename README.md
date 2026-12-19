@@ -1,14 +1,20 @@
 <h1 align="center"><img src="docs/views/wave.svg" width="100%" alt="WaveSMFA-DyVSR · Lightweight anime video upscaler"></h1>
 
 <p align="center">
-  <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>◐ Interactive comparison</b></a>　·　
-  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>▶ 4K demo</b></a>　·　
+  <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Try Wave</b></a>　·　
+  <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>4K demo</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Weights · 3.55 MiB</a>　·　
   <a href="docs/BENCHMARKS.md">Benchmarks</a>　·　
   <a href="README.fr.md">Français</a>
 </p>
 
 **WaveSMFA-DyVSR** is a lightweight **2× and 4× anime video upscaler**. One recurrent model with **901,326 deployed parameters** aims to preserve the original palette, soft lighting and line weight while keeping inference costs low.
+
+[![Try the Wave player and compare all six versions](assets/player-en.jpg)](https://meylim.github.io/WaveSMFA-DyVSR/)
+
+**[Try the player ↗](https://meylim.github.io/WaveSMFA-DyVSR/)**　Choose 540p or 1080p, then switch between input, bicubic and Wave at the same instant. Pause and use ← or → to step through individual frames.
+
+## Screening　/　Four scenes in motion
 
 https://github.com/user-attachments/assets/4c81cbaf-3dc7-4af9-87ac-0d4846ff7b0b
 
@@ -17,23 +23,6 @@ https://github.com/user-attachments/assets/4c81cbaf-3dc7-4af9-87ac-0d4846ff7b0b
 Each of the four shots plays three times. Bicubic and Wave 4× use the same compressed 540p input. Wave 2× starts from clean 1080p. The player shows a 720p preview. **[Watch in 4K · 24 s](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4)**
 
 *Sol Levante* (2020) · Netflix / Production I.G · [CC BY 4.0 · adapted excerpts](docs/MEDIA.md)
-
-## Compare the frames
-
-**Play, pause, then drag the video timeline.** The divider follows playback. Start with bicubic and move to the end for Wave. Watch the strands crossing the eye.
-
-### 540p → 4K　/　Wave ×4
-
-https://github.com/user-attachments/assets/60c3d2f7-bcd2-4312-9fd0-7001fcb67963
-
-<details>
-<summary><b>Show the same wipe at 1080p → 4K　/　Wave ×2</b></summary>
-
-https://github.com/user-attachments/assets/9b3d5fd9-afb4-459c-902a-3dd2878c44ba
-
-</details>
-
-Both players show a compressed detail. To drag directly on a lossless still, open the **[full-frame slider ↗](https://meylim.github.io/WaveSMFA-DyVSR/)**.
 
 <details>
 <summary><b>Download the three unlabeled 4K videos</b></summary>
@@ -46,38 +35,51 @@ Both players show a compressed detail. To drag directly on a lossless still, ope
 
 </details>
 
-<details>
-<summary><b>Expand　·　540p → 4K　/　Wave ×4</b></summary>
+## Compare the frames
 
-| Input · 540p | Wave ×4 · 4K |
-|:---:|:---:|
-| [![540p](docs/views/mini-sky-source-540p.webp)](docs/views/sky-source-540p.webp) | [![Wave ×4](docs/views/mini-sky-wave-540p-x4.webp)](docs/views/sky-wave-540p-x4.webp) |
+**Play, pause, then drag the video timeline.** The divider follows playback. Start with bicubic and move to the end for Wave. Watch the strands crossing the eye.
 
-Click either preview for the lossless image.
+### 540p to 4K　/　Wave ×4
 
-[Slider](https://meylim.github.io/WaveSMFA-DyVSR/?a=source-540p&b=wave-540p-x4) · [4K master](docs/views/sky-master.webp) · [Detail video](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4)
+https://github.com/user-attachments/assets/60c3d2f7-bcd2-4312-9fd0-7001fcb67963
 
-</details>
+### 1080p to 4K　/　Wave ×2
 
-<details>
-<summary><b>Expand　·　1080p → 4K　/　Wave ×2</b></summary>
+https://github.com/user-attachments/assets/9b3d5fd9-afb4-459c-902a-3dd2878c44ba
 
-| Input · 1080p | Wave ×2 · 4K |
-|:---:|:---:|
-| [![1080p](docs/views/mini-sky-source-1080p.webp)](docs/views/sky-source-1080p.webp) | [![Wave ×2](docs/views/mini-sky-wave-1080p-x2.webp)](docs/views/sky-wave-1080p-x2.webp) |
+## Full frame　/　Before and after
 
-Click either preview for the lossless image.
+Click each preview for the lossless image. The two examples use different scenes to show facial detail and background texture.
 
-[Slider](https://meylim.github.io/WaveSMFA-DyVSR/?a=source-1080p&b=wave-1080p-x2) · [4K master](docs/views/sky-master.webp) · [Detail video](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-detail-x2.mp4) · [Side-by-side video](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x2.mp4)
+### 01　/　Hair in soft light　·　Wave ×4
 
-</details>
+Watch the strands crossing the eye and the transition from hair to sky.
 
-<details>
-<summary><b>Inspect the forest textures　·　Bicubic, Wave and master</b></summary>
+**Input　/　540p**　·　Compressed source
 
-[540p → 4K · Bicubic vs Wave 4×](https://meylim.github.io/WaveSMFA-DyVSR/?scene=forest) · [1080p → 4K · Wave ×2](https://meylim.github.io/WaveSMFA-DyVSR/?scene=forest&a=source-1080p&b=wave-1080p-x2) · [Wave ×2 / Master](https://meylim.github.io/WaveSMFA-DyVSR/?scene=forest&a=wave-1080p-x2&b=master)
+<a href="docs/views/sky-source-540p.webp"><img src="docs/views/sky-source-540p.webp" width="100%" alt="Sol Levante · 540p"></a>
 
-</details>
+**Wave ×4　/　3840 × 2160**　·　[Open at full resolution](docs/views/sky-wave-540p-x4.webp)
+
+<a href="docs/views/sky-wave-540p-x4.webp"><img src="docs/views/wide-sky-wave-540p-x4.webp" width="100%" alt="Wave ×4 · 4K"></a>
+
+**[Drag the divider ↗](https://meylim.github.io/WaveSMFA-DyVSR/?scene=sky&a=source-540p&b=wave-540p-x4#stills)**　·　[4K master](docs/views/sky-master.webp)　·　[Detail video](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x4.mp4)
+
+### 02　/　Forest textures　·　Wave ×2
+
+Follow the contours in the carved wood, then look at the foliage behind the branches.
+
+**Input　/　1080p**　·　Clean source
+
+<a href="docs/views/forest-source-1080p.webp"><img src="docs/views/wide-forest-source-1080p.webp" width="100%" alt="Sol Levante · 1080p"></a>
+
+**Wave ×2　/　3840 × 2160**　·　[Open at full resolution](docs/views/forest-wave-1080p-x2.webp)
+
+<a href="docs/views/forest-wave-1080p-x2.webp"><img src="docs/views/wide-forest-wave-1080p-x2.webp" width="100%" alt="Wave ×2 · 4K"></a>
+
+**[Drag the divider ↗](https://meylim.github.io/WaveSMFA-DyVSR/?scene=forest&a=source-1080p&b=wave-1080p-x2#stills)**　·　[4K master](docs/views/forest-master.webp)　·　[Detail video](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-detail-x2.mp4)　·　[Side by side](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-input-x2.mp4)
+
+[![Download weights](assets/weights-en.svg)](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth)
 
 ## Try it on an image
 
@@ -108,9 +110,6 @@ For 540p → 4K, pair `--scale 4` with `--engine cache/wave_x4_fp16.engine`. Use
 
 Wave keeps softer transitions. Anime 6B draws stronger outlines and scores better on LPIPS for degraded 540p. On those same inputs, Wave takes **71.76 ms** per frame and Anime 6B takes **168.66 ms**.
 
-<details>
-<summary><b>Compare line weight, texture and color</b></summary>
-
 [Watch the three-way comparison](https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-sol-levante.mp4) · [Animated preview](assets/demo.webp)
 
 Real-ESRGAN Anime 6B restores each frame independently. Wave carries information forward from the previous frame and predicts a correction to a bilinear enlargement. In these shots, the difference is easiest to see where crisp outlines meet soft shading.
@@ -136,8 +135,6 @@ In the shaded bark, follow the thin hatching inside the knots. Anime 6B smooths 
 
 On 32 frames from these four shots, mean color distance to the 4K master was **3.58 ΔE76 for Wave**, 4.01 for Anime 6B and 3.88 for bicubic. Lower is closer. This includes lightness and edge differences. [Color protocol and chart](docs/BENCHMARKS.md#color-check-on-the-demo).
 
-</details>
-
 ## Current limits and what to improve
 
 - **Fine lines at 4×.** The [original eye crop](assets/iris-reference.png) shows individual lashes and strands that merge in the output. Test more close-ups, small faces and lettering, checking that sharper lines do not change the surrounding gradients.
@@ -162,6 +159,8 @@ Wave has about 80% fewer deployed parameters than Anime 6B (901,326 vs 4,467,779
 **Which one should you use?** Try Wave for lower compute cost and restrained contours. If the source is extremely soft and you prefer stronger ink lines, compare Anime 6B first. It scores better on both LPIPS variants at degraded 4×. On clean inputs, bicubic wins PSNR and SSIM. These results cover two short excerpts from one film.
 
 [Full results, clean inputs and protocol](docs/BENCHMARKS.md) · [CSV](docs/results.csv)
+
+[![Architecture and research](assets/paper-en.jpg)](docs/RESEARCH.md)
 
 ## How it works
 
