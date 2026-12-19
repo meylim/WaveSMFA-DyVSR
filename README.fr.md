@@ -5,7 +5,7 @@
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Tester Wave</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>Vidéo 4K</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Poids · 3,55 Mio</a>　·　
-  <a href="docs/REPORT.md">Rapport scientifique</a>　·　
+  <a href="docs/REPORT.md">Rapport technique</a>　·　
   <a href="docs/BENCHMARKS.md">Mesures</a>　·　
   <a href="README.md">English</a>
 　·　<a href="https://huggingface.co/Sajidla/WaveSMFA-DyVSR">Hugging Face</a>　·　<a href="https://meylim.github.io/WaveSMFA-DyVSR/integrations.html">Intégrations</a>
@@ -141,17 +141,23 @@ Wave conserve des transitions plus douces. Anime 6B renforce les contours et obt
 
 Real-ESRGAN Anime 6B traite chaque image indépendamment. Wave réutilise des informations de l’image précédente et corrige un agrandissement bilinéaire. La différence se voit surtout là où un trait net rencontre une ombre douce.
 
-Regarde les cheveux devant le visage et les reflets dans l’œil. Real-ESRGAN Anime 6B dessine des contours plus francs. Wave garde des transitions plus douces. Des mèches fines présentes dans le [master 4K](assets/sky-reference.png) disparaissent dans les deux versions.
+Observe les mèches de cheveux devant la lueur bleue. Anime 6B accentue les contours du visage. Wave conserve une transition plus douce entre la frange et la joue. Dans les deux rendus, certaines mèches visibles sur le [cadrage original en 4K](assets/light-reference.png) disparaissent.
 
-[![Comparatif des contours et de la lumière en ×4](assets/sky.png)](assets/sky.png)
+[![Comparatif des contours et de la lumière en ×4](assets/light.png)](assets/light.png)
+
+Dans les zones sombres de l’écorce, observe les fines hachures à l’intérieur des nœuds. Anime 6B lisse davantage ces zones et renforce les contours. Wave conserve plus de variations à l’intérieur des formes. [Voir le cadrage original en 4K](assets/forest-reference.png).
 
 [![Texture du bois en ×4](assets/forest.png)](assets/forest.png)
 
 [![Cheveux et dégradés sur le ciel](assets/sky.png)](assets/sky.png)
 
+[Cadrage original du ciel](assets/sky-reference.png)
+
 [![Reflets et mèches devant l’œil](assets/iris.png)](assets/iris.png)
 
-Sur les quatre scènes de la démo, l’écart moyen ΔE76 par rapport au master atteint **3,58** pour Wave, **4,01** pour Anime 6B et **3,88** pour le bicubique. Cette mesure inclut la luminosité et les différences de contours. Les 32 images proviennent du même film.
+[Cadrage original de l’œil](assets/iris-reference.png)
+
+Sur les quatre scènes de la démo, l’écart moyen ΔE76 par rapport au master atteint **3,58** pour Wave, **4,01** pour Anime 6B et **3,88** pour le bicubique. Cette mesure inclut la luminosité et les différences de contours. Les 32 images proviennent du même film. [Protocole et graphique](docs/BENCHMARKS.md#color-check-on-the-demo).
 
 ## Limites de Wave v1
 
