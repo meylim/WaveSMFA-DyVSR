@@ -9,6 +9,8 @@ def run(win, app):
     assert win.path is None and win.editor.isHidden()
     win.show()
     app.processEvents()
+    assert not win.home.art.isNull() and not win.windowIcon().pixmap(48,48).isNull()
+    assert not win.grab().isNull()
     win.sample.click()
     assert win.path == SAMPLE and win.count == 96
     win.seek.setValue(30)

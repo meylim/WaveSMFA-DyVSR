@@ -9,22 +9,14 @@ from PIL import Image
 
 mac = sys.platform == 'darwin'
 windows = sys.platform == 'win32'
-from PySide6.QtSvg import QSvgRenderer
-from PySide6.QtGui import QImage, QPainter
-canvas = QImage(512,512,QImage.Format_ARGB32_Premultiplied)
-canvas.fill(0)
-painter = QPainter(canvas)
-QSvgRenderer('pip.svg').render(painter)
-painter.end()
-canvas.save('icon.png')
-icon = Image.open('icon.png')
+icon = Image.open('nox-icon.png')
 args = [sys.executable,'-m','PyInstaller','--clean','--noconfirm','--windowed',
         '--name','Wave','--onedir','--collect-all','av','--collect-binaries','onnxruntime']
 if mac or windows:
     file = 'icon.icns' if mac else 'icon.ico'
     icon.save(file)
     args.extend(['--icon',file])
-for file in ['wave2.onnx','wave4.onnx','Sol-Levante.mp4','pip.svg','NOTICES.txt','../LICENSE']:
+for file in ['wave2.onnx','wave4.onnx','Sol-Levante.mp4','nox.png','nox-icon.png','NOTICES.txt','../LICENSE']:
     args.extend(['--add-data',file+':.'])
 subprocess.run(args+['app.py'],check=True)
 dist = Path('dist')

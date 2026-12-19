@@ -6,13 +6,12 @@ from PySide6.QtCore import Qt, QThread, Signal, QRect, QUrl, QTimer
 from PySide6.QtGui import QPainter, QImage, QColor, QFont, QDesktopServices, QIcon
 from PySide6.QtWidgets import (QApplication, QWidget, QLabel, QPushButton, QFrame,
     QVBoxLayout, QHBoxLayout, QFileDialog, QProgressBar, QMessageBox, QSlider)
-from PySide6.QtSvg import QSvgRenderer
+from PySide6.QtGui import QPixmap, QLinearGradient, QPainterPath
 from engine import cropped, Wave, ROOT, SAMPLE, inspect, still, export, av
 
-INK = '#291b2b'
-RED = '#ff5834'
-PAPER = '#ffefd4'
-GOLD = '#ffbc35'
+INK = '#090f20'
+PAPER = '#fff0d9'
+GOLD = '#ffbe59'
 
 
 def image(rgb, box=None):
@@ -21,15 +20,38 @@ def image(rgb, box=None):
     return frame.copy(*box) if box else frame.copy()
 
 
-def mascot(size):
-    pic = QImage(size,size,QImage.Format_ARGB32_Premultiplied)
-    pic.fill(Qt.transparent)
-    renderer = QSvgRenderer(str(ROOT/'pip.svg'))
-    painter = QPainter(pic)
-    renderer.render(painter)
-    painter.end()
-    from PySide6.QtGui import QPixmap
-    return QPixmap.fromImage(pic)
+class Welcome(QWidget):
+    """Keep Nox beside the controls, with a continuous twilight backdrop."""
+    def __init__(self):
+        super().__init__()
+        self.art = QPixmap(str(ROOT/'nox.png'))
+        self.setMinimumSize(720, 390)
+
+    def paintEvent(self, event):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        p.setRenderHint(QPainter.SmoothPixmapTransform)
+        path = QPainterPath()
+        path.addRoundedRect(self.rect(), 22, 22)
+        p.setClipPath(path)
+        p.fillRect(self.rect(), QColor('#141f43'))
+        size = self.art.size().scaled(int(self.width()*.5),self.height(),Qt.KeepAspectRatio)
+        rect = QRect(self.width()-size.width()-max(0,(self.width()-850)//5), (self.height()-size.height())//2,
+                     size.width(), size.height())
+        p.drawPixmap(rect,self.art)
+        for start,end in [(rect.left(),rect.left()+size.width()*.25),
+                          (rect.right(),rect.right()-size.width()*.14)]:
+            fade = QLinearGradient(start,0,end,0)
+            fade.setColorAt(0,QColor('#141f43'))
+            fade.setColorAt(1,QColor(20,31,67,0))
+            p.fillRect(rect,fade)
+        for start,end in [(rect.top(),rect.top()+size.height()*.055),
+                          (rect.bottom(),rect.bottom()-size.height()*.12)]:
+            fade = QLinearGradient(0,start,0,end)
+            fade.setColorAt(0,QColor('#141f43'))
+            fade.setColorAt(1,QColor(20,31,67,0))
+            p.fillRect(rect,fade)
+        p.end()
 
 
 class Canvas(QWidget):
@@ -143,32 +165,34 @@ class Window(QWidget):
     def __init__(self):
         super().__init__()
         self.setWindowTitle('Wave Desktop')
-        self.setWindowIcon(QIcon(mascot(128)))
+        self.setWindowIcon(QIcon(str(ROOT/'nox-icon.png')))
         self.setAcceptDrops(True)
         self.resize(1120, 704)
         self.job = self.saved = self.path = None
         self.scale = 2
         self.setStyleSheet("""
-            QWidget {background:#fff0d6;color:#291b2b;font:15px Arial}
-            QLabel#headline {font:bold 36px Arial;letter-spacing:-1px}
-            QFrame#home {background:#fff9ed;border:2px solid #291b2b}
-            QFrame#home QLabel {background:transparent}
-            QPushButton#quiet {background:transparent;border:0;color:#754638;padding:6px}
-            QPushButton#quiet:hover {color:#dc3516}
-            QLabel#brand {font:italic 900 39px Arial;letter-spacing:-2px;color:#ff5834}
-            QLabel#small {font:bold 12px Arial;letter-spacing:1px;color:#704d4c}
-            QLabel#large {font:bold 24px Arial}
-            QPushButton {border:2px solid #291b2b;padding:10px 12px;font:bold 14px Arial;background:#fff9ed}
-            QPushButton:hover {background:#ffd878}
-            QPushButton:checked {background:#ffbc35}
-            QPushButton#export {background:#ff5834;color:#221321;font:bold 16px Arial;padding:14px}
-            QPushButton#export:hover {background:#ff8051}
-            QPushButton:disabled {background:#e2d5bf;color:#756358}
-            QFrame#rail {border:2px solid #291b2b}
-            QSlider::groove:horizontal {height:5px;background:#291b2b}
-            QSlider::handle:horizontal {background:#ff5834;width:14px;margin:-6px 0}
-            QProgressBar {background:#e8d8bc;border:0;height:6px;max-height:6px}
-            QProgressBar::chunk {background:#f14526}
+            QWidget {background:#0d1426;color:#edf2ff;font:15px Arial}
+            QLabel {background:transparent}
+            QLabel#headline {font:bold 39px Arial;letter-spacing:-1px;color:#fff0d9}
+            QLabel#eyebrow {font:bold 13px Arial;color:#ffbe59;letter-spacing:2px}
+            QLabel#intro {font:17px Arial;color:#d4defc}
+            QPushButton#quiet {background:transparent;border:0;color:#b9c9ed;padding:8px}
+            QPushButton#quiet:hover {color:#ffcb78}
+            QLabel#brand {font:italic 900 36px Arial;letter-spacing:-2px;color:#fff0d9}
+            QLabel#small {font:bold 12px Arial;letter-spacing:1px;color:#a6bae6}
+            QLabel#large {font:bold 26px Arial;color:#fff0d9}
+            QPushButton {border:1px solid #405383;border-radius:8px;padding:11px 13px;font:bold 14px Arial;background:#1a294c}
+            QPushButton:hover {background:#2a4073;border-color:#94b1ff}
+            QPushButton:focus {border:1px solid #ffdc94}
+            QPushButton:checked {background:#ffbe59;color:#111a33;border-color:#ffbe59}
+            QPushButton#export {background:#ffbe59;border:0;color:#101935;font:bold 16px Arial;padding:15px;border-radius:10px}
+            QPushButton#export:hover {background:#ffd68a}
+            QPushButton:disabled,QPushButton#export:disabled {background:#1b243b;color:#8794b7;border-color:#293550}
+            QFrame#rail {background:#141f39;border:1px solid #304268;border-radius:14px}
+            QSlider::groove:horizontal {height:5px;background:#46587d}
+            QSlider::handle:horizontal {background:#ffbe59;width:16px;margin:-6px 0;border-radius:8px}
+            QProgressBar {background:#243154;border:0;height:6px;max-height:6px;border-radius:3px}
+            QProgressBar::chunk {background:#ffbe59}
         """)
         root = QVBoxLayout(self)
         root.setContentsMargins(26,18,26,18)
@@ -192,31 +216,27 @@ class Window(QWidget):
             return w
         top = row(root)
         self.mark = label(top,'')
-        self.mark.setPixmap(mascot(48))
+        self.mark.setPixmap(self.windowIcon().pixmap(48,48))
         label(top,'WAVE','brand')
         label(top,'  /   VIDEO STUDIO','small')
         top.addStretch()
         self.sample = button(top,'Try sample',lambda:self.load(SAMPLE))
         self.open = button(top,'+  Open file',self.choose)
         self.sample.setObjectName('quiet')
-        self.home = QFrame()
-        self.home.setObjectName('home')
+        self.home = Welcome()
         root.addWidget(self.home,1)
         welcome = QVBoxLayout(self.home)
-        welcome.setSpacing(12)
-        welcome.setAlignment(Qt.AlignCenter)
-        def centered(text,style=''):
-            item = label(welcome,text,style)
-            item.setAlignment(Qt.AlignCenter)
-            return item
-        centered('').setPixmap(mascot(164))
-        centered('Drop your video here','headline')
-        centered('Trim, crop and upscale up to 4K. Images work too.')
+        welcome.setContentsMargins(52,30,30,30)
+        welcome.setSpacing(14)
+        welcome.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
+        label(welcome,'WAVE    /    2×  +  4×','eyebrow')
+        label(welcome,'Drop your video here','headline')
+        label(welcome,'Trim, crop and upscale up to 4K.','intro')
         welcome.addSpacing(12)
         self.pick = button(welcome,'+    Choose a file',self.choose)
+        self.pick.setFixedWidth(218)
         self.pick.setObjectName('export')
-        welcome.addSpacing(6)
-        centered('2×   /   4×     •     PROCESSED ON THIS DEVICE','small')
+        label(welcome,'Video and images   ·   Local processing','small')
         self.editor = QWidget()
         root.addWidget(self.editor,1)
         middle = QHBoxLayout(self.editor)
@@ -298,7 +318,7 @@ class Window(QWidget):
 
     def about(self):
         QMessageBox.information(self,'About Wave Desktop',
-            'Wave Desktop 1.1 · WaveSMFA-DyVSR by meylim\nBSD-3-Clause · See bundled notices.\n\n'
+            'Wave Desktop 1.2 · WaveSMFA-DyVSR by meylim\nBSD-3-Clause · See bundled notices.\n\n'
             'Sample: Sol Levante (2020), Netflix / Production I.G.\n'
             'Adapted, downscaled silent excerpts under CC BY 4.0.\n'
             'https://opencontent.netflix.com/\nhttps://creativecommons.org/licenses/by/4.0/')
@@ -332,6 +352,7 @@ class Window(QWidget):
             QMessageBox.warning(self, 'Cannot open file', str(exc))
             return
         self.home.hide()
+        self.home.art = QPixmap()
         self.editor.show()
         self.mark.show()
         self.open.show()
@@ -448,9 +469,9 @@ class Window(QWidget):
     def show_range(self):
         self.range.setText(f'EXPORT    {self.stamp(self.start)}   —   {self.stamp(self.end)}      /      {self.end-self.start} FRAMES')
         a, b = self.start/self.count, self.end/self.count
-        left = f'stop:0 #b9a998,stop:{a*.99999:.9f} #b9a998,' if a else ''
-        right = f',stop:{b+(1-b)*.00001:.9f} #b9a998,stop:1 #b9a998' if b<1 else ''
-        self.seek.setStyleSheet(f'QSlider::groove:horizontal {{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,{left}stop:{a:.9f} #291b2b,stop:{b:.9f} #291b2b{right})}}')
+        left = f'stop:0 #344361,stop:{a*.99999:.9f} #344361,' if a else ''
+        right = f',stop:{b+(1-b)*.00001:.9f} #344361,stop:1 #344361' if b<1 else ''
+        self.seek.setStyleSheet(f'QSlider::groove:horizontal {{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,{left}stop:{a:.9f} #92b3ff,stop:{b:.9f} #92b3ff{right})}}')
 
     def start_crop(self):
         self.pause()
@@ -491,7 +512,7 @@ class Window(QWidget):
         fits = w*h*scale**2 <= 4096*2160 and max(w,h)*scale <= 8192 and min(w,h) >= 8
         self.preview.setEnabled(fits)
         self.save.setEnabled(fits)
-        self.dimensions.setStyleSheet('color:#b43118' if not fits else '')
+        self.dimensions.setStyleSheet('color:#ff9e92' if not fits else '')
         if not fits:
             self.status.setText('Outside output limits. Crop the input or choose 2×.')
         self.format.setText('PNG  /  RGB' if still(self.path) else 'MKV  /  H.264 + source audio')
