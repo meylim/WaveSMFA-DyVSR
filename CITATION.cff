@@ -4,6 +4,7 @@ title: "WaveSMFA-DyVSR: Lightweight anime video super-resolution"
 authors:
   - family-names: Latreche
     given-names: Sajid
+    orcid: "https://orcid.org/0009-0007-7141-3602"
 version: 1.0.0
 license: BSD-3-Clause
 repository-code: "https://github.com/meylim/WaveSMFA-DyVSR"
@@ -13,6 +14,7 @@ preferred-citation:
   authors:
     - family-names: Latreche
       given-names: Sajid
+      orcid: "https://orcid.org/0009-0007-7141-3602"
   year: 2026
   date-released: "2026-12-20"
   version: "1.0"
