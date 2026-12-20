@@ -41,7 +41,7 @@ Bash: `export WAVE_MODEL_DIR="$PWD/models"`
 ## ComfyUI
 
 1. Copy the whole WaveLocal directory into ComfyUI/custom_nodes. Use ComfyUI's Python to run `python -m pip install -r custom_nodes/WaveLocal/requirements.txt` from its root. Use an isolated environment to avoid conflicts with an existing GPU build of ONNX Runtime. The adapter uses CPU only.
-2. Place the two graphs in ComfyUI/models/wave or set WAVE_MODEL_DIR. Restart ComfyUI.
+2. Place the two graphs in ComfyUI/models/wave. For an existing folder, register it under the `wave` key in ComfyUI's extra_model_paths.yaml. Registered folders take precedence. Restart ComfyUI. From registry version 0.2.2 onward, the ComfyUI adapter ignores WAVE_MODEL_DIR. VapourSynth still uses it.
 3. Load [Wave-UI.json](Wave-UI.json) for a still or [Wave-Video-UI.json](Wave-Video-UI.json) for a short clip. Select your own file in the first node, choose 2x or 4x and queue. [Image API](Wave-API.json) and [video API](Wave-Video-API.json) expect wave-test.png and wave-demo.mp4 respectively in the host input directory. No samples are bundled.
 4. Choose **independent** for unrelated images and **sequence** for an ordered batch from the same shot. Sequence mode processes every frame and resets on large changes. State resets between batches. The video workflow preserves the input frame rate on the tested constant-rate clip and outputs silent video. It loads a batch into memory. Start with one second at 192 × 108. A single batch is limited to 1 GiB of output tensors, excluding working memory. At 1080p output that is at most 43 frames. Trim before loading large videos.
 

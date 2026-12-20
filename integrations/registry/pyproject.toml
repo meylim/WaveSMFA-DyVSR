@@ -1,7 +1,7 @@
 [project]
 name = "wave-sr-local"
 description = "Local CPU anime upscaling for stills and ordered frame batches with Wave v1 at 2x and 4x. Requires separate ONNX graphs."
-version = "0.2.1"
+version = "0.2.2"
 license = {file = "LICENSE"}
 dependencies = ["numpy>=1.26", "onnxruntime>=1.23,<2"]
 

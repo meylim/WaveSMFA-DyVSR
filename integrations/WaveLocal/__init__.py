@@ -1,5 +1,4 @@
 """ComfyUI adapter. No downloads or file paths supplied by workflows."""
-import os
 from pathlib import Path
 
 import folder_paths
@@ -32,7 +31,12 @@ class WaveLocal:
         check_size(h, w, s)
         if n*h*w*s*s*12 > 1024**3:
             raise ValueError("Over 1 GiB of output. Split into shorter batches at shot boundaries.")
-        directory = os.getenv("WAVE_MODEL_DIR") or Path(folder_paths.models_dir)/"wave"
+        directory = Path(folder_paths.models_dir) / "wave"
+        if "wave" in folder_paths.folder_names_and_paths:
+            for root in folder_paths.get_folder_paths("wave"):
+                if (Path(root) / f"wave{s}.onnx").is_file():
+                    directory = Path(root)
+                    break
         model = Wave(directory, s)
         out = torch.empty((n,h*s,w*s,3), dtype=torch.float32, device="cpu")
         previous = state = None
