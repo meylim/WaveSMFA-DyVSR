@@ -1,0 +1,45 @@
+name: Wave alpha test
+description: Share a successful export or a reproducible installation or export issue.
+title: "[Alpha] "
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Use the sample or synthetic media. Omit files, paths, screenshots with personal details, account names, logs and keys. Leave system protections enabled if installation is blocked.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - Windows x64 1.4 Alpha 3
+        - Mac Apple silicon 1.4 Alpha 3
+        - Mac Intel 1.4 Alpha 3
+        - Ubuntu x64 1.4 Alpha 3
+        - Android 0.4 alpha
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS version and processor or GPU family
+      placeholder: Windows 11 x64, NVIDIA RTX 3070
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Furthest step reached
+      options:
+        - Installation blocked
+        - Installed but launch failed
+        - Launched but export failed
+        - Export finished with an issue
+        - Export finished and played correctly
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: Steps and result
+      description: Include the input resolution, scale, backend and clip duration if known. What did you expect and what happened? For an installation block, quote only the generic warning.
+    validations:
+      required: true

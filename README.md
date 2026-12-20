@@ -3,7 +3,7 @@
 <p align="center">⭐ Enjoying Wave? <a href="https://github.com/meylim/WaveSMFA-DyVSR"><b>Star the project</b></a> to help others find it.</p>
 
 <p align="center">
-  <a href="https://meylim.github.io/WaveSMFA-DyVSR/download.html"><b>↓ Wave Desktop</b></a>　·　
+  <a href="https://meylim.github.io/WaveSMFA-DyVSR/download.html"><b>↓ Downloads</b></a>　·　
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Try Wave</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>4K demo</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Weights · 3.55 MiB</a>　·　

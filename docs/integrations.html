@@ -23,7 +23,7 @@
 <body><nav><a href="./">WAVE</a><a href="./#screening">Demo</a><a href="download.html">Desktop</a><a href="https://github.com/meylim/WaveSMFA-DyVSR">GitHub ↗</a></nav>
 <header><div><b>WAVE V1　/　CPU</b><h1>Wave Local</h1>
 <p>Upscale animation at 2× or 4× in your own workflow. Wave runs on your machine and keeps frames local.</p>
-<div class="row"><a class="cta" href="downloads/Wave-Local-0.2.0.zip">Get kit 0.2.0 ↓</a><a href="https://huggingface.co/Sajidla/WaveSMFA-DyVSR">Model on Hugging Face ↗</a></div>
+<div class="row"><a class="cta" href="downloads/Wave-Local-0.2.0.zip">Legacy kit 0.2.0 ↓</a><a href="https://huggingface.co/Sajidla/WaveSMFA-DyVSR">Model on Hugging Face ↗</a></div>
 <p><small>Code and workflows only · <a href="downloads/SHA256SUMS.txt">SHA-256</a></small></p></div>
 <img src="views/nox-desktop.png" alt="Nox, the winged Wave mascot"></header>
 <main><div class="row"><a href="#python">01 Python</a><a href="#comfy">02 ComfyUI</a><a href="#vs">03 VapourSynth</a></div>
@@ -47,7 +47,7 @@ with open("wave.png", "xb") as file:
 <pre>python -m pip install huggingface_hub
 hf download Sajidla/WaveSMFA-DyVSR wave2.onnx wave4.onnx --revision 1906bd7ed71c660e682a405ffce401776f13a313 --local-dir models</pre></section>
 <section id="comfy"><b>02　/　NODE WORKFLOWS</b><h2>ComfyUI</h2>
-<ol><li>Copy WaveLocal into ComfyUI/custom_nodes and both ONNX files into ComfyUI/models/wave.</li><li>From the ComfyUI root, use its Python environment to install dependencies. Restart ComfyUI.
+<p>For the current node, use <a href="https://github.com/meylim/WaveSMFA-DyVSR/tree/4db8a3a8594d8e5f513125598ef5d0917886c4fa/integrations">the 0.2.2 adapter and example workflows</a>. If you used WAVE_MODEL_DIR, register your folder under <code>wave</code> in <code>extra_model_paths.yaml</code> or use the default directory below.</p><ol><li>Copy WaveLocal into ComfyUI/custom_nodes and both ONNX files into ComfyUI/models/wave.</li><li>From the ComfyUI root, use its Python environment to install dependencies. Restart ComfyUI.
 <pre>python -m pip install -r custom_nodes/WaveLocal/requirements.txt</pre></li>
 <li>Open <code>Wave-UI.json</code> for images or <code>Wave-Video-UI.json</code> for video. Choose your file, select the scale and run.</li></ol>
 <p>Start with a one-second clip at 192 × 108. Video output is silent. State resets between batches. Each output batch is limited to 1 GiB.</p></section>
