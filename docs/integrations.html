@@ -47,9 +47,13 @@ with open("wave.png", "xb") as file:
 <pre>python -m pip install huggingface_hub
 hf download Sajidla/WaveSMFA-DyVSR wave2.onnx wave4.onnx --revision 1906bd7ed71c660e682a405ffce401776f13a313 --local-dir models</pre></section>
 <section id="comfy"><b>02　/　NODE WORKFLOWS</b><h2>ComfyUI</h2>
-<p>For the current node, use <a href="https://github.com/meylim/WaveSMFA-DyVSR/tree/4db8a3a8594d8e5f513125598ef5d0917886c4fa/integrations">the 0.2.2 adapter and example workflows</a>. If you used WAVE_MODEL_DIR, register your folder under <code>wave</code> in <code>extra_model_paths.yaml</code> or use the default directory below.</p><ol><li>Copy WaveLocal into ComfyUI/custom_nodes and both ONNX files into ComfyUI/models/wave.</li><li>From the ComfyUI root, use its Python environment to install dependencies. Restart ComfyUI.
-<pre>python -m pip install -r custom_nodes/WaveLocal/requirements.txt</pre></li>
+<p><a class="cta" href="https://registry.comfy.org/nodes/wave-sr-local">Wave Local on Comfy Registry ↗</a></p>
+<ol><li>In Manager, look for <code>wave-sr-local</code> by <b>meylim</b> and choose version 0.2.2. Use a separate CPU environment if your existing setup uses onnxruntime-gpu. If the listing is missing, use the manual instructions below. Install only one copy.</li>
+<li>Place wave2.onnx and wave4.onnx in <code>ComfyUI/models/wave</code> and restart ComfyUI. To reuse an existing folder, register it under <code>wave</code> in <code>extra_model_paths.yaml</code>. Version 0.2.2 ignores WAVE_MODEL_DIR.</li>
+<li>Get the <a href="https://github.com/meylim/WaveSMFA-DyVSR/tree/4db8a3a8594d8e5f513125598ef5d0917886c4fa/integrations">example workflows</a> and find <b>Wave v1 · Upscale (local CPU)</b> under image/upscaling.</li>
 <li>Open <code>Wave-UI.json</code> for images or <code>Wave-Video-UI.json</code> for video. Choose your file, select the scale and run.</li></ol>
+<details><summary>Manual installation without Manager</summary><p>From the linked example directory, copy WaveLocal into ComfyUI/custom_nodes. From the ComfyUI root, use its Python environment to install dependencies. Add the graphs and restart as above.</p>
+<pre>python -m pip install -r custom_nodes/WaveLocal/requirements.txt</pre></details>
 <p>Start with a one-second clip at 192 × 108. Video output is silent. State resets between batches. Each output batch is limited to 1 GiB.</p></section>
 <section id="vs"><b>03　/　FRAME SERVER</b><h2>VapourSynth</h2>
 <p>Install Wave Local in the Python environment used by VSPipe. From the extracted kit, set WAVE_MODEL_DIR to the absolute path of the models folder.</p>

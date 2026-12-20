@@ -44,7 +44,7 @@ Dépose ta vidéo, marque le début et la fin de l’extrait, puis trace le cadr
 
 ## Wave Local　/　Python · ComfyUI · VapourSynth
 
-[Installer Wave Local](https://meylim.github.io/WaveSMFA-DyVSR/integrations.html) · [Télécharger le kit](https://meylim.github.io/WaveSMFA-DyVSR/downloads/Wave-Local-0.2.0.zip) · [Guide technique](integrations/README.md) · [PyPI](https://pypi.org/project/wave-sr-local/)
+[Installer Wave Local](https://meylim.github.io/WaveSMFA-DyVSR/integrations.html) · [Comfy Registry · 0.2.2](https://registry.comfy.org/nodes/wave-sr-local) · [Ancien kit 0.2.0](https://meylim.github.io/WaveSMFA-DyVSR/downloads/Wave-Local-0.2.0.zip) · [Guide technique](integrations/README.md) · [PyPI](https://pypi.org/project/wave-sr-local/)
 
 ```sh
 python -m pip install "wave-sr-local[hub]" Pillow

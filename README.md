@@ -44,7 +44,7 @@ Drop your video, mark the first and last frames, then use **Crop** to draw the a
 
 ## Wave Local　/　Python · ComfyUI · VapourSynth
 
-[Install Wave Local](https://meylim.github.io/WaveSMFA-DyVSR/integrations.html) · [Download kit](https://meylim.github.io/WaveSMFA-DyVSR/downloads/Wave-Local-0.2.0.zip) · [Technical guide](integrations/README.md) · [PyPI](https://pypi.org/project/wave-sr-local/)
+[Install Wave Local](https://meylim.github.io/WaveSMFA-DyVSR/integrations.html) · [Comfy Registry · 0.2.2](https://registry.comfy.org/nodes/wave-sr-local) · [Legacy kit 0.2.0](https://meylim.github.io/WaveSMFA-DyVSR/downloads/Wave-Local-0.2.0.zip) · [Technical guide](integrations/README.md) · [PyPI](https://pypi.org/project/wave-sr-local/)
 
 ```sh
 python -m pip install "wave-sr-local[hub]" Pillow
