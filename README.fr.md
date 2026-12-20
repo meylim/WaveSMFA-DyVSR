@@ -7,11 +7,13 @@
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Tester Wave</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>Vidéo 4K</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Poids · 3,55 Mio</a>　·　
-  <a href="docs/REPORT.md">Rapport technique</a>　·　
+  <a href="https://meylim.github.io/WaveSMFA-DyVSR/research.html">Étude Wave v1</a>　·　
   <a href="docs/BENCHMARKS.md">Mesures</a>　·　
   <a href="README.md">English</a>
 　·　<a href="https://huggingface.co/Sajidla/WaveSMFA-DyVSR">Hugging Face</a>　·　<a href="https://meylim.github.io/WaveSMFA-DyVSR/integrations.html">Intégrations</a>
 </p>
+
+<p align="center"><a href="https://doi.org/10.5281/zenodo.25453803"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25453803.svg" alt="DOI 10.5281/zenodo.25453803"></a></p>
 
 **WaveSMFA-DyVSR** agrandit les vidéos d’animation en **×2 et ×4** avec un seul modèle récurrent de **901 326 paramètres**. Le but est de conserver la palette, la douceur des éclairages et l’épaisseur du trait avec un coût de calcul réduit.
 
@@ -202,6 +204,14 @@ Mesures sur RTX 3070 8 Go, TensorRT FP16, sans décodage ni encodage. En ×2, An
 **Répétition sur les mêmes pixels.** Les 60 valeurs de qualité concordent à l’arrondi près. En ×4 dégradé, la seconde mesure donne 71,84 ms pour Wave et 170,84 ms pour Anime 6B. [Résultats de la répétition](docs/REPORT.md#separate-4k-repeat).
 
 [![Architecture et recherche](assets/paper-fr.jpg)](docs/RESEARCH.md)
+
+## Citer l’étude Wave v1
+
+Sur quatre films, deux passes ×2 gagnent 0,216 dB de PSNR sur le ×4 direct après réduction en RVB, mais perdent en moyenne 0,125 dB sur six profils H.264, HEVC et AV1. Ces écarts ne mesurent pas la préférence des spectateurs.
+
+Latreche, S. (2026). [*Compression and repeated upscaling in animation: a paired evaluation of Wave v1, bicubic interpolation and Real-ESRGAN Anime 6B*](https://doi.org/10.5281/zenodo.25453803). Zenodo. Rapport technique v1.0 · sans évaluation par les pairs.
+
+[DOI 10.5281/zenodo.25453803](https://doi.org/10.5281/zenodo.25453803) · [BibTeX](docs/wave.bib) · [CITATION.cff](CITATION.cff)
 
 ## Fonctionnement
 

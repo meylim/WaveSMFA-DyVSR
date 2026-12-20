@@ -7,11 +7,13 @@
   <a href="https://meylim.github.io/WaveSMFA-DyVSR/"><b>▶ Try Wave</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave-full-frame.mp4"><b>4K demo</b></a>　·　
   <a href="https://github.com/meylim/WaveSMFA-DyVSR/releases/download/v1.0.0/wave.pth">Weights · 3.55 MiB</a>　·　
-  <a href="docs/REPORT.md">Technical report</a>　·　
+  <a href="https://meylim.github.io/WaveSMFA-DyVSR/research.html">Wave v1 study</a>　·　
   <a href="docs/BENCHMARKS.md">Benchmarks</a>　·　
   <a href="README.fr.md">Français</a>
 　·　<a href="https://huggingface.co/Sajidla/WaveSMFA-DyVSR">Hugging Face</a>　·　<a href="https://meylim.github.io/WaveSMFA-DyVSR/integrations.html">Integrations</a>
 </p>
+
+<p align="center"><a href="https://doi.org/10.5281/zenodo.25453803"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25453803.svg" alt="DOI 10.5281/zenodo.25453803"></a></p>
 
 **WaveSMFA-DyVSR** is a lightweight **2× and 4× anime video upscaler**. One recurrent model with **901,326 deployed parameters** aims to preserve the original palette, soft lighting and line weight while keeping inference costs low.
 
@@ -211,6 +213,14 @@ Wave has about 80% fewer deployed parameters than Anime 6B (901,326 vs 4,467,779
 **Matched-input repeat.** All 60 quality values agreed within rounding. The second degraded 4× run measured 71.84 ms for Wave and 170.84 ms for Anime 6B. [Repeat results](docs/REPORT.md#separate-4k-repeat).
 
 [![Architecture and research](assets/paper-en.jpg)](docs/RESEARCH.md)
+
+## Cite the Wave v1 study
+
+On four films, two 2× passes gained 0.216 dB over direct 4× on RGB reductions but lost 0.125 dB on average across six H.264, HEVC and AV1 profiles. These PSNR differences do not establish viewer preference.
+
+Latreche, S. (2026). [*Compression and repeated upscaling in animation: a paired evaluation of Wave v1, bicubic interpolation and Real-ESRGAN Anime 6B*](https://doi.org/10.5281/zenodo.25453803). Zenodo. Technical report v1.0 · not peer reviewed.
+
+[DOI 10.5281/zenodo.25453803](https://doi.org/10.5281/zenodo.25453803) · [BibTeX](docs/wave.bib) · [CITATION.cff](CITATION.cff)
 
 ## How it works
 

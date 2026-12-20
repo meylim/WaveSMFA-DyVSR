@@ -2,6 +2,8 @@
 
 [Overview](../README.md) · [Architecture and training](RESEARCH.md) · [4K pilot](BENCHMARKS.md) · [Model card](MODEL_CARD.md) · [Citation](../CITATION.cff)
 
+For the extended codec and repeated upscaling experiments, see the [Wave v1 study on Zenodo](https://doi.org/10.5281/zenodo.25453803) · [BibTeX](wave.bib).
+
 **Technical report · WaveSMFA-DyVSR 1.0.0 · meylim**
 
 Exploratory evaluation of the released weights. This report has not undergone peer review.

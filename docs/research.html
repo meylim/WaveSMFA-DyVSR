@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compression and repeated upscaling in animation: a paired evaluation of Wave v1, bicubic interpolation and Real-ESRGAN Anime 6B</title>
+<link rel="canonical" href="https://meylim.github.io/WaveSMFA-DyVSR/research.html">
+<link rel="icon" href="views/nox.png">
+<link rel="alternate" type="application/x-bibtex" href="wave.bib" title="BibTeX">
+<meta name="description" content="Sajid Latreche evaluates color fidelity and repeated upscaling on animated films under H.264, HEVC and AV1 compression. Read the report and download the scores.">
+<meta name="citation_title" content="Compression and repeated upscaling in animation: a paired evaluation of Wave v1, bicubic interpolation and Real-ESRGAN Anime 6B">
+<meta name="citation_author" content="Latreche, Sajid">
+<meta name="citation_publication_date" content="2026/12/20">
+<meta name="citation_technical_report_institution" content="Independent researcher">
+<meta name="citation_doi" content="10.5281/zenodo.25453803">
+<meta name="citation_pdf_url" content="https://zenodo.org/records/25453803/files/Wave-report-v1.0.pdf">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Report",
+  "name": "Compression and repeated upscaling in animation: a paired evaluation of Wave v1, bicubic interpolation and Real-ESRGAN Anime 6B",
+  "identifier": "10.5281/zenodo.25453803",
+  "sameAs": "https://doi.org/10.5281/zenodo.25453803",
+  "author": {
+    "@type": "Person",
+    "name": "Sajid Latreche"
+  },
+  "datePublished": "2026-12-20",
+  "version": "1.0",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://zenodo.org/records/25453803/files/Wave-report-v1.0.pdf"
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:880px;padding:24px clamp(18px,5vw,52px) 60px;background:radial-gradient(ellipse at 75% 0,#1d2b56,transparent 600px),#0d1426;color:#d9e5ff;font:17px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+nav,div{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+nav{justify-content:space-between;margin-bottom:44px}
+nav a:first-child{display:flex;align-items:center;gap:8px;color:#fff0d9;font-size:24px;text-decoration:none}
+a{color:#a6c2ff;text-underline-offset:4px;font-weight:650}
+a:hover,small{color:#ffbe59}
+small{font:bold 14px/1.6 monospace;letter-spacing:.06em}
+h1,h2{color:#fff0d9;line-height:1.13;letter-spacing:-.03em}
+h1{font-size:clamp(28px,4.6vw,43px);margin:14px 0}
+h2{font-size:25px;border-top:1px solid #35476d;padding-top:24px;margin-top:32px}
+div a:first-child{background:#ffbe59;color:#0d1426;border-radius:8px;padding:9px 16px;text-decoration:none}
+</style>
+</head>
+<body>
+<nav><a href="./"><img src="views/nox.png" width="50" alt="">Wave</a><a href="./#results">Film benchmarks →</a></nav>
+<main>
+<small>TECHNICAL REPORT　/　V1.0</small>
+<h1>Compression and repeated upscaling in animation: a paired evaluation of Wave v1, bicubic interpolation and Real-ESRGAN Anime 6B</h1>
+<p><strong>Sajid Latreche</strong> · Independent researcher<br>20 December 2026 · Zenodo · Not peer reviewed</p>
+<div><a href="https://zenodo.org/records/25453803/files/Wave-report-v1.0.pdf">Read PDF ↗</a><a href="https://doi.org/10.5281/zenodo.25453803">Report and supplement ↗</a><a href="wave.bib" download>BibTeX ↓</a></div>
+<h2>Abstract</h2>
+<p>Does the color advantage observed after JPEG compression carry over to video? We compare Wave v1, bicubic interpolation and Real-ESRGAN Anime 6B on the same decoded frames. Across six H.264, HEVC and AV1 profiles at two scales, direct Wave yields lower mean CIEDE2000 color error than bicubic in 11 of 12 conditions and than Anime 6B in all 12.</p>
+<p>On four animated films, two successive 2× passes gain 0.216 dB of PSNR over direct 4× on RGB reductions but lose 0.125 dB on average across the six coded profiles. Omitting one film reverses the small average color advantage of repeated upscaling on coded inputs.</p>
+<p>Clips are short and reuse frames across conditions. Bitrates differ between codecs. Training data remain private, so overlap cannot be ruled out. These measurements do not establish viewer preference.</p>
+<h2>Cite this report</h2>
+<p>Latreche, S. (2026). <cite>Compression and repeated upscaling in animation: a paired evaluation of Wave v1, bicubic interpolation and Real-ESRGAN Anime 6B</cite> (Version 1.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.25453803">https://doi.org/10.5281/zenodo.25453803</a></p>
+<a href="https://github.com/meylim/WaveSMFA-DyVSR">GitHub</a> · <a href="https://huggingface.co/Sajidla/WaveSMFA-DyVSR">Hugging Face</a>
+</main>
+</body>
+</html>

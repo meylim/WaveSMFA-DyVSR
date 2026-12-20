@@ -1,8 +1,25 @@
 cff-version: 1.2.0
-message: "Please cite this release when using Wave in research."
+message: "Please cite the technical report for the evaluation of Wave v1."
 title: "WaveSMFA-DyVSR: Lightweight anime video super-resolution"
 authors:
-  - name: "meylim"
+  - family-names: Latreche
+    given-names: Sajid
 version: 1.0.0
 license: BSD-3-Clause
 repository-code: "https://github.com/meylim/WaveSMFA-DyVSR"
+preferred-citation:
+  type: report
+  title: "Compression and repeated upscaling in animation: a paired evaluation of Wave v1, bicubic interpolation and Real-ESRGAN Anime 6B"
+  authors:
+    - family-names: Latreche
+      given-names: Sajid
+  year: 2026
+  date-released: "2026-12-20"
+  version: "1.0"
+  institution:
+    name: Independent researcher
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25453803"
+  url: "https://doi.org/10.5281/zenodo.25453803"
+  notes: "Technical report, not peer reviewed."
